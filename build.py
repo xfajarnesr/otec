@@ -14,9 +14,10 @@ from pathlib import Path
 ARREL = Path(__file__).parent
 CONTINGUT = ARREL / "contingut"
 SORTIDA = ARREL / "_site"
-SECCIONS = [("guio", "Guió"), ("dossier", "Dossier"), ("fitxa", "Fitxa")]
-
+SECCIONS = [("guio", "Guió", "🎤"), ("dossier", "Dossier", "📘"), ("fitxa", "Fitxa", "❓")]
+PORTADES = ["mapa_tema.png", "mapa_D.png", "cop_ull.png", "mapa_vectors.png"]
 KATEX = "static/katex/"
+PARAULES_MINUT = 200
 
 
 def pandoc(md: str, desplaca: int = 1) -> str:
@@ -42,8 +43,7 @@ def neteja_md(md: str):
 
 
 def text_pla(fragment: str) -> str:
-    t = re.sub(r"<span class=\"math[^\"]*\">\\[\(\[](.*?)\\[\)\]]</span>", r" \1 ", fragment, flags=re.S)
-    t = re.sub(r"<[^>]+>", " ", t)
+    t = re.sub(r"<[^>]+>", " ", fragment)
     return re.sub(r"\s+", " ", html.unescape(t)).strip()
 
 
@@ -52,78 +52,108 @@ def slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
-def index_h2(cos: str, prefix: str):
-    """Afegeix id als <h2> i retorna (html, [(id, títol)])."""
+def capitols(cos: str, prefix: str):
+    """Converteix cada <h2> en una capçalera visual (icona + número + títol) i en fa l'índex."""
     toc = []
 
     def subst(m):
-        attrs, contingut = m.group(1), m.group(2)
-        titol = text_pla(contingut)
-        hid = f"{prefix}-{slug(titol)[:40] or len(toc)}"
-        toc.append((hid, titol))
-        attrs = re.sub(r'\sid="[^"]*"', "", attrs)
-        return f'<h2 id="{hid}"{attrs}>{contingut}</h2>'
+        contingut = m.group(2)
+        mi = re.match(r"\s*(<img[^>]*>)?\s*(.*)$", contingut, flags=re.S)
+        icona, resta = (mi.group(1) or ""), mi.group(2)
+        icona = re.sub(r'\sstyle="[^"]*"', "", icona)
+        imprescindible = "★" in resta
+        resta = resta.replace("★", "").strip()
+        mn = re.match(r"(\d+|[A-Z])\s*[·.]\s*(.*)$", resta, flags=re.S)
+        numero, titol = (mn.group(1), mn.group(2)) if mn else ("", resta)
+        titol_pla = text_pla(titol)
+        hid = f"{prefix}-{slug(titol_pla)[:40] or len(toc)}"
+        toc.append({"id": hid, "titol": titol_pla, "num": numero, "icona": icona, "clau": imprescindible})
+        insignia = '<span class="insignia">★ Imprescindible</span>' if imprescindible else ""
+        dins = icona or f"<b>{numero or '•'}</b>"
+        txt_n = ("Apartat " + numero) if numero.isdigit() else (("Part " + numero) if numero else "")
+        etiqueta = f'<span class="cap-n">{txt_n}</span>' if txt_n else ""
+        return (f'<h2 id="{hid}" class="cap{" clau" if imprescindible else ""}">'
+                f'<span class="cap-ic">{dins}</span>'
+                f'<span class="cap-txt">{etiqueta}<span class="cap-t">{titol}</span>{insignia}</span></h2>')
 
     return re.sub(r"<h2([^>]*)>(.*?)</h2>", subst, cos, flags=re.S), toc
 
 
+def separa_preguntes(cos_html: str):
+    for p in re.split(r"(?=<h[23][\s>])", cos_html):
+        yield p, re.match(r"<h3[^>]*>(.*?)</h3>(.*)", p, flags=re.S)
+
+
 def preguntes_de_fitxa(cos_html: str, num: int, titol: str):
-    """Cada <h3> de la fitxa és una pregunta; la resposta és el que ve fins al següent h2/h3."""
     out = []
-    parts = re.split(r"(?=<h[23][\s>])", cos_html)
-    for p in parts:
-        m = re.match(r"<h3[^>]*>(.*?)</h3>(.*)", p, flags=re.S)
+    for _, m in separa_preguntes(cos_html):
         if not m:
             continue
-        preg = text_pla(m.group(1))
-        preg = re.sub(r"^\d+\s*·\s*", "", preg)
-        resposta = m.group(2).strip()
+        preg = re.sub(r"^\d+\s*·\s*", "", text_pla(m.group(1)))
         out.append({"id": f"{num}-{len(out) + 1}", "tema": num, "titolTema": titol,
-                    "pregunta": preg, "resposta": resposta})
+                    "pregunta": preg, "resposta": m.group(2).strip()})
     return out
 
 
 def fitxa_amb_desplegables(cos_html: str) -> str:
-    """Converteix cada pregunta (h3 + resposta) en un <details> per autoavaluar-se."""
-    parts = re.split(r"(?=<h[23][\s>])", cos_html)
     res = []
-    for p in parts:
-        m = re.match(r"<h3[^>]*>(.*?)</h3>(.*)", p, flags=re.S)
-        if m:
-            res.append(f'<details class="preg"><summary>{m.group(1)}</summary>'
-                       f'<div class="resp">{m.group(2)}</div></details>')
-        else:
+    for p, m in separa_preguntes(cos_html):
+        if not m:
             res.append(p)
+            continue
+        q = m.group(1)
+        mn = re.match(r"\s*(\d+)\s*·\s*(.*)$", q, flags=re.S)
+        num, q = (mn.group(1), mn.group(2)) if mn else ("?", q)
+        enllac = ""
+        ml = re.match(r"\s*\(Tema (\d+)\)\s*(.*)$", q, flags=re.S)
+        if ml:
+            enllac, q = f'<span class="enllac-tema">↔ Tema {ml.group(1)}</span>', ml.group(2)
+        res.append(f'<details class="preg"><summary><span class="pn">{num}</span>'
+                   f'<span class="pq">{enllac}{q}</span><span class="pf">▾</span></summary>'
+                   f'<div class="resp">{m.group(2)}</div></details>')
     return "".join(res)
 
 
-def pagina(titol: str, cos: str, arrel: str, extra_head: str = "", classe: str = "") -> str:
+def html_toc(toc, titol_seccio):
+    if len(toc) < 2:
+        return ""
+    items = "".join(
+        f'<li class="{"clau" if t["clau"] else ""}"><a href="#{t["id"]}">'
+        f'<span class="toc-ic">{t["icona"] or ("<b>" + (t["num"] or "•") + "</b>")}</span>'
+        f'<span class="toc-t">{html.escape(t["titol"])}</span></a></li>' for t in toc)
+    return (f'<aside class="toc"><details open><summary>Apartats {titol_seccio}</summary>'
+            f'<ol>{items}</ol></details></aside>')
+
+
+def pagina(titol: str, cos: str, arrel: str, classe: str = "") -> str:
     return f"""<!DOCTYPE html>
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{html.escape(titol)} · OTEC</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+<link rel="icon" href="{arrel}static/icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{arrel}static/icona.svg">
+<link rel="preload" href="{arrel}static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{arrel}{KATEX}katex.min.css">
 <link rel="stylesheet" href="{arrel}static/style.css">
 <link rel="manifest" href="{arrel}manifest.webmanifest">
-<meta name="theme-color" content="#1d2b3a">
-{extra_head}
+<meta name="theme-color" content="#16202b">
 </head>
 <body class="{classe}">
+<div class="progres-lectura" id="progres-lectura"></div>
 <header class="barra">
-  <a class="marca" href="{arrel}index.html">⚙️ OTEC</a>
+  <a class="marca" href="{arrel}index.html"><span class="logo">⚙</span> OTEC</a>
   <nav>
-    <a href="{arrel}index.html">Temes</a>
-    <a href="{arrel}simulacre.html">Simulacre</a>
-    <a href="{arrel}preguntes.html">Preguntes</a>
-    <a href="{arrel}cerca.html" aria-label="Cerca">🔍</a>
+    <a href="{arrel}index.html"><span class="ni">🏠</span><span class="nt">Temes</span></a>
+    <a href="{arrel}simulacre.html"><span class="ni">🎲</span><span class="nt">Simulacre</span></a>
+    <a href="{arrel}preguntes.html"><span class="ni">🃏</span><span class="nt">Preguntes</span></a>
+    <a href="{arrel}cerca.html"><span class="ni">🔍</span><span class="nt">Cerca</span></a>
   </nav>
 </header>
-<main>
 {cos}
-</main>
+<button class="amunt" id="amunt" aria-label="Torna a dalt">↑</button>
+<div class="lightbox" id="lightbox" hidden><img alt=""></div>
 <script defer src="{arrel}{KATEX}katex.min.js"></script>
 <script defer src="{arrel}static/app.js"></script>
 </body>
@@ -133,6 +163,7 @@ def pagina(titol: str, cos: str, arrel: str, extra_head: str = "", classe: str =
 
 def main():
     temari = json.loads((ARREL / "temari.json").read_text(encoding="utf-8"))
+    blocs = temari["blocs"]
     if SORTIDA.exists():
         shutil.rmtree(SORTIDA)
     SORTIDA.mkdir()
@@ -146,101 +177,127 @@ def main():
         num = int(carpeta.name[4:])
         primera = (carpeta / "guio.md").read_text(encoding="utf-8").splitlines()[0]
         titol = primera.split("·", 1)[1].strip() if "·" in primera else carpeta.name
+        bloc = next((b for n, b, _ in temari["temes"] if n == num), "")
         desti = SORTIDA / "tema" / f"{num:02d}"
         desti.mkdir(parents=True)
         if (carpeta / "img").exists():
             shutil.copytree(carpeta / "img", desti / "img")
+        portada = next((p for p in PORTADES if (carpeta / "img" / p).exists()), "")
 
         panells, tabs = [], []
-        for clau, nom in SECCIONS:
+        stats = {"paraules": 0, "apartats": 0, "preguntes": 0}
+        for clau, nom, emoji in SECCIONS:
             fitxer = carpeta / f"{clau}.md"
             if not fitxer.exists():
                 continue
             subtitol, md = neteja_md(fitxer.read_text(encoding="utf-8"))
             cos = pandoc(md, 0 if clau == "fitxa" else 1)
-            cos, toc = index_h2(cos, clau)
+            cos, toc = capitols(cos, clau)
+            if clau == "dossier":
+                stats["paraules"] = len(text_pla(cos).split())
+                stats["apartats"] = sum(1 for t in toc if t["num"].isdigit())
             if clau == "fitxa":
-                totes_preguntes += preguntes_de_fitxa(cos, num, titol)
+                preg = preguntes_de_fitxa(cos, num, titol)
+                stats["preguntes"] = len(preg)
+                totes_preguntes += preg
                 cos = fitxa_amb_desplegables(cos)
-            # índex per a la cerca: un bloc per apartat h2
             for tros in re.split(r"(?=<h2[\s>])", cos):
                 mh = re.match(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', tros, flags=re.S)
+                apartat = nom
+                if mh:
+                    mt = re.search(r'<span class="cap-t">(.*?)</span>', mh.group(2), flags=re.S)
+                    apartat = text_pla(mt.group(1) if mt else mh.group(2))
                 cerca.append({"tema": num, "seccio": clau, "nomSeccio": nom,
-                              "ancora": mh.group(1) if mh else clau,
-                              "apartat": text_pla(mh.group(2)) if mh else nom,
+                              "ancora": mh.group(1) if mh else clau, "apartat": apartat,
                               "text": text_pla(tros)[:6000]})
-            toc_html = ""
-            if len(toc) > 2:
-                toc_html = '<details class="toc"><summary>Índex</summary><ol>' + "".join(
-                    f'<li><a href="#{i}">{html.escape(t)}</a></li>' for i, t in toc) + "</ol></details>"
             sub = f'<p class="subtitol">{html.escape(subtitol)}</p>' if subtitol else ""
-            panells.append(f'<section id="{clau}" class="panell s-{clau}" data-nom="{nom}">'
-                           f'{sub}{toc_html}<div class="contingut">{cos}</div></section>')
-            tabs.append(f'<a class="tab t-{clau}" href="#{clau}" data-sec="{clau}">{nom}</a>')
+            panells.append(f'<section id="{clau}" class="panell s-{clau}">'
+                           f'{html_toc(toc, {"guio": "del guió", "dossier": "del dossier", "fitxa": "de la fitxa"}[clau])}<article class="contingut">{sub}{cos}</article></section>')
+            tabs.append(f'<a class="tab t-{clau}" href="#{clau}" data-sec="{clau}">'
+                        f'<span class="tab-e">{emoji}</span>{nom}</a>')
 
-        bloc = next((b for n, b, _ in temari["temes"] if n == num), "")
+        minuts = max(1, round(stats["paraules"] / PARAULES_MINUT))
+        img_hero = (f'<figure class="hero-img"><img src="img/{portada}" alt="Mapa del tema {num}"></figure>'
+                    if portada else "")
         cos_pag = f"""
-<div class="cap-tema">
-  <div class="num">Tema {num}</div>
-  <h1>{html.escape(titol)}</h1>
-  <div class="accions">
-    <button class="btn" id="marca-repas" data-tema="{num}">☐ Repassat avui</button>
-    <button class="btn" onclick="window.print()">🖨️ Imprimir secció</button>
+<header class="hero-tema">
+  <div class="hero-in">
+    <div class="hero-txt">
+      <a class="pill" href="../../index.html#bloc-{bloc}">Bloc {bloc} · {html.escape(blocs.get(bloc, ''))}</a>
+      <div class="hero-num">Tema {num}</div>
+      <h1>{html.escape(titol)}</h1>
+      <div class="stats">
+        <span>📘 {minuts} min de dossier</span><span>📑 {stats['apartats']} apartats</span><span>❓ {stats['preguntes']} preguntes</span>
+      </div>
+      <div class="accions">
+        <button class="btn clar" id="marca-repas" data-tema="{num}">☐ Repassat avui</button>
+        <button class="btn clar" onclick="window.print()">🖨️ Imprimir</button>
+      </div>
+    </div>
+    {img_hero}
   </div>
-</div>
-<nav class="tabs">{''.join(tabs)}</nav>
+</header>
+<nav class="tabs"><div class="tabs-in">{''.join(tabs)}</div></nav>
+<main class="tema-main">
 {''.join(panells)}
 <nav class="peu-tema" data-tema="{num}"></nav>
+</main>
 """
         (desti / "index.html").write_text(pagina(f"Tema {num}", cos_pag, "../../", classe=f"tema bloc-{bloc}"),
                                           encoding="utf-8")
-        fets[num] = titol
+        fets[num] = {"titol": titol, "portada": f"tema/{num:02d}/img/{portada}" if portada else "",
+                     "minuts": minuts, "preguntes": stats["preguntes"]}
 
-    # dades per al JS
-    dades = {"blocs": temari["blocs"],
-             "temes": [{"n": n, "bloc": b, "titol": fets.get(n, t), "fet": n in fets}
+    dades = {"blocs": blocs,
+             "temes": [dict({"n": n, "bloc": b, "titol": t, "fet": n in fets}, **fets.get(n, {}))
                        for n, b, t in temari["temes"]]}
     (SORTIDA / "static" / "temari.json").write_text(json.dumps(dades, ensure_ascii=False), encoding="utf-8")
     (SORTIDA / "static" / "preguntes.json").write_text(json.dumps(totes_preguntes, ensure_ascii=False), encoding="utf-8")
     (SORTIDA / "static" / "cerca.json").write_text(json.dumps(cerca, ensure_ascii=False), encoding="utf-8")
 
-    # pàgines generals
     inici = """
-<section class="hero">
-  <h1>Temes de Tecnologia</h1>
-  <p class="estat" id="estat"></p>
-  <div class="barra-progres"><div id="progres"></div></div>
-</section>
-<section id="blocs"></section>
+<header class="hero-inici">
+  <div class="hero-in">
+    <p class="sobre">Adquisició de l'especialitat · Tecnologia 2027</p>
+    <h1>Els meus temes</h1>
+    <div class="xifres" id="xifres"></div>
+    <div class="barra-progres"><div id="progres"></div></div>
+    <a class="continua" id="continua" hidden></a>
+  </div>
+</header>
+<main><section id="blocs"></section></main>
 """
     (SORTIDA / "index.html").write_text(pagina("Temes", inici, "", classe="inici"), encoding="utf-8")
 
     simulacre = """
-<h1>Simulacre d'examen</h1>
-<p class="nota">Es treuen 5 temes a l'atzar dels 71 del temari. Tries el que vulguis i et prepares amb el material en paper: 2 h de preparació, 20 min d'exposició i fins a 10 min de preguntes.</p>
-<button class="btn gran" id="tirar">🎲 Treure 5 temes</button>
+<header class="hero-pag"><div class="hero-in"><p class="sobre">Assaig de l'oral</p><h1>Simulacre d'examen</h1>
+<p>Es treuen 5 temes dels 71. En tries un i et prepares amb paper: 2 h de preparació, 20 min d'exposició i fins a 10 min de preguntes.</p>
+<button class="btn gran" id="tirar">🎲 Treure 5 temes</button></div></header>
+<main>
 <div id="bola"></div>
-<div id="crono" hidden>
+<div id="crono" class="crono" hidden>
   <div class="fases">
-    <button class="btn" data-min="120">Preparació · 2 h</button>
-    <button class="btn" data-min="20">Exposició · 20 min</button>
-    <button class="btn" data-min="10">Preguntes · 10 min</button>
+    <button class="btn" data-min="120">📝 Preparació · 2 h</button>
+    <button class="btn" data-min="20">🎤 Exposició · 20 min</button>
+    <button class="btn" data-min="10">❓ Preguntes · 10 min</button>
   </div>
   <div class="rellotge" id="rellotge">--:--</div>
   <div class="fases"><button class="btn" id="pausa">⏸ Pausa</button><button class="btn" id="reset">↺ Reinicia</button></div>
 </div>
-<h2>Historial</h2>
+<h2 class="seccio">Historial</h2>
 <ul id="historial" class="historial"></ul>
+</main>
 """
     (SORTIDA / "simulacre.html").write_text(pagina("Simulacre", simulacre, "", classe="simulacre"), encoding="utf-8")
 
     preguntes = """
-<h1>Preguntes del tribunal</h1>
+<header class="hero-pag verd"><div class="hero-in"><p class="sobre">Preguntes del tribunal</p><h1>Targetes de repàs</h1>
 <div class="filtres">
   <select id="f-tema"><option value="">Tots els temes</option></select>
   <label><input type="checkbox" id="f-fallades"> Només les que he de repassar</label>
 </div>
-<p class="nota" id="p-estat"></p>
+<p id="p-estat"></p></div></header>
+<main>
 <div class="targeta" id="targeta">
   <div class="t-tema" id="t-tema"></div>
   <div class="t-preg" id="t-preg"></div>
@@ -248,22 +305,23 @@ def main():
   <div class="t-botons">
     <button class="btn gran" id="mostra">Mostra la resposta</button>
     <button class="btn ok" id="bé" hidden>✓ La sabia</button>
-    <button class="btn ko" id="malament" hidden>✗ Repassar</button>
+    <button class="btn ko" id="malament" hidden>✗ A repassar</button>
   </div>
 </div>
+</main>
 """
     (SORTIDA / "preguntes.html").write_text(pagina("Preguntes", preguntes, "", classe="preguntes"), encoding="utf-8")
 
     cerca_pag = """
-<h1>Cerca</h1>
-<input id="q" type="search" placeholder="Busca a tots els temes (p. ex. Carnot, diferencial, cos φ…)" autofocus>
-<ol id="resultats" class="resultats"></ol>
+<header class="hero-pag"><div class="hero-in"><p class="sobre">Tots els temes alhora</p><h1>Cerca</h1>
+<input id="q" type="search" placeholder="Carnot, diferencial, cos φ…" autofocus></div></header>
+<main><ol id="resultats" class="resultats"></ol></main>
 """
     (SORTIDA / "cerca.html").write_text(pagina("Cerca", cerca_pag, "", classe="cerca"), encoding="utf-8")
 
     (SORTIDA / "manifest.webmanifest").write_text(json.dumps({
         "name": "OTEC · Temes de Tecnologia", "short_name": "OTEC", "start_url": "./index.html",
-        "display": "standalone", "background_color": "#f6f4ef", "theme_color": "#1d2b3a",
+        "display": "standalone", "background_color": "#f5f3ee", "theme_color": "#16202b",
         "icons": [{"src": "static/icona.svg", "sizes": "any", "type": "image/svg+xml"}]
     }, ensure_ascii=False), encoding="utf-8")
 

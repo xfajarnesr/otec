@@ -7,26 +7,69 @@
   const llegeix = (k, d) => { try { const v = localStorage.getItem("otec:" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const avui = () => new Date().toISOString().slice(0, 10);
   const dades = (nom) => fetch(BASE + "static/" + nom).then((r) => r.json());
-  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const urlTema = (n) => `${BASE}tema/${String(n).padStart(2, "0")}/index.html`;
+  const dataCurta = (d) => d.slice(5).split("-").reverse().join("/");
 
+  /* ---------- fórmules ---------- */
   function mates(el) {
-    if (!window.katex) return setTimeout(() => mates(el), 100);
+    if (!window.katex) return setTimeout(() => mates(el), 80);
     $$("span.math:not([data-ok])", el || document).forEach((s) => {
       try { katex.render(s.textContent, s, { displayMode: s.classList.contains("display"), throwOnError: false }); } catch (e) {}
       s.dataset.ok = 1;
     });
   }
-  // pandoc --katex deixa el TeX dins de <span class="math">: el renderitzem en carregar
   window.addEventListener("load", () => mates());
+
+  const fixaBarra = () => document.documentElement.style.setProperty("--hb", $(".barra").offsetHeight + "px");
+  fixaBarra(); addEventListener("resize", fixaBarra);
+
+  /* ---------- comú: botó amunt, barra de lectura, lightbox ---------- */
+  const amunt = $("#amunt");
+  const barraLect = $("#progres-lectura");
+  addEventListener("scroll", () => {
+    amunt.classList.toggle("visible", scrollY > 600);
+    if (document.body.classList.contains("tema")) {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      barraLect.style.width = (h > 0 ? (100 * scrollY) / h : 0) + "%";
+    }
+  }, { passive: true });
+  amunt.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+
+  const lb = $("#lightbox");
+  const obre = (src) => { $("img", lb).src = src; lb.hidden = false; };
+  lb.onclick = () => (lb.hidden = true);
+  addEventListener("keydown", (e) => { if (e.key === "Escape") lb.hidden = true; });
+
+  // Classifica les imatges: infografies (ampliables) o icones en línia
+  function classificaImatges(arrel) {
+    $$(".contingut img", arrel).forEach((img) => {
+      if (img.closest(".cap-ic, .toc-ic")) return;
+      const p = img.parentElement;
+      const enLinia = img.closest("td, th, summary") ||
+        (p && p.tagName === "P" && p.textContent.trim().length > 0) ||
+        /height:\s*0\.\d+cm/.test(img.getAttribute("style") || "");
+      img.classList.add(enLinia ? "icona" : "gran");
+      if (!enLinia) { img.loading = "lazy"; img.onclick = () => obre(img.src); }
+    });
+  }
 
   /* ---------- pàgina de tema ---------- */
   function paginaTema() {
+    classificaImatges();
+    const heroImg = $(".hero-img img");
+    if (heroImg) heroImg.parentElement.onclick = () => obre(heroImg.src);
+
+    let obs;
     const tabs = $$(".tab");
+    const tema = +$("#marca-repas").dataset.tema;
     const mostra = (sec) => {
       if (!$("#" + sec)) sec = "guio";
       $$(".panell").forEach((p) => p.classList.toggle("actiu", p.id === sec));
       tabs.forEach((t) => t.classList.toggle("actiu", t.dataset.sec === sec));
+      desa("ultim", { tema, sec, titol: $(".hero-tema h1").textContent, quan: Date.now() });
+      espia();
     };
     const deHash = () => {
       const h = decodeURIComponent(location.hash.slice(1));
@@ -35,18 +78,36 @@
       const panell = el && el.closest(".panell");
       mostra(panell ? panell.id : h);
       if (el && !el.classList.contains("panell")) setTimeout(() => el.scrollIntoView(), 30);
-      else window.scrollTo(0, 0);
+      else if (scrollY > $(".hero-tema").offsetHeight) scrollTo(0, $(".hero-tema").offsetHeight);
     };
-    window.addEventListener("hashchange", deHash);
+    addEventListener("hashchange", deHash);
     deHash();
+
+    // índex lateral: marca l'apartat que s'està llegint
+    function espia() {
+      if (obs) obs.disconnect();
+      const panell = $(".panell.actiu");
+      if (!panell) return;
+      const enll = $$(".toc a", panell);
+      obs = new IntersectionObserver((ent) => {
+        ent.forEach((e) => {
+          if (e.isIntersecting) enll.forEach((a) => a.classList.toggle("viu", a.getAttribute("href") === "#" + e.target.id));
+        });
+      }, { rootMargin: "-130px 0px -65% 0px" });
+      $$("h2.cap", panell).forEach((h) => obs.observe(h));
+    }
+    // al mòbil, l'índex es plega en triar un apartat
+    $$(".toc a").forEach((a) => a.addEventListener("click", () => {
+      if (innerWidth < 1060) a.closest("details").open = false;
+    }));
+    if (innerWidth < 1060) $$(".toc details").forEach((d) => (d.open = false));
 
     // repàs
     const btn = $("#marca-repas");
-    const tema = btn.dataset.tema;
     const repassos = llegeix("repassos", {});
     const pinta = () => {
       const fet = (repassos[tema] || []).includes(avui());
-      btn.textContent = fet ? "☑ Repassat avui" : "☐ Repassat avui";
+      btn.textContent = fet ? "✓ Repassat avui" : "☐ Repassat avui";
       btn.classList.toggle("fet", fet);
     };
     btn.onclick = () => {
@@ -58,12 +119,11 @@
 
     // anterior / següent entre temes fets
     dades("temari.json").then((t) => {
-      const fets = t.temes.filter((x) => x.fet).map((x) => x.n);
-      const i = fets.indexOf(+tema);
-      const peu = $(".peu-tema");
-      const enll = (n, txt) => `<a href="${BASE}tema/${String(n).padStart(2, "0")}/index.html">${txt}</a>`;
-      peu.innerHTML = (i > 0 ? enll(fets[i - 1], "← Tema " + fets[i - 1]) : "<span></span>") +
-                      (i < fets.length - 1 ? enll(fets[i + 1], "Tema " + fets[i + 1] + " →") : "<span></span>");
+      const fets = t.temes.filter((x) => x.fet);
+      const i = fets.findIndex((x) => x.n === tema);
+      const enll = (x, cls, txt) => `<a class="${cls}" href="${urlTema(x.n)}"><small>${txt}</small>${esc(x.titol)}</a>`;
+      $(".peu-tema").innerHTML = (i > 0 ? enll(fets[i - 1], "ant", "← Tema " + fets[i - 1].n) : "") +
+                                 (i < fets.length - 1 ? enll(fets[i + 1], "seg", "Tema " + fets[i + 1].n + " →") : "");
     });
   }
 
@@ -71,23 +131,49 @@
   function paginaInici() {
     dades("temari.json").then((t) => {
       const repassos = llegeix("repassos", {});
-      const fets = t.temes.filter((x) => x.fet).length;
-      $("#estat").textContent = `${fets} de ${t.temes.length} temes preparats`;
-      requestAnimationFrame(() => ($("#progres").style.width = (100 * fets / t.temes.length) + "%"));
+      const respostes = llegeix("respostes", {});
+      const fets = t.temes.filter((x) => x.fet);
+      const totalPreg = fets.reduce((s, x) => s + (x.preguntes || 0), 0);
+      const sabudes = Object.values(respostes).filter((r) => r.ultim === "ok").length;
+      const nRepassos = Object.values(repassos).reduce((s, l) => s + l.length, 0);
+      $("#xifres").innerHTML = [
+        [`${fets.length}<small style="font-size:.9rem;opacity:.6">/${t.temes.length}</small>`, "temes preparats"],
+        [totalPreg, "preguntes de tribunal"],
+        [sabudes, "preguntes dominades"],
+        [nRepassos, "repassos fets"],
+      ].map(([v, e]) => `<div class="xifra"><b>${v}</b><span>${e}</span></div>`).join("");
+      requestAnimationFrame(() => ($("#progres").style.width = (100 * fets.length / t.temes.length) + "%"));
+
+      const ultim = llegeix("ultim", null);
+      if (ultim) {
+        const c = $("#continua");
+        const noms = { guio: "guió", dossier: "dossier", fitxa: "fitxa" };
+        c.href = urlTema(ultim.tema) + "#" + ultim.sec;
+        c.innerHTML = `▶ Continua: <b>Tema ${ultim.tema}</b> · ${noms[ultim.sec] || ""}`;
+        c.hidden = false;
+      }
+
       const perBloc = {};
       t.temes.forEach((x) => (perBloc[x.bloc] = perBloc[x.bloc] || []).push(x));
-      $("#blocs").innerHTML = Object.keys(t.blocs).map((b) => `
-        <div class="bloc"><h2>${b} · ${esc(t.blocs[b])}</h2><div class="graella">
-        ${(perBloc[b] || []).map((x) => {
-          const r = repassos[x.n] || [];
-          const meta = x.fet ? (r.length ? `Repassat ${r.length} cop${r.length > 1 ? "s" : ""} · últim ${r[r.length - 1].slice(5).split("-").reverse().join("/")}` : "Encara no repassat") : "Pendent";
-          const cont = `<div class="n">${x.n}</div><div><div class="t">${esc(x.titol)}</div><div class="meta">${meta}</div></div>`;
-          return x.fet
-            ? `<a class="targeta-tema" href="${BASE}tema/${String(x.n).padStart(2, "0")}/index.html">${cont}</a>`
-            : `<div class="targeta-tema pendent">${cont}</div>`;
-        }).join("")}
-        </div></div>`).join("");
+      $("#blocs").innerHTML = Object.keys(t.blocs).map((b) => {
+        const llista = perBloc[b] || [];
+        const nf = llista.filter((x) => x.fet).length;
+        return `<section class="bloc bloc-${b}" id="bloc-${b}">
+          <div class="bloc-cap"><span class="bloc-lletra">${b}</span><h2>${esc(t.blocs[b])}</h2>
+          <span class="compte">${nf}/${llista.length}</span></div>
+          <div class="graella">${llista.map((x) => targeta(x, repassos[x.n] || [])).join("")}</div></section>`;
+      }).join("");
     });
+  }
+  function targeta(x, rep) {
+    if (!x.fet) return `<div class="tt pendent"><span class="tt-n">${x.n}</span><span class="tt-t">${esc(x.titol)}</span></div>`;
+    const repas = rep.length
+      ? `<span class="chip ok">✓ ${rep.length} repàs${rep.length > 1 ? "sos" : ""} · ${dataCurta(rep[rep.length - 1])}</span>`
+      : `<span class="chip">Sense repassar</span>`;
+    return `<a class="tt" href="${urlTema(x.n)}">
+      <div class="tt-img" style="background-image:url('${BASE}${x.portada}')"><span class="tt-n">${x.n}</span></div>
+      <div class="tt-cos"><div class="tt-t">${esc(x.titol)}</div>
+      <div class="tt-meta"><span class="chip">📘 ${x.minuts} min</span><span class="chip">❓ ${x.preguntes}</span>${repas}</div></div></a>`;
   }
 
   /* ---------- simulacre ---------- */
@@ -100,30 +186,31 @@
     pintaHist();
 
     $("#tirar").onclick = () => {
+      if (!temari) return;
       const bola = [];
       while (bola.length < 5) { const n = 1 + Math.floor(Math.random() * 71); if (!bola.includes(n)) bola.push(n); }
       bola.sort((a, b) => a - b);
       const info = (n) => temari.temes.find((x) => x.n === n);
       const entrada = { data: new Date().toLocaleString("ca"), bola, triat: null };
       hist.push(entrada); desa("simulacres", hist);
-      $("#bola").innerHTML = bola.map((n) => {
+      $("#bola").innerHTML = bola.map((n, i) => {
         const x = info(n);
-        const estat = !x ? "fora de la llista" : x.fet ? "preparat" : "a la llista, pendent";
-        return `<div class="bola-tema ${x && x.fet ? "preparat" : ""}"><span class="n">${n}</span>
-          <span>${x ? esc(x.titol) : ""}</span><span class="chip">${estat}</span>
+        const estat = !x ? "Fora de la llista" : x.fet ? "✓ Preparat" : "A la llista, pendent";
+        return `<div class="bola-tema ${x ? "bloc-" + x.bloc : ""} ${x && x.fet ? "preparat" : ""}" style="animation-delay:${i * 90}ms">
+          <span class="n">${n}</span><span class="tx">${x ? esc(x.titol) : "—"}</span>
+          <span class="chip ${x && x.fet ? "ok" : ""}">${estat}</span>
           ${x && x.fet ? `<button class="btn" data-tria="${n}">Tria</button>` : ""}</div>`;
       }).join("");
+      const preparats = bola.filter((n) => (info(n) || {}).fet).length;
+      $("#bola").insertAdjacentHTML("beforeend", `<p class="seccio" style="text-transform:none;letter-spacing:0">${preparats} de 5 preparats</p>`);
       $$("[data-tria]").forEach((b) => (b.onclick = () => {
         entrada.triat = +b.dataset.tria; desa("simulacres", hist); pintaHist();
-        $("#crono").hidden = false;
-        $("#bola").insertAdjacentHTML("beforeend",
-          `<p>Obre el <a href="${BASE}tema/${String(entrada.triat).padStart(2, "0")}/index.html" target="_blank">tema ${entrada.triat}</a> en una altra pestanya quan acabis, per comprovar-te.</p>`);
+        $$(".bola-tema").forEach((el) => (el.style.opacity = el.contains(b) ? 1 : .45));
       }));
       $("#crono").hidden = false;
       pintaHist();
     };
 
-    // cronòmetre
     let fi = null, restant = 0, timer = null;
     const rel = $("#rellotge");
     const mostra = (ms) => {
@@ -150,7 +237,7 @@
   /* ---------- preguntes (targetes) ---------- */
   function paginaPreguntes() {
     dades("preguntes.json").then((totes) => {
-      const res = llegeix("respostes", {}); // id -> {ok, ko, ultim}
+      const res = llegeix("respostes", {});
       const sel = $("#f-tema");
       [...new Set(totes.map((p) => p.tema))].forEach((n) => {
         const p = totes.find((x) => x.tema === n);
@@ -159,26 +246,30 @@
       let actual = null;
       const candidates = () => totes.filter((p) =>
         (!sel.value || p.tema === +sel.value) &&
-        (!$("#f-fallades").checked || !(res[p.id]) || res[p.id].ultim === "ko"));
+        (!$("#f-fallades").checked || !res[p.id] || res[p.id].ultim === "ko"));
       const estat = () => {
         const c = candidates();
         const sabudes = c.filter((p) => res[p.id] && res[p.id].ultim === "ok").length;
-        $("#p-estat").textContent = `${c.length} preguntes · ${sabudes} marcades com a sabudes`;
+        $("#p-estat").textContent = `${c.length} preguntes · ${sabudes} dominades`;
       };
       const seguent = () => {
         const c = candidates(); estat();
-        if (!c.length) { $("#t-preg").textContent = "No hi ha preguntes amb aquest filtre. 🎉"; $("#t-tema").textContent = ""; $("#mostra").hidden = true; $("#t-resp").hidden = true; $("#bé").hidden = $("#malament").hidden = true; return; }
-        // prioritza les no vistes i les fallades
+        if (!c.length) {
+          $("#t-preg").textContent = "No hi ha preguntes amb aquest filtre. 🎉"; $("#t-tema").textContent = "";
+          $("#mostra").hidden = true; $("#t-resp").hidden = true; $("#bé").hidden = $("#malament").hidden = true; return;
+        }
         const pes = (p) => !res[p.id] ? 3 : res[p.id].ultim === "ko" ? 4 : 1;
         const bossa = c.flatMap((p) => Array(pes(p)).fill(p)).filter((p) => !actual || c.length === 1 || p.id !== actual.id);
         actual = bossa[Math.floor(Math.random() * bossa.length)];
         $("#t-tema").textContent = `Tema ${actual.tema} · ${actual.titolTema}`;
         $("#t-preg").textContent = actual.pregunta;
-        $("#t-resp").innerHTML = actual.resposta; $("#t-resp").hidden = true;
+        const base = urlTema(actual.tema).replace("index.html", "");
+        $("#t-resp").innerHTML = actual.resposta.replace(/src="img\//g, `src="${base}img/`);
+        $("#t-resp").hidden = true;
         $("#mostra").hidden = false; $("#bé").hidden = $("#malament").hidden = true;
       };
       $("#mostra").onclick = () => {
-        $("#t-resp").hidden = false; mates($("#t-resp"));
+        $("#t-resp").hidden = false; mates($("#t-resp")); classificaImatges($("#targeta"));
         $("#mostra").hidden = true; $("#bé").hidden = $("#malament").hidden = false;
       };
       const marca = (v) => {
@@ -202,12 +293,12 @@
         if (!termes.length) return ($("#resultats").innerHTML = "");
         const hits = idx.filter((b) => termes.every((t) => b.n.includes(t))).slice(0, 60);
         $("#resultats").innerHTML = hits.map((b) => {
-          const i = b.n.indexOf(termes[0]);
-          const tros = b.text.slice(Math.max(0, i - 90), i + 160);
+          const i = norm(b.text).indexOf(termes[0]);
+          const tros = b.text.slice(Math.max(0, i - 90), i + 170);
           let tx = esc(tros);
           termes.forEach((t) => { tx = tx.replace(new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<mark>$1</mark>"); });
-          return `<li><a href="${BASE}tema/${String(b.tema).padStart(2, "0")}/index.html#${b.ancora}">${esc(b.apartat)}</a>
-            <div class="on">Tema ${b.tema} · ${b.nomSeccio}</div><div>…${tx}…</div></li>`;
+          return `<li><a href="${urlTema(b.tema)}#${b.ancora}">${esc(b.apartat)}</a>
+            <div class="on">Tema ${b.tema} · ${b.nomSeccio}</div><div class="tx">…${tx}…</div></li>`;
         }).join("") || "<li>Sense resultats.</li>";
       };
       q.addEventListener("input", busca);
