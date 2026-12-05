@@ -1,0 +1,24 @@
+{
+  "blocs": {
+    "A": "Energia i medi ambient", "B": "Projecte i informàtica", "C": "Seguretat i aula-taller",
+    "D": "Representació gràfica", "E": "Materials", "F": "Mesura", "G": "Mecànica i estructures",
+    "H": "Màquines", "I": "Electricitat i instal·lacions", "J": "Electrònica", "K": "Pneumàtica i hidràulica",
+    "L": "Electrònica digital", "M": "Control i automatització"
+  },
+  "temes": [
+    [1,"A","Producció i transformació de l'energia"],[2,"A","Transport i distribució de l'energia"],
+    [3,"A","Consum d'energia, estalvi i energies alternatives"],[4,"A","Impacte ambiental i tractament de residus"],
+    [9,"B","Sistemes informàtics"],[10,"B","Disseny i producció de béns. Projecte escolar"],[14,"B","Expressió, exploració i avaluació d'idees"],
+    [17,"C","Riscos d'eines i màquines; protecció"],[18,"C","Factors d'accident i reducció de riscos"],[19,"C","Normes de seguretat i primers auxilis"],[71,"C","Treballs pràctics a Tecnologia"],
+    [23,"D","Isomètrica i cavallera"],
+    [29,"E","Propietats dels materials i assajos"],[38,"E","Materials fèrrics"],
+    [42,"F","Mesura de magnituds i error"],
+    [43,"G","Esforços mecànics"],[44,"G","Estructures resistents"],[45,"G","Mecanismes de transmissió i transformació"],[46,"G","Mecanismes de retenció, acoblament i lubricació"],
+    [47,"H","Màquines tèrmiques"],[48,"H","Màquines elèctriques de CC"],[49,"H","Màquines elèctriques de CA"],
+    [53,"I","Instal·lacions elèctriques en habitatges"],[54,"I","Fenòmens i lleis dels circuits CC i CA"],[55,"I","Circuits sèrie, paral·lel i mixtos"],[56,"I","Potència en CA. Factor de potència"],
+    [57,"J","Circuits electrònics: components"],[58,"J","Circuits electrònics analògics bàsics"],[59,"J","Commutació amb relés; control de motors"],[60,"J","Commutació amb transistors"],
+    [61,"K","Circuits hidràulics i pneumàtics"],
+    [62,"L","Portes lògiques i simplificació"],[63,"L","Portes lògiques amb diverses tecnologies"],[64,"L","Circuits seqüencials"],
+    [65,"M","Sistemes de control. Funció de transferència"],[66,"M","Transductors i captadors"],[67,"M","Elements comparadors"],[68,"M","Amplificació i adaptació de senyals"],[69,"M","Elements actuadors"],[70,"M","Control programat"]
+  ]
+}
