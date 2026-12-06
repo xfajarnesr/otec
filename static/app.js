@@ -3,8 +3,65 @@
   const BASE = document.currentScript.src.replace(/static\/app\.js.*$/, "");
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const desa = (k, v) => { try { localStorage.setItem("otec:" + k, JSON.stringify(v)); } catch (e) {} };
+  /* ---------- emmagatzematge: local + sincronització amb el full de Google ---------- */
+  const LOCALS = ["sync", "cua", "intents"];          // claus que no es pugen com a «dades»
+  const lsSet = (k, v) => { try { localStorage.setItem("otec:" + k, JSON.stringify(v)); } catch (e) {} };
   const llegeix = (k, d) => { try { const v = localStorage.getItem("otec:" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const SYNC = () => llegeix("sync", null);
+  function envia(p) {
+    const cfg = SYNC();
+    if (!cfg) return Promise.resolve(false);
+    const cua = llegeix("cua", []);
+    cua.push(p); lsSet("cua", cua);
+    return buidaCua();
+  }
+  let enviant = false;
+  async function buidaCua() {
+    const cfg = SYNC();
+    if (!cfg || enviant) return false;
+    enviant = true;
+    try {
+      let cua = llegeix("cua", []);
+      while (cua.length) {
+        const r = await fetch(cfg.url, { method: "POST", body: JSON.stringify(Object.assign({ clau: cfg.clau }, cua[0])) });
+        const j = await r.json();
+        if (!j.ok) throw new Error(j.error || "error");
+        cua = llegeix("cua", []).slice(1); lsSet("cua", cua);
+      }
+      estatSync("ok");
+      return true;
+    } catch (e) { estatSync("pendent"); return false; }
+    finally { enviant = false; }
+  }
+  const desa = (k, v) => {
+    const t = Date.now();
+    lsSet(k, v); lsSet("_t:" + k, t);
+    if (!LOCALS.includes(k)) envia({ accio: "kv", key: k, value: v, t });
+  };
+  async function sincronitza() {
+    const cfg = SYNC();
+    if (!cfg) return;
+    estatSync("…");
+    try {
+      await buidaCua();
+      const r = await fetch(cfg.url + "?clau=" + encodeURIComponent(cfg.clau));
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error);
+      Object.entries(j.kv).forEach(([k, o]) => {
+        const tl = llegeix("_t:" + k, 0);
+        if (o.t > tl) { lsSet(k, o.v); lsSet("_t:" + k, o.t); }
+        else if (tl > o.t) envia({ accio: "kv", key: k, value: llegeix(k, null), t: tl });
+      });
+      lsSet("intents", j.intents);
+      estatSync("ok");
+    } catch (e) { estatSync(e.message === "clau" ? "clau" : "pendent"); }
+  }
+  function estatSync(e) {
+    const el = document.getElementById("estat-sync");
+    if (!el) return;
+    const txt = { ok: "☁ Sincronitzat", "…": "☁ Sincronitzant…", pendent: "☁ Sense connexió (es guarda i s'enviarà)", clau: "⚠ Clau incorrecta" }[e] || "";
+    el.textContent = txt; el.dataset.estat = e;
+  }
   const avui = () => new Date().toISOString().slice(0, 10);
   const dades = (nom) => fetch(BASE + "static/" + nom).then((r) => r.json());
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -307,10 +364,90 @@
     });
   }
 
+  /* ---------- pràctic ---------- */
+  function paginaPractic() {
+    const cfg = SYNC();
+    estatSync(cfg ? "…" : "");
+    if (!cfg) $("#estat-sync").textContent = "☁ Sense sincronitzar (només aquest dispositiu)";
+    // configuració
+    const dlg = $("#dlg-sync");
+    $("#obre-sync").onclick = () => {
+      const c = SYNC() || {};
+      $("#s-url").value = c.url || ""; $("#s-clau").value = c.clau || ""; $("#s-msg").textContent = "";
+      dlg.showModal();
+    };
+    $("#s-tanca").onclick = () => dlg.close();
+    $("#s-treu").onclick = () => { localStorage.removeItem("otec:sync"); dlg.close(); location.reload(); };
+    $("#s-desa").onclick = async () => {
+      const url = $("#s-url").value.trim(), clau = $("#s-clau").value.trim();
+      $("#s-msg").textContent = "Provant la connexió…";
+      try {
+        const j = await (await fetch(url + "?clau=" + encodeURIComponent(clau))).json();
+        if (!j.ok) throw new Error(j.error === "clau" ? "La clau no coincideix amb la del codi." : j.error);
+        lsSet("sync", { url, clau });
+        // puja el que ja tinguis en aquest dispositiu
+        ["repassos", "respostes", "simulacres", "pla"].forEach((k) => {
+          const v = llegeix(k, null);
+          if (v !== null && !j.kv[k]) envia({ accio: "kv", key: k, value: v, t: llegeix("_t:" + k, Date.now()) });
+        });
+        $("#s-msg").textContent = "✓ Connectat. Sincronitzant…";
+        await sincronitza(); setTimeout(() => location.reload(), 600);
+      } catch (e) { $("#s-msg").textContent = "✗ No funciona: " + e.message; }
+    };
+    $("#exporta").onclick = () => {
+      const o = {}; Object.keys(localStorage).filter((k) => k.startsWith("otec:") && !k.startsWith("otec:sync")).forEach((k) => (o[k] = localStorage.getItem(k)));
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(o)], { type: "application/json" }));
+      a.download = "otec-copia-" + avui() + ".json"; a.click();
+    };
+    $("#importa").onchange = (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      f.text().then((t) => { const o = JSON.parse(t); Object.entries(o).forEach(([k, v]) => localStorage.setItem(k, v)); location.reload(); });
+    };
+
+    // pla setmanal
+    dades("pla.json").then((pla) => dades("temari.json").then((tem) => {
+      const fets = new Set(tem.temes.filter((x) => x.fet).map((x) => x.n));
+      const marques = llegeix("pla", {});
+      const d0 = new Date(pla.inici + "T00:00:00");
+      const actual = Math.floor((Date.now() - d0) / (7 * 864e5)) + 1;
+      const fmt = (d) => d.toLocaleDateString("ca", { day: "numeric", month: "short" });
+      $("#pla").innerHTML = pla.setmanes.map((w) => {
+        const ini = new Date(d0.getTime() + (w.s - 1) * 7 * 864e5), fi = new Date(ini.getTime() + 6 * 864e5);
+        const m = marques["S" + w.s] || {};
+        const fet = ["a", "b", "c"].filter((x) => m[x]).length;
+        const estat = w.s < actual ? "passada" : w.s === actual ? "actual" : "futura";
+        const temes = w.temes.map((n) => fets.has(n) ? `<a class="chip ok" href="${urlTema(n)}">T${n}</a>` : `<span class="chip">T${n}</span>`).join("");
+        const fila = (k, nom, txt) => `<label class="pla-tasca ${m[k] ? "feta" : ""}"><input type="checkbox" data-s="${w.s}" data-k="${k}" ${m[k] ? "checked" : ""}>
+          <span class="pla-etq pla-${k}">${nom}</span><span>${esc(txt)}</span></label>`;
+        return `<article class="setmana ${estat}" id="S${w.s}">
+          <header><span class="s-num">S${w.s}</span><span class="s-dates">${fmt(ini)} – ${fmt(fi)}</span>
+          ${estat === "actual" ? '<span class="chip ok">Aquesta setmana</span>' : ""}<span class="s-prog">${fet}/3</span></header>
+          <div class="s-temes">Temes: ${temes}</div>
+          ${fila("a", "Qüestions prèvies", w.a)}${fila("b", "Fora de PAU", w.b)}${fila("c", "SA i simulacres", w.c)}
+        </article>`;
+      }).join("");
+      $$("#pla input").forEach((cb) => (cb.onchange = () => {
+        const mm = llegeix("pla", {}); const k = "S" + cb.dataset.s;
+        mm[k] = Object.assign(mm[k] || {}, { [cb.dataset.k]: cb.checked }); desa("pla", mm);
+        cb.closest("label").classList.toggle("feta", cb.checked);
+        const art = cb.closest("article"); $(".s-prog", art).textContent = $$("input:checked", art).length + "/3";
+      }));
+      const el = document.getElementById("S" + Math.min(Math.max(actual, 1), pla.setmanes.length));
+      if (el) setTimeout(() => el.scrollIntoView({ block: "center" }), 200);
+    }));
+  }
+
   const c = document.body.classList;
-  if (c.contains("tema")) paginaTema();
-  else if (c.contains("inici")) paginaInici();
-  else if (c.contains("simulacre")) paginaSimulacre();
-  else if (c.contains("preguntes")) paginaPreguntes();
-  else if (c.contains("cerca")) paginaCerca();
+  const inicia = () => {
+    if (c.contains("tema")) paginaTema();
+    else if (c.contains("inici")) paginaInici();
+    else if (c.contains("simulacre")) paginaSimulacre();
+    else if (c.contains("preguntes")) paginaPreguntes();
+    else if (c.contains("cerca")) paginaCerca();
+    else if (c.contains("practic")) paginaPractic();
+  };
+  // primer sincronitza (màxim 3 s) i després pinta la pàgina amb les dades al dia
+  if (SYNC()) Promise.race([sincronitza(), new Promise((r) => setTimeout(r, 3000))]).then(inicia);
+  else inicia();
 })();

@@ -319,3 +319,40 @@ select { font: .9rem var(--sans); padding: .5rem; border-radius: 10px; border: 0
   details.preg { break-inside: avoid; box-shadow: none; }
   .contingut h2.cap { break-after: avoid; }
 }
+
+/* ===== Pràctic ===== */
+.hero-pag.taronja { background: radial-gradient(circle at 90% -10%, rgba(224,88,44,.6), transparent 55%), radial-gradient(circle at 0% 130%, rgba(242,177,52,.35), transparent 50%), #16202b; }
+.sync-barra { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin-top: 1rem; }
+.sync-barra .chip { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.2); font-size: .78rem; padding: .35rem .7rem; }
+.avis { background: var(--mem-bg); border: 1px solid #f0d785; border-left: 5px solid var(--mem); border-radius: var(--radius); padding: .8rem 1rem; font-size: .9rem; margin-bottom: 1.2rem; }
+.properament { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .6rem; margin-bottom: 1.5rem; }
+.properament div { background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius); padding: .7rem .85rem; display: flex; flex-direction: column; gap: .2rem; opacity: .75; }
+.properament div::after { content: "Aviat"; font: 700 .62rem var(--sans); text-transform: uppercase; letter-spacing: .1em; color: var(--guio); }
+.properament span { font-size: .8rem; color: var(--muted); }
+.pla { display: grid; gap: .8rem; }
+.setmana { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem .95rem; box-shadow: var(--shadow); }
+.setmana.passada { opacity: .72; }
+.setmana.actual { border: 2px solid var(--guio); box-shadow: 0 10px 30px rgba(224,88,44,.18); opacity: 1; }
+.setmana header { display: flex; align-items: center; gap: .6rem; margin-bottom: .4rem; flex-wrap: wrap; }
+.s-num { font: 800 1.05rem var(--display); background: #16202b; color: #fff; border-radius: 9px; padding: .15rem .55rem; }
+.setmana.actual .s-num { background: var(--guio); }
+.s-dates { font-weight: 600; font-size: .9rem; }
+.s-prog { margin-left: auto; font: 700 .8rem var(--sans); color: var(--muted); }
+.s-temes { display: flex; gap: .3rem; align-items: center; flex-wrap: wrap; font-size: .8rem; color: var(--muted); margin-bottom: .5rem; }
+.s-temes a.chip { text-decoration: none; }
+.pla-tasca { display: grid; grid-template-columns: auto auto 1fr; gap: .55rem; align-items: start; padding: .45rem .3rem; border-top: 1px solid var(--line); font-size: .9rem; cursor: pointer; }
+.pla-tasca input { width: 1.15rem; height: 1.15rem; margin-top: .15rem; accent-color: var(--fitxa); }
+.pla-tasca.feta > span:last-child { text-decoration: line-through; color: var(--muted); }
+.pla-etq { font: 700 .66rem var(--sans); text-transform: uppercase; letter-spacing: .06em; padding: .2rem .45rem; border-radius: 6px; color: #fff; white-space: nowrap; margin-top: .1rem; }
+.pla-a { background: var(--dossier); } .pla-b { background: #8b3fc4; } .pla-c { background: var(--guio); }
+@media (max-width: 560px) { .pla-tasca { grid-template-columns: auto 1fr; } .pla-etq { grid-column: 2; justify-self: start; } .pla-tasca > span:last-child { grid-column: 2; } }
+.dlg { border: 0; border-radius: 18px; padding: 1.3rem; max-width: 520px; width: calc(100% - 2rem); background: var(--card); color: var(--ink); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+.dlg::backdrop { background: rgba(10,14,20,.6); }
+.dlg h3 { margin-top: 0; font-family: var(--display); }
+.dlg p { font-size: .9rem; color: var(--muted); }
+.dlg label { display: block; font: 600 .85rem var(--sans); margin: .6rem 0; }
+.dlg input[type=url], .dlg input[type=text] { display: block; width: 100%; margin-top: .25rem; padding: .6rem .7rem; border-radius: 10px; border: 1px solid var(--line); font: .9rem var(--sans); background: var(--paper); color: var(--ink); }
+.dlg-botons { display: flex; gap: .5rem; flex-wrap: wrap; }
+.dlg label.btn { display: inline-block; margin: 0; }
+.s-msg { min-height: 1.2em; font-weight: 600; color: var(--ink) !important; }
+.dlg hr { border: 0; border-top: 1px solid var(--line); margin: 1rem 0; }

@@ -1,0 +1,165 @@
+{
+ "inici": "2026-11-16",
+ "setmanes": [
+  {
+   "s": 1,
+   "temes": [
+    1,
+    2
+   ],
+   "a": "Energia: centrals, rendiment, combustibles (PAU TI)",
+   "b": "Configurar Arduinoblocks i Tinkercad; llegir 3 programes senzills",
+   "c": "Llegir el Decret 175/2022 (TiD i Tecnologia de 4t): CE, criteris i sabers. Fer-ne una fitxa"
+  },
+  {
+   "s": 2,
+   "temes": [
+    3,
+    4
+   ],
+   "a": "Renovables: hidràulica, FV i punt mort d'inversió",
+   "b": "Cultura: efecte hivernacle, pluja àcida, tipus de turbines",
+   "c": "Llegir el Decret 150/2017 i fer les fitxes de NESE per perfil"
+  },
+  {
+   "s": 3,
+   "temes": [
+    54,
+    55,
+    56
+   ],
+   "a": "Circuits CC i potències amb commutador; CA monofàsica (PAU TI i Electrotècnia)",
+   "b": "analogRead i conversions A/D",
+   "c": "Escriure la plantilla de SA amb els textos fixos (metodologia, avaluació, DUA)"
+  },
+  {
+   "s": 4,
+   "temes": [
+    53
+   ],
+   "a": "LED i resistències, cost de l'energia, instal·lació d'habitatge",
+   "b": "Banc de fotos de components (1a part)",
+   "c": "SA 1 sobre energia (2n d'ESO), sense límit de temps"
+  },
+  {
+   "s": 5,
+   "temes": [
+    47,
+    48
+   ],
+   "a": "Màquines tèrmiques i motor de CC (TI i Electrotècnia)",
+   "b": "Arduino C: if/else, servo, errors típics",
+   "c": "SA 2 a mà, en 90 min. Llegir-la en veu alta i cronometrar-la"
+  },
+  {
+   "s": 6,
+   "temes": [
+    49
+   ],
+   "a": "Motor asíncron: placa de connexions, lliscament (Electrotècnia)",
+   "b": "Cultura: obtenció de metalls i aliatges",
+   "c": "— (Nadal: setmana suau)"
+  },
+  {
+   "s": 7,
+   "temes": [
+    61,
+    62
+   ],
+   "a": "Lògica combinacional: 6 exercicis de PAU, amb NAND-only i EXOR",
+   "b": "Pneumàtica: símbols i circuit d'anada i tornada",
+   "c": "SA 3 sobre electrònica digital (4t)"
+  },
+  {
+   "s": 8,
+   "temes": [
+    10,
+    71
+   ],
+   "a": "Repàs mixt: un examen sencer de TI en 1 h 30 min",
+   "b": "Scratch for Arduino",
+   "c": "SA 4 (3r, projecte de taller). Simulacre 1 amb un pràctic de Balears"
+  },
+  {
+   "s": 9,
+   "temes": [
+    29,
+    38,
+    42
+   ],
+   "a": "Materials: tracció, aliatges, densitat; metrologia i toleràncies (PAU 2025)",
+   "b": "Lectures de peu de rei i micròmetre (10 imatges)",
+   "c": "SA 5"
+  },
+  {
+   "s": 10,
+   "temes": [
+    43,
+    44,
+    45
+   ],
+   "a": "Estàtica: cables, barres, diagrama de cos lliure; mecanismes i transmissions",
+   "b": "Cultura: tractaments tèrmics, ciment, plàstics i tèxtils",
+   "c": "SA 6"
+  },
+  {
+   "s": 11,
+   "temes": [
+    17,
+    18,
+    19,
+    70
+   ],
+   "a": "Organització industrial: taxa de qualitat, fiabilitat, punt mort, avanç",
+   "b": "Arduino: 3 programes complets (sensor + actuador)",
+   "c": "Simulacre 2: Catalunya 2020, supòsit 1 o 2 (3 h + lectura gravada)"
+  },
+  {
+   "s": 12,
+   "temes": [
+    14,
+    9,
+    57,
+    58
+   ],
+   "a": "Electrònica analògica: transistor, font d'alimentació, LED",
+   "b": "Banc de fotos de components (2a part) i fabricació de circuits integrats",
+   "c": "SA 7. Revisió de les preguntes del tribunal"
+  },
+  {
+   "s": 13,
+   "temes": [
+    60,
+    59,
+    63,
+    64
+   ],
+   "a": "Mixt de PAU d'Electrotècnia",
+   "b": "Dibuix: tres vistes i una isomètrica (2 peces)",
+   "c": "Simulacre 3: Catalunya 2024, opció 1 o 2"
+  },
+  {
+   "s": 14,
+   "temes": [
+    46,
+    23,
+    66,
+    69
+   ],
+   "a": "Repàs dels ítems fallats als simulacres",
+   "b": "Repàs de programació i cultura",
+   "c": "Simulacre 4: Catalunya 2020, supòsit alternatiu + lectura davant d'algú"
+  },
+  {
+   "s": 15,
+   "temes": [
+    65,
+    68,
+    67
+   ],
+   "a": "Repàs lleuger",
+   "b": "Repàs de les fitxes",
+   "c": "Simulacre 5: Catalunya 2024, opció alternativa. Últims dies: rellegir plantilla i fitxes de NESE"
+  }
+ ]
+}

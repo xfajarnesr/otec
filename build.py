@@ -146,6 +146,7 @@ def pagina(titol: str, cos: str, arrel: str, classe: str = "") -> str:
   <a class="marca" href="{arrel}index.html"><span class="logo">⚙</span> OTEC</a>
   <nav>
     <a href="{arrel}index.html"><span class="ni">🏠</span><span class="nt">Temes</span></a>
+    <a href="{arrel}practic.html"><span class="ni">🛠️</span><span class="nt">Pràctic</span></a>
     <a href="{arrel}simulacre.html"><span class="ni">🎲</span><span class="nt">Simulacre</span></a>
     <a href="{arrel}preguntes.html"><span class="ni">🃏</span><span class="nt">Preguntes</span></a>
     <a href="{arrel}cerca.html"><span class="ni">🔍</span><span class="nt">Cerca</span></a>
@@ -318,6 +319,36 @@ def main():
 <main><ol id="resultats" class="resultats"></ol></main>
 """
     (SORTIDA / "cerca.html").write_text(pagina("Cerca", cerca_pag, "", classe="cerca"), encoding="utf-8")
+
+    shutil.copy(ARREL / "pla.json", SORTIDA / "static" / "pla.json")
+    practic = """
+<header class="hero-pag taronja"><div class="hero-in"><p class="sobre">Exercici pràctic · 3 h + lectura</p><h1>Part pràctica</h1>
+<p>Pla d'entrenament de 15 setmanes (16 nov – 28 feb). Marca les tres sessions de cada setmana: qüestions prèvies, fora de PAU i SA.</p>
+<div class="sync-barra"><span id="estat-sync" class="chip"></span><button class="btn clar" id="obre-sync">⚙ Sincronització</button></div>
+</div></header>
+<main>
+<div class="avis">⚠ <b>Convocatòria 2027 (EDF/4211/2026):</b> al pràctic <b>no es pot consultar la normativa</b> i l'annex 4 <b>no garanteix que hi hagi SA</b>. Es manté l'entrenament de SA fins que surtin els criteris (≥ 3 setmanes abans), però amb prioritat per a les qüestions tècniques i les destreses.</div>
+<section class="properament">
+  <div><b>📚 Banc de PAU</b><span>TI 2000-25 i Electrotècnia 2000-23, amb registre d'intents i repeticions</span></div>
+  <div><b>📈 Estadístiques</b><span>Encert per bloc, temps per ítem i tipus d'error</span></div>
+  <div><b>🧮 Generadors</b><span>Peu de rei, codi de colors, lògica NAND, Arduino</span></div>
+  <div><b>⏱ Simulacres</b><span>Cronòmetre de 3 h per fases i lectura de 20 min</span></div>
+</section>
+<h2 class="seccio">Pla setmanal</h2>
+<div id="pla" class="pla"></div>
+</main>
+<dialog id="dlg-sync" class="dlg">
+  <h3>Sincronització amb el full de Google</h3>
+  <p>Enganxa l'URL de l'aplicació web (acaba en <code>/exec</code>) i la clau que vas posar al codi. Ho has de fer un cop a cada dispositiu.</p>
+  <label>URL<input id="s-url" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+  <label>Clau<input id="s-clau" type="text" autocomplete="off"></label>
+  <p id="s-msg" class="s-msg"></p>
+  <div class="dlg-botons"><button class="btn gran" id="s-desa">Connecta</button><button class="btn" id="s-tanca">Tanca</button><button class="btn ko" id="s-treu">Desconnecta</button></div>
+  <hr><p>Còpia de seguretat de les dades d'aquest dispositiu:</p>
+  <div class="dlg-botons"><button class="btn" id="exporta">⬇ Exporta</button><label class="btn">⬆ Importa<input id="importa" type="file" accept=".json" hidden></label></div>
+</dialog>
+"""
+    (SORTIDA / "practic.html").write_text(pagina("Pràctic", practic, "", classe="practic"), encoding="utf-8")
 
     (SORTIDA / "manifest.webmanifest").write_text(json.dumps({
         "name": "OTEC · Temes de Tecnologia", "short_name": "OTEC", "start_url": "./index.html",
