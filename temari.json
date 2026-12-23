@@ -1,5 +1,5 @@
 {
-  "blocs": {"A": "Energia i medi ambient", "B": "Projecte i informàtica", "C": "Seguretat i aula-taller", "D": "Representació gràfica", "E": "Materials", "F": "Mesura", "G": "Mecànica i estructures", "H": "Màquines", "I": "Electricitat i instal·lacions", "J": "Electrònica", "K": "Pneumàtica i hidràulica", "L": "Electrònica digital", "M": "Control i automatització"},
+  "blocs": {"A": "Energia i medi ambient", "B": "Projecte i informàtica", "C": "Seguretat i aula-taller", "D": "Representació gràfica", "E": "Materials", "F": "Mesura", "G": "Mecànica i estructures", "H": "Màquines", "I": "Electricitat i instal·lacions", "J": "Electrònica", "K": "Pneumàtica i hidràulica", "L": "Electrònica digital", "M": "Control i automatització", "N": "Història i societat", "O": "Producció i empresa", "P": "Dibuix i disseny", "Q": "Materials i oficis", "R": "Instal·lacions i electrodomèstics"},
   "temes": [
     [1, "A", "Producció i transformació de l'energia"],
     [2, "A", "Transport i distribució de l'energia"],
@@ -44,13 +44,38 @@
   ],
   "prioritat": {"1": [1, "nucli"], "2": [2, "nucli"], "3": [3, "nucli"], "4": [4, "nucli"], "9": [27, "tercer"], "10": [14, "nucli"], "14": [26, "tercer"], "17": [22, "segon"], "18": [23, "segon"], "19": [24, "segon"], "71": [15, "nucli"], "23": [35, "tercer"], "29": [16, "segon"], "38": [17, "segon"], "42": [18, "segon"], "43": [19, "segon"], "44": [20, "segon"], "45": [21, "segon"], "46": [34, "tercer"], "47": [9, "nucli"], "48": [10, "nucli"], "49": [11, "nucli"], "53": [8, "nucli"], "54": [5, "nucli"], "55": [6, "nucli"], "56": [7, "nucli"], "57": [28, "tercer"], "58": [29, "tercer"], "59": [31, "tercer"], "60": [30, "tercer"], "61": [12, "nucli"], "62": [13, "nucli"], "63": [32, "tercer"], "64": [33, "tercer"], "65": [38, "tercer"], "66": [36, "tercer"], "67": [40, "tercer"], "68": [39, "tercer"], "69": [37, "tercer"], "70": [25, "segon"]},
   "reserva": [
-    [5, 41, "Desenvolupament científic i tècnic al llarg de la història"],
-    [6, 42, "Conseqüències econòmiques i socials del desenvolupament tècnic"],
-    [7, 43, "La tecnologia i l'organització tècnica i social del treball"],
-    [8, 44, "Desenvolupament del transport, les comunicacions i la informació"],
-    [52, 45, "Instal·lacions de calefacció"],
-    [41, 46, "Acabats i tractaments dels metalls"],
-    [50, 47, "Electrodomèstics"],
-    [39, 48, "Metalls no fèrrics i aliatges"]
+    [5, 41, "N", "Desenvolupament científic i tècnic al llarg de la història"],
+    [6, 42, "N", "Conseqüències econòmiques i socials del desenvolupament tècnic"],
+    [7, 43, "N", "La tecnologia i l'organització tècnica i social del treball"],
+    [8, 44, "N", "Desenvolupament del transport, les comunicacions i la informació"],
+    [52, 45, "R", "Instal·lacions de calefacció"],
+    [41, 46, "Q", "Acabats i tractaments dels metalls"],
+    [50, 47, "R", "Electrodomèstics"],
+    [39, 48, "Q", "Metalls no fèrrics i aliatges"]
+  ],
+  "resta": [
+    [11, "O", "Producció agropecuària. Projecte agrícola escolar"],
+    [12, "O", "Tractament, conservació i transport dels aliments"],
+    [13, "O", "Distribució i comercialització de productes. El mercat"],
+    [15, "O", "Planificació, organització i seguiment de la producció"],
+    [16, "O", "Administració de recursos i gestió de mitjans a l'empresa"],
+    [20, "P", "Materials, instruments i tècniques de dibuix i disseny gràfic"],
+    [21, "P", "Traçats geomètrics bàsics"],
+    [22, "P", "Representació en sistema dièdric"],
+    [24, "P", "Perspectiva cònica frontal i obliqua"],
+    [25, "P", "Normalització i simbologia en dibuix tècnic"],
+    [26, "P", "Elements d'expressió visual en dues i tres dimensions"],
+    [27, "P", "Qualitats del color. Mescles i interaccions"],
+    [28, "Q", "Qualitats expressives i sensorials dels materials"],
+    [30, "Q", "Els plàstics: tipologia, propietats i identificació"],
+    [31, "Q", "Conformació, mecanització i unió de plàstics"],
+    [32, "Q", "Materials tèxtils. Lligaments i teixits bàsics"],
+    [33, "Q", "Tècniques bàsiques de confecció"],
+    [34, "Q", "Materials de construcció"],
+    [35, "Q", "Tècniques bàsiques d'obra"],
+    [36, "Q", "La fusta: propietats, obtenció, acabats i tractaments"],
+    [37, "Q", "Tècniques per donar forma i unir peces de fusta"],
+    [40, "Q", "Mecanització, conformació i unió de peces metàl·liques"],
+    [51, "R", "Instal·lacions d'aigua"]
   ]
 }

@@ -22,7 +22,8 @@
 .bloc-A { --b: #e08a1e; } .bloc-B { --b: #6a54c9; } .bloc-C { --b: #cf3b30; } .bloc-D { --b: #9a6b3f; }
 .bloc-E { --b: #55788a; } .bloc-F { --b: #1f9c8d; } .bloc-G { --b: #3b5b86; } .bloc-H { --b: #e3613f; }
 .bloc-I { --b: #2167b5; } .bloc-J { --b: #8b3fc4; } .bloc-K { --b: #0a93c4; } .bloc-L { --b: #2c9a4b; }
-.bloc-M { --b: #b8297f; }
+.bloc-M { --b: #b8297f; } .bloc-N { --b: #a0522d; } .bloc-O { --b: #6f7d1c; } .bloc-P { --b: #c25a86; }
+.bloc-Q { --b: #7a5f4a; } .bloc-R { --b: #148577; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }

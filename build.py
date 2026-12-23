@@ -182,6 +182,12 @@ def main():
     shutil.copytree(ARREL / "static", SORTIDA / "static")
     (SORTIDA / ".nojekyll").write_text("")
 
+    # Els 71 temes oficials: selecció (40), reserva (8) i la resta, que va al final per número
+    tots = ([(n, b, t, *temari["prioritat"][str(n)]) for n, b, t in temari["temes"]] +
+            [(n, b, t, o, "reserva") for n, o, b, t in temari["reserva"]] +
+            [(n, b, t, 100 + n, "fora") for n, b, t in temari["resta"]])
+    bloc_de = {n: b for n, b, *_ in tots}
+
     fets = {}
     totes_preguntes, cerca = [], []
 
@@ -189,7 +195,7 @@ def main():
         num = int(carpeta.name[4:])
         primera = (carpeta / "guio.md").read_text(encoding="utf-8").splitlines()[0]
         titol = primera.split("·", 1)[1].strip() if "·" in primera else carpeta.name
-        bloc = next((b for n, b, _ in temari["temes"] if n == num), "R")
+        bloc = bloc_de[num]
         desti = SORTIDA / "tema" / f"{num:02d}"
         desti.mkdir(parents=True)
         if (carpeta / "img").exists():
@@ -235,7 +241,7 @@ def main():
 <header class="hero-tema">
   <div class="hero-in">
     <div class="hero-txt">
-      <a class="pill" href="../../seguiment.html">{html.escape(blocs.get(bloc, 'Reserva'))}</a>
+      <a class="pill" href="../../seguiment.html">{html.escape(blocs[bloc])}</a>
       <div class="hero-num">Tema {num}</div>
       <h1>{html.escape(titol)}</h1>
       <div class="stats">
@@ -262,12 +268,8 @@ def main():
                      "minuts": minuts, "preguntes": stats["preguntes"]}
 
     dades = {"blocs": blocs,
-             "temes": [dict({"n": n, "bloc": b, "titol": t, "fet": n in fets,
-                             "ordre": temari["prioritat"][str(n)][0], "cercle": temari["prioritat"][str(n)][1]},
-                            **fets.get(n, {}))
-                       for n, b, t in temari["temes"]] +
-                      [dict({"n": n, "bloc": "R", "titol": t, "fet": n in fets, "ordre": o, "cercle": "reserva"},
-                            **fets.get(n, {})) for n, o, t in temari["reserva"]]}
+             "temes": [dict({"n": n, "bloc": b, "titol": t, "fet": n in fets, "ordre": o, "cercle": c},
+                            **fets.get(n, {})) for n, b, t, o, c in tots]}
     (SORTIDA / "static" / "temari.json").write_text(json.dumps(dades, ensure_ascii=False), encoding="utf-8")
     (SORTIDA / "static" / "preguntes.json").write_text(json.dumps(totes_preguntes, ensure_ascii=False), encoding="utf-8")
     (SORTIDA / "static" / "cerca.json").write_text(json.dumps(cerca, ensure_ascii=False), encoding="utf-8")
@@ -352,7 +354,7 @@ def main():
 </div></header>
 <main>
 <div class="s-cap"><div class="vistes" role="group" aria-label="Vista"><button class="btn" data-vista="ordre">☰ El meu ordre</button><button class="btn" data-vista="prob">📈 Probabilitat</button><button class="btn" data-vista="blocs">▦ Per blocs</button></div>
-<select id="s-filtre" aria-label="Filtre"><option value="tots">Tots els temes</option><option value="fets">Només elaborats</option><option value="no">Per elaborar</option><option value="toca">Toca repassar</option></select></div>
+<select id="s-filtre" aria-label="Filtre"><option value="tots">Tots 71 temes</option><option value="fets">Només elaborats</option><option value="no">Per elaborar</option><option value="toca">Toca repassar</option></select></div>
 <div id="v-ordre">
 <p class="peu-g" id="s-ajuda">Arrossega <b>⠿</b> per canviar l'ordre, o toca'l per triar la posició. Toca les estrelles per dir com tens el tema.</p>
 <ol id="s-taula" class="s-taula"></ol>

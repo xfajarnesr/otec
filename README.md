@@ -7,7 +7,7 @@ Web per estudiar els temes de l'adquisició de l'especialitat de Tecnologia (202
 ## Què hi ha
 
 - **Avui** (inici): el tema que toca, què pots fer segons el temps que tens, el mapa dels temes per nivell, la probabilitat si l'examen fos avui i la setmana del pràctic.
-- **Temes**: els 40 temes i els 8 de reserva en l'ordre de preparació, que es pot canviar arrossegant. Cada tema té un nivell de 0 (per elaborar) a 6 estrelles (1 = elaborat, posat automàticament). Mostra la probabilitat acumulada: 1 − C(71−k,5)/C(71,5).
+- **Temes**: els 71 temes oficials en l'ordre de preparació (40 de la selecció, 8 de reserva i, al final, els 23 que queden fora), que es pot canviar arrossegant. Cada tema té un nivell de 0 (per elaborar) a 6 estrelles (1 = elaborat, posat automàticament). Mostra la probabilitat acumulada: 1 − C(71−k,5)/C(71,5).
 - **Cada tema**: pestanyes **Guió**, **Dossier** i **Fitxa**, amb cronòmetre d'assaig de 20 min i les estrelles al final per apuntar el repàs amb un toc.
 - **Pràctic**: pla d'entrenament de 15 setmanes amb les tres sessions setmanals (qüestions prèvies, fora de PAU, SA). Properament: banc de PAU, estadístiques, generadors i simulacres de 3 h.
 - **Simulacre**: treu 5 temes dels 71, en tries un i hi ha cronòmetre de 2 h / 20 min / 10 min.

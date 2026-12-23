@@ -143,7 +143,7 @@
   const QUE = [["dossier", "📘", "Dossier"], ["guio", "🎤", "Guió"], ["preguntes", "❓", "Preguntes"], ["assaig", "🗣️", "Assaig en veu alta"]];
   const NIVELLS = ["Per elaborar", "Elaborat", "Em sona", "L'entenc llegint-lo", "L'explico amb el guió", "L'explico quasi sense mirar", "A punt per al tribunal"];
   const DIES = [4, 2, 2, 4, 8, 15, 25];               // dies fins al repàs següent, segons el nivell
-  const NOM_CERCLE = { nucli: "Nucli", segon: "Segon cercle", tercer: "Tercer cercle", reserva: "Reserva" };
+  const NOM_CERCLE = { nucli: "Nucli", segon: "Segon cercle", tercer: "Tercer cercle", reserva: "Reserva", fora: "No triat" };
   const clauSeg = (n) => "seg:" + String(n).padStart(2, "0");
   const nivellDe = (s) => s.v || (s.n ? s.n + 1 : 0);
   const sessions = (n) => llegeix(clauSeg(n), []).filter((s) => !s.x)
@@ -165,7 +165,7 @@
     `<button type="button" class="${i <= dom ? "ple" : ""}" data-est="${n}" data-v="${i}" data-q="${q}" aria-pressed="${i === dom}" title="${i} · ${NIVELLS[i]}" aria-label="${i}: ${NIVELLS[i]}">★</button>`).join("")}</span>`;
   // Probabilitat que, de 5 temes trets dels 71, n'hi hagi almenys un d'un grup de k
   const prob = (k) => { let c = 1; for (let i = 0; i < 5; i++) c *= Math.max(0, 71 - k - i) / (71 - i); return 1 - c; };
-  const pct = (p) => (p > .99 && p < 1 ? (100 * p).toFixed(1).replace(".", ",") : Math.round(100 * p)) + " %";
+  const pct = (p) => (p > .9995 && p < 1 ? "> 99,9" : p > .99 && p < 1 ? (100 * p).toFixed(1).replace(".", ",") : Math.round(100 * p)) + " %";
   // L'ordre propi es desa a «ordre»; si no n'hi ha, val el del full de control
   function enOrdre(temes) {
     const meu = llegeix("ordre", null) || [];
@@ -283,9 +283,9 @@
 
         // vista per blocs
         const perBloc = {}; ord.forEach((x) => (perBloc[x.bloc] = perBloc[x.bloc] || []).push(x));
-        $("#blocs").innerHTML = [...Object.keys(t.blocs), "R"].map((b) => {
+        $("#blocs").innerHTML = Object.keys(t.blocs).map((b) => {
           const ll = (perBloc[b] || []).filter(passa); if (!ll.length) return "";
-          return `<section class="bloc bloc-${b}"><div class="bloc-cap"><span class="bloc-lletra">${b}</span><h2>${esc(t.blocs[b] || "Reserva")}</h2>
+          return `<section class="bloc bloc-${b}"><div class="bloc-cap"><span class="bloc-lletra">${b}</span><h2>${esc(t.blocs[b])}</h2>
             <span class="compte">${ll.filter((x) => x.fet).length}/${ll.length}</span></div><div class="graella">${ll.map((x) => targeta(x, R[x.n])).join("")}</div></section>`;
         }).join("");
         $("#v-ordre").hidden = vista !== "ordre"; $("#blocs").hidden = vista !== "blocs"; $("#v-prob").hidden = vista !== "prob"; $("#s-filtre").hidden = vista === "prob";
@@ -498,7 +498,7 @@
           ["2 h 30", "🎲", "Simulacre sencer", null, "simulacre.html", "sim"],
         ].map(([m, e, q, y, u, c]) => `<a class="tm tm-${c}" href="${u}"><b>${m}</b><span class="tm-e">${e}</span><span class="tm-q">${q}<small>${y ? `T${y.n} · ${esc(y.titol)}` : "5 boles, com el dia de la prova"}</small></span></a>`).join("");
 
-        $("#a-mapa").innerHTML = ord.map((y) => { const cos = `<b>${y.n}</b>${R[y.n].n && R[y.n].falten <= 0 ? '<em aria-label="toca repassar"></em>' : ""}`, tit = `Tema ${y.n} · ${esc(y.titol)} · ${NIVELLS[R[y.n].dom]}`;
+        $("#a-mapa").innerHTML = ord.filter((y) => y.fet || y.cercle !== "fora").map((y) => { const cos = `<b>${y.n}</b>${R[y.n].n && R[y.n].falten <= 0 ? '<em aria-label="toca repassar"></em>' : ""}`, tit = `Tema ${y.n} · ${esc(y.titol)} · ${NIVELLS[R[y.n].dom]}`;
           return y.fet ? `<a class="n${R[y.n].dom}" href="${urlTema(y.n)}" title="${tit}">${cos}</a>` : `<span class="n0" title="${tit}">${cos}</span>`; }).join("");
         $("#a-escala").innerHTML = escala() + '<span><i class="q pt"></i>Toca repassar</span>';
         const k = (v) => ord.filter((y) => R[y.n].dom >= v).length;
@@ -553,7 +553,7 @@
       hist.push(entrada); desa("simulacres", hist);
       $("#bola").innerHTML = bola.map((n, i) => {
         const x = info(n);
-        const estat = !x ? "Fora de la llista" : x.fet ? `Nivell ${resumTema(n).dom} de 6` : "A la llista, per elaborar";
+        const estat = x.fet ? `Nivell ${resumTema(n).dom} de 6` : x.cercle === "fora" ? "Fora de la selecció" : "Per elaborar";
         return `<div class="bola-tema ${x ? "bloc-" + x.bloc : ""} ${x && x.fet ? "preparat" : ""}" style="animation-delay:${i * 90}ms">
           <span class="n">${n}</span><span class="tx">${x ? esc(x.titol) : "—"}</span>
           <span class="chip ${x && x.fet ? "ok" : ""}">${estat}</span>
