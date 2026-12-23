@@ -18,6 +18,9 @@ SECCIONS = [("guio", "Guió", "🎤"), ("dossier", "Dossier", "📘"), ("fitxa",
 PORTADES = ["mapa_tema.png", "mapa_D.png", "cop_ull.png", "mapa_vectors.png"]
 KATEX = "static/katex/"
 PARAULES_MINUT = 200
+NAV = [("index.html", "🚀", "Avui", "inici"), ("seguiment.html", "📚", "Temes", "seguiment"),
+       ("preguntes.html", "🃏", "Preguntes", "preguntes"), ("simulacre.html", "🎲", "Simulacre", "simulacre"),
+       ("practic.html", "🛠️", "Pràctic", "practic")]
 SINCRO = """<div class="sync-barra"><span id="estat-sync" class="chip"></span><button class="btn clar" id="obre-sync">⚙ Sincronització</button></div>"""
 DLG_SINCRO = """
 <dialog id="dlg-sync" class="dlg">
@@ -157,14 +160,8 @@ def pagina(titol: str, cos: str, arrel: str, classe: str = "") -> str:
 <div class="progres-lectura" id="progres-lectura"></div>
 <header class="barra">
   <a class="marca" href="{arrel}index.html"><span class="logo">⚙</span> OTEC</a>
-  <nav>
-    <a href="{arrel}index.html"><span class="ni">🏠</span><span class="nt">Temes</span></a>
-    <a href="{arrel}seguiment.html"><span class="ni">📈</span><span class="nt">Seguiment</span></a>
-    <a href="{arrel}practic.html"><span class="ni">🛠️</span><span class="nt">Pràctic</span></a>
-    <a href="{arrel}simulacre.html"><span class="ni">🎲</span><span class="nt">Simulacre</span></a>
-    <a href="{arrel}preguntes.html"><span class="ni">🃏</span><span class="nt">Preguntes</span></a>
-    <a href="{arrel}cerca.html"><span class="ni">🔍</span><span class="nt">Cerca</span></a>
-  </nav>
+  <nav class="nav-p" aria-label="Principal">{"".join(f'<a href="{arrel}{u}"{" aria-current=page" if c in classe.split() else ""}><span class="ni">{e}</span><span class="nt">{n}</span></a>' for u, e, n, c in NAV)}</nav>
+  <a class="lupa" href="{arrel}cerca.html" aria-label="Cerca">🔍</a>
 </header>
 {cos}
 <button class="amunt" id="amunt" aria-label="Torna a dalt">↑</button>
@@ -192,7 +189,7 @@ def main():
         num = int(carpeta.name[4:])
         primera = (carpeta / "guio.md").read_text(encoding="utf-8").splitlines()[0]
         titol = primera.split("·", 1)[1].strip() if "·" in primera else carpeta.name
-        bloc = next((b for n, b, _ in temari["temes"] if n == num), "")
+        bloc = next((b for n, b, _ in temari["temes"] if n == num), "R")
         desti = SORTIDA / "tema" / f"{num:02d}"
         desti.mkdir(parents=True)
         if (carpeta / "img").exists():
@@ -238,7 +235,7 @@ def main():
 <header class="hero-tema">
   <div class="hero-in">
     <div class="hero-txt">
-      <a class="pill" href="../../index.html#bloc-{bloc}">Bloc {bloc} · {html.escape(blocs.get(bloc, ''))}</a>
+      <a class="pill" href="../../seguiment.html">{html.escape(blocs.get(bloc, 'Reserva'))}</a>
       <div class="hero-num">Tema {num}</div>
       <h1>{html.escape(titol)}</h1>
       <div class="stats">
@@ -248,7 +245,7 @@ def main():
         <button class="btn clar principal" id="marca-repas" data-tema="{num}">＋ Apunta un repàs</button>
         <button class="btn clar" onclick="window.print()">🖨️ Imprimir</button>
       </div>
-      <a class="estat-tema" id="estat-tema" href="../../seguiment.html"></a>
+      <div class="estat-tema" id="estat-tema"></div>
     </div>
     {img_hero}
   </div>
@@ -268,7 +265,9 @@ def main():
              "temes": [dict({"n": n, "bloc": b, "titol": t, "fet": n in fets,
                              "ordre": temari["prioritat"][str(n)][0], "cercle": temari["prioritat"][str(n)][1]},
                             **fets.get(n, {}))
-                       for n, b, t in temari["temes"]]}
+                       for n, b, t in temari["temes"]] +
+                      [dict({"n": n, "bloc": "R", "titol": t, "fet": n in fets, "ordre": o, "cercle": "reserva"},
+                            **fets.get(n, {})) for n, o, t in temari["reserva"]]}
     (SORTIDA / "static" / "temari.json").write_text(json.dumps(dades, ensure_ascii=False), encoding="utf-8")
     (SORTIDA / "static" / "preguntes.json").write_text(json.dumps(totes_preguntes, ensure_ascii=False), encoding="utf-8")
     (SORTIDA / "static" / "cerca.json").write_text(json.dumps(cerca, ensure_ascii=False), encoding="utf-8")
@@ -276,16 +275,25 @@ def main():
     inici = """
 <header class="hero-inici">
   <div class="hero-in">
-    <p class="sobre">Adquisició de l'especialitat · Tecnologia 2027</p>
-    <h1>Els meus temes</h1>
-    <div class="xifres" id="xifres"></div>
-    <div class="barra-progres"><div id="progres"></div></div>
-    <div class="hero-enll"><a class="continua" id="continua" hidden></a><a class="continua fosc" id="toca" href="seguiment.html" hidden></a></div>
+    <p class="sobre" id="a-data"></p>
+    <h1>Posa-m'hi</h1>
+    <div id="a-tema"></div>
   </div>
 </header>
-<main><section id="blocs"></section></main>
+<main>
+<h2 class="seccio">Quant temps tens?</h2>
+<div class="temps" id="a-temps"></div>
+<div class="s-cap"><h2 class="seccio">Els teus temes, en ordre</h2><a class="enll" href="seguiment.html">Ordena'ls i valora'ls →</a></div>
+<div class="mapa" id="a-mapa"></div>
+<div class="escala" id="a-escala"></div>
+<div class="duo">
+  <section class="caixa"><h2 class="seccio">Si l'examen fos avui</h2><div id="a-prob"></div></section>
+  <section class="caixa"><h2 class="seccio">Els últims 14 dies</h2><div id="a-dies"></div></section>
+</div>
+<section class="caixa" id="a-practic" hidden></section>
+</main>
 """
-    (SORTIDA / "index.html").write_text(pagina("Temes", inici, "", classe="inici"), encoding="utf-8")
+    (SORTIDA / "index.html").write_text(pagina("Avui", inici, "", classe="inici"), encoding="utf-8")
 
     simulacre = """
 <header class="hero-pag"><div class="hero-in"><p class="sobre">Assaig de l'oral</p><h1>Simulacre d'examen</h1>
@@ -316,6 +324,7 @@ def main():
 </div>
 <p id="p-estat"></p></div></header>
 <main>
+<div class="ronda" id="p-ronda"></div>
 <div class="targeta" id="targeta">
   <div class="t-tema" id="t-tema"></div>
   <div class="t-preg" id="t-preg"></div>
@@ -338,27 +347,28 @@ def main():
     (SORTIDA / "cerca.html").write_text(pagina("Cerca", cerca_pag, "", classe="cerca"), encoding="utf-8")
 
     seguiment = """
-<header class="hero-pag verd"><div class="hero-in"><p class="sobre">Domini i repassos</p><h1>Seguiment</h1>
-<div class="xifres" id="s-xifres"></div>
+<header class="hero-pag verd"><div class="hero-in"><p class="sobre">Ordre, domini i probabilitat</p><h1>Els meus temes</h1>
 """ + SINCRO + """
 </div></header>
 <main>
-<h2 class="seccio">Què toca ara</h2>
-<div id="s-toca" class="toca"></div>
-<div class="s-cap"><h2 class="seccio">Tots els temes</h2>
-<div class="filtres">
-  <select id="s-filtre" aria-label="Filtre"><option value="fets">Temes preparats</option><option value="tots">Els 40 temes</option>
-    <option value="nucli">Nucli</option><option value="segon">Segon cercle</option><option value="tercer">Tercer cercle</option></select>
-  <select id="s-ordre" aria-label="Ordre"><option value="prep">Per ordre de preparació</option><option value="num">Per número</option>
-    <option value="dom">Menys dominats primer</option><option value="data">Més temps sense mirar</option></select>
-</div></div>
-<div class="llegenda" id="s-llegenda"></div>
-<div id="s-taula" class="s-taula"></div>
+<div class="s-cap"><div class="vistes" role="group" aria-label="Vista"><button class="btn" data-vista="ordre">☰ El meu ordre</button><button class="btn" data-vista="prob">📈 Probabilitat</button><button class="btn" data-vista="blocs">▦ Per blocs</button></div>
+<select id="s-filtre" aria-label="Filtre"><option value="tots">Tots els temes</option><option value="fets">Només elaborats</option><option value="no">Per elaborar</option><option value="toca">Toca repassar</option></select></div>
+<div id="v-ordre">
+<p class="peu-g" id="s-ajuda">Arrossega <b>⠿</b> per canviar l'ordre, o toca'l per triar la posició. Toca les estrelles per dir com tens el tema.</p>
+<ol id="s-taula" class="s-taula"></ol>
+<button class="btn" id="s-reset" hidden>↺ Torna a l'ordre original</button>
+</div>
+<section class="caixa" id="v-prob" hidden><h2 class="seccio">Probabilitat que et surti almenys un tema</h2>
+<p class="peu-g">Cada barra suma un tema, seguint el teu ordre: l'alçada és la probabilitat acumulada que, de les 5 boles, almenys una sigui d'un tema dels que portes fins allà.</p>
+<div class="graf" id="s-graf"></div>
+<div class="escala" id="s-escala"></div>
+<div class="nivprob" id="s-prob"></div></section>
+<div id="blocs" hidden></div>
 <h2 class="seccio">Últims repassos</h2>
 <ul id="s-diari" class="diari"></ul>
 </main>
 """
-    (SORTIDA / "seguiment.html").write_text(pagina("Seguiment", seguiment + DLG_SINCRO, "", classe="seguiment"), encoding="utf-8")
+    (SORTIDA / "seguiment.html").write_text(pagina("Temes", seguiment + DLG_SINCRO, "", classe="seguiment"), encoding="utf-8")
 
     shutil.copy(ARREL / "pla.json", SORTIDA / "static" / "pla.json")
     practic = """

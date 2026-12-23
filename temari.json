@@ -42,5 +42,15 @@
     [69, "M", "Elements actuadors"],
     [70, "M", "Control programat"]
   ],
-  "prioritat": {"1": [1, "nucli"], "2": [2, "nucli"], "3": [3, "nucli"], "4": [4, "nucli"], "9": [27, "tercer"], "10": [14, "nucli"], "14": [26, "tercer"], "17": [22, "segon"], "18": [23, "segon"], "19": [24, "segon"], "71": [15, "nucli"], "23": [35, "tercer"], "29": [16, "segon"], "38": [17, "segon"], "42": [18, "segon"], "43": [19, "segon"], "44": [20, "segon"], "45": [21, "segon"], "46": [34, "tercer"], "47": [9, "nucli"], "48": [10, "nucli"], "49": [11, "nucli"], "53": [8, "nucli"], "54": [5, "nucli"], "55": [6, "nucli"], "56": [7, "nucli"], "57": [28, "tercer"], "58": [29, "tercer"], "59": [31, "tercer"], "60": [30, "tercer"], "61": [12, "nucli"], "62": [13, "nucli"], "63": [32, "tercer"], "64": [33, "tercer"], "65": [38, "tercer"], "66": [36, "tercer"], "67": [40, "tercer"], "68": [39, "tercer"], "69": [37, "tercer"], "70": [25, "segon"]}
+  "prioritat": {"1": [1, "nucli"], "2": [2, "nucli"], "3": [3, "nucli"], "4": [4, "nucli"], "9": [27, "tercer"], "10": [14, "nucli"], "14": [26, "tercer"], "17": [22, "segon"], "18": [23, "segon"], "19": [24, "segon"], "71": [15, "nucli"], "23": [35, "tercer"], "29": [16, "segon"], "38": [17, "segon"], "42": [18, "segon"], "43": [19, "segon"], "44": [20, "segon"], "45": [21, "segon"], "46": [34, "tercer"], "47": [9, "nucli"], "48": [10, "nucli"], "49": [11, "nucli"], "53": [8, "nucli"], "54": [5, "nucli"], "55": [6, "nucli"], "56": [7, "nucli"], "57": [28, "tercer"], "58": [29, "tercer"], "59": [31, "tercer"], "60": [30, "tercer"], "61": [12, "nucli"], "62": [13, "nucli"], "63": [32, "tercer"], "64": [33, "tercer"], "65": [38, "tercer"], "66": [36, "tercer"], "67": [40, "tercer"], "68": [39, "tercer"], "69": [37, "tercer"], "70": [25, "segon"]},
+  "reserva": [
+    [5, 41, "Desenvolupament científic i tècnic al llarg de la història"],
+    [6, 42, "Conseqüències econòmiques i socials del desenvolupament tècnic"],
+    [7, 43, "La tecnologia i l'organització tècnica i social del treball"],
+    [8, 44, "Desenvolupament del transport, les comunicacions i la informació"],
+    [52, 45, "Instal·lacions de calefacció"],
+    [41, 46, "Acabats i tractaments dels metalls"],
+    [50, 47, "Electrodomèstics"],
+    [39, 48, "Metalls no fèrrics i aliatges"]
+  ]
 }
