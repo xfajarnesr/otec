@@ -44,6 +44,8 @@ L'impacte d'una societat es pot resumir amb la identitat d'Ehrlich i Holdren: $I
 
 Els **recursos no renovables** (combustibles fòssils, minerals metàl·lics, àrids) són finits a escala humana. Els **renovables** (aigua, fusta, pesca, sòl fèrtil) es regeneren, però deixen de ser-ho si els explotem més de pressa del que es recuperen: un aqüífer sobreexplotat es salinitza i un sòl erosionat necessita segles per refer-se. L'explotació té impactes propis abans de fabricar res. La mineria a cel obert altera el relleu, genera estèrils i pot provocar **drenatge àcid** (l'aigua de pluja oxida els sulfurs i arrossega metalls). Les grans preses modifiquen el règim dels rius i retenen sediments. La tala sense gestió erosiona el sòl i redueix la biodiversitat.
 
+**Un cas real: Aznalcóllar (Sevilla, 1998).** Es va trencar el mur de la bassa d'una mina de pirita i es van abocar uns **6 hm³** d'aigües àcides i fangs amb metalls pesants. Van afectar 63 km dels rius Agrio i Guadiamar i més de 4.600 ha, a les portes de Doñana (Fundación Descubre, 2018). Avui la zona és un corredor verd protegit. El cas ensenya que l'impacte d'una mina no s'acaba al forat: els **residus miners** s'han de vigilar durant dècades.
+
 Avui el debat ha passat del petroli a les **matèries primeres crítiques** (liti, cobalt, terres rares, coure) que necessiten les bateries, els aerogeneradors i l'electrònica: la transició energètica també té una petjada minera. El Reglament europeu de matèries primeres crítiques (UE) 2024/1252 fixa per al 2030 que la UE extregui el 10 % del que consumeix, en processi el 40 % i n'obtingui el **25 % del reciclatge**.
 
 ## 2.2 Què és un impacte ambiental
@@ -53,6 +55,10 @@ Hi ha **impacte ambiental** quan una acció (un projecte, un pla, una activitat)
 ## 2.3 L'anàlisi del cicle de vida (ACV) ★
 
 Un producte no contamina només quan s'usa. Un cotxe elèctric no emet res pel tub d'escapament, però la fabricació de la bateria, l'electricitat que el carrega i el reciclatge final tenen emissions. L'**ACV** (normes **ISO 14040 i 14044**) quantifica els impactes de totes les etapes: extracció de matèries primeres, fabricació, transport, ús i fi de vida. Es fa en quatre fases: definir l'objectiu i la **unitat funcional** (per exemple, «transportar una persona 150.000 km»), fer l'**inventari** d'entrades i sortides, **avaluar** els impactes en categories (canvi climàtic, acidificació, eutrofització, consum d'aigua...) i **interpretar** els resultats. La **petjada de carboni** (kg de CO₂ equivalent) és la categoria més coneguda, però no l'única.
+
+**Un ACV amb números: got reutilitzable o d'un sol ús?** Suposem que fabricar el reutilitzable emet 100 g de CO₂ eq. i cada rentat, 5 g, i que cada got d'un sol ús n'emet 20 g (valors il·lustratius). El reutilitzable compensa a partir de $N=\dfrac{100}{20-5}\approx 6{,}7$, és a dir, del **setè ús**. Si es renta amb molta aigua calenta (15 g), el llindar puja fins a 20 usos. La conclusió val per a qualsevol producte: el resultat depèn de la **unitat funcional** i de **com** s'usa, no només del material.
+
+![](img/llindar_acv.png){width=16.5cm}
 
 ![](img/lineal_circular.png){width=16.5cm}
 
@@ -137,6 +143,8 @@ La base és europea (Directiva 2011/92/UE, modificada per la 2014/52/UE) i, a Es
 Els mètodes **d'identificació** són qualitatius. Les **llistes de control** recorden quins factors cal mirar. Les **matrius causa-efecte** creuen accions i factors; la més coneguda és la **matriu de Leopold** (Servei Geològic dels EUA, 1971), amb 100 accions i 88 factors ambientals. A cada cel·la s'hi anota la **magnitud** (extensió de l'alteració, d'1 a 10, amb signe) i la **importància** (gravetat, d'1 a 10). Sumant per files se'n veu la **fragilitat** de cada factor, i per columnes, l'**agressivitat** de cada acció. Els **mètodes cartogràfics** superposen mapes (McHarg); avui es fan amb sistemes d'informació geogràfica (SIG).
 
 ![](img/leopold.png){width=16.5cm}
+
+**Com es llegeix la de la imatge.** Es multiplica magnitud per importància a cada cel·la i se suma. Per files, el paisatge (−117) i la fauna (−93) són els factors més fràgils; per columnes, excavar (−123) és l'acció més agressiva, i els camions (−41), la que menys. Per tant, les mesures correctores han de començar per l'excavació. Atenció al matís: sumar productes és una simplificació habitual, però barreja escales subjectives. Serveix per **prioritzar**, no per donar una nota final al projecte.
 
 Els mètodes **quantitatius** permeten comparar alternatives amb un sol número. En el mètode **Battelle-Columbus**, 78 paràmetres agrupats en 18 components i 4 categories (ecologia, contaminació, estètica i interès humà) es transformen en un índex de **qualitat ambiental entre 0 i 1**. Es reparteixen **1.000 unitats d'importància (UIP)** entre els paràmetres, i l'impacte net és $IA=\sum UIP_i\,(CA_{amb}-CA_{sense})$. El seu límit és el de tots: el pes que es dona a cada factor és, en el fons, una decisió de valor.
 
@@ -242,6 +250,14 @@ Els **residus radioactius** de baixa i mitjana activitat (guants, filtres, eines
 **★ Conclusió:** per complir l'objectiu del 2025, cada habitant hauria de separar uns **38 kg més l'any** (724 t ÷ 19.000), menys d'1 kg per setmana. L'orgànica ben separada, a més de no anar a l'abocador, és energia: la de la vila donaria electricitat per a unes 190 llars. Els valors de biogàs i de rendiment són ordres de magnitud; el càlcul serveix per veure la cadena, no per dimensionar una planta.
 :::
 
+**Variant de batxillerat: l'EDAR de la mateixa vila.** Un habitant equivalent aporta **60 g de DBO₅ al dia** (Directiva 91/271/CEE). Amb 200 L d'aigua per persona i dia:
+
+$$19.000\cdot0{,}060=1.140\ \text{kg/dia}\;;\;\;19.000\cdot0{,}2=3.800\ \text{m}^3\text{/dia}\;;\;\;\dfrac{1.140}{3.800}=0{,}3\ \text{kg/m}^3=300\ \text{mg/L}$$
+
+El primari en treu un 30 % i en deixa 210 mg/L (798 kg/dia). Per baixar a 25 mg/L, el secundari ha d'eliminar el **88 %** del que li arriba, i el conjunt, gairebé el **92 %**. Amb una càrrega típica de 0,5 kg de DBO₅ per m³ de reactor i dia, calen $798/0{,}5\approx1.600$ m³: l'aigua s'hi està unes 10 hores.
+
+![](img/dbo_edar.png){width=16.5cm}
+
 **Variant per a l'ESO (l'auditoria de la SA).** Durant cinc dies, l'alumnat pesa els residus d'un passadís: 18 kg de rebuig, 9 kg de paper, 6 kg d'envasos i 4 kg d'orgànica, que fan 37 kg. Selectiva: $\dfrac{9+6+4}{37}=51\ \%$. En obrir una bossa de rebuig descobreixen que la meitat és paper: si el separessin bé, el paper passaria a 18 kg i la selectiva a $\dfrac{28}{37}=76\ \%$. Amb percentatges i una balança de cuina, l'alumnat comprova que **separar bé** és més eficaç que comprar més contenidors.
 
 # ![](img/ic_rellotge_D.png){height=0.55cm} 10 · Els residus i l'impacte avui en xifres ★
@@ -314,7 +330,7 @@ Connecta amb els temes 1 (emissions de les centrals), 2 (impacte de les línies 
 
 # ![](img/ic_llibre_D.png){height=0.55cm} 13 · Bibliografia i fonts
 
-**Dades i informes (consultats el novembre del 2026):** Agència de Residus de Catalunya, *Estadístiques de residus municipals* i balanç del 2024 (setembre del 2025) · Eurostat, *Municipal waste statistics* (2026) · Agència Europea de Medi Ambient, *Municipal and packaging waste management — country profile Spain* (2025) · MITECO, informe de recollida separada d'ampolles de plàstic del 2023 · NOAA Global Monitoring Laboratory, *Trends in atmospheric CO₂* (2026) · Copernicus Climate Change Service, *Global Climate Highlights 2024* (2025) · Potsdam Institute (PIK), *Planetary Health Check 2025* · IPBES, *Global Assessment Report* (2019) · OMM i PNUMA, *Scientific Assessment of Ozone Depletion* (2022) · OMS, *Environmental Noise Guidelines* (2018) · Posiva i Govern de Finlàndia, llicència d'Onkalo (octubre del 2026) · BIR, *Report on the environmental benefits of recycling* (2008) · FEVE (vidre d'envàs).
+**Dades i informes (consultats el novembre del 2026):** Agència de Residus de Catalunya, *Estadístiques de residus municipals* i balanç del 2024 (setembre del 2025) · Eurostat, *Municipal waste statistics* (2026) · Agència Europea de Medi Ambient, *Municipal and packaging waste management — country profile Spain* (2025) · MITECO, informe de recollida separada d'ampolles de plàstic del 2023 · NOAA Global Monitoring Laboratory, *Trends in atmospheric CO₂* (2026) · Copernicus Climate Change Service, *Global Climate Highlights 2024* (2025) · Potsdam Institute (PIK), *Planetary Health Check 2025* · IPBES, *Global Assessment Report* (2019) · OMM i PNUMA, *Scientific Assessment of Ozone Depletion* (2022) · OMS, *Environmental Noise Guidelines* (2018) · Posiva i Govern de Finlàndia, llicència d'Onkalo (octubre del 2026) · BIR, *Report on the environmental benefits of recycling* (2008) · FEVE (vidre d'envàs) · Fundación Descubre, *Aznalcóllar* (2018).
 
 **Normativa:** Llei 7/2022 de residus i sòls contaminats per a una economia circular · RD 1055/2022 d'envasos · Reglament (UE) 2025/40 d'envasos · Directiva 2008/98/CE i Directives 2018/851 i 2018/850 · Directiva 2019/904 (plàstics d'un sol ús) · RD 646/2020 (abocadors) · Llei 21/2013 d'avaluació ambiental i Directiva 2011/92/UE (modificada per la 2014/52/UE) · Llei 20/2009 de prevenció i control ambiental de les activitats (Catalunya) · Directiva 2010/75/UE d'emissions industrials · Directiva 91/271/CEE i Directiva (UE) 2024/3019 d'aigües residuals urbanes · Reglament (UE) 2024/1252 de matèries primeres crítiques · Reglament (UE) 2023/1542 de bateries · ISO 14001:2015 i ISO 14040/14044 · Reglament EMAS 1221/2009 · Llei 31/1995 · Decret 175/2022 i Decret 171/2022.
 

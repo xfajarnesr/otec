@@ -68,6 +68,8 @@ Dues resistències en sèrie formen un **divisor de tensió**: la tensió en una
 
 Dues resistències en paral·lel formen un **divisor de corrent**: $I_1=I\,R_2/(R_1+R_2)$. Fixa't que al numerador hi ha la resistència **de l'altra branca**: el corrent prefereix el camí fàcil. És el principi del ***shunt*** que amplia l'escala d'un amperímetre (tema 42): una resistència molt petita en paral·lel amb l'instrument es queda la major part del corrent.
 
+**L'efecte de càrrega en números (pregunta probable).** Un divisor fet amb dues resistències d'1 MΩ a 10 V hauria de donar 5 V. Si el mesurem amb un voltímetre digital de 10 MΩ, aquest queda en paral·lel amb la resistència de baix: $1\parallel10=0{,}909$ MΩ, i el voltímetre llegeix $10\cdot0{,}909/1{,}909=4{,}76$ V, un 4,8 % menys (càlcul propi). Amb resistències de 10 kΩ, l'error baixa per sota de l'1 ‰. D'aquí surt una regla que el tribunal valora: **un voltímetre mesura bé si la seva resistència és molt més gran que la del tros de circuit que mesura**, i un amperímetre, si la seva és molt més petita. Per això el voltímetre va en paral·lel i ha de ser «gran», i l'amperímetre va en sèrie i ha de ser «petit». La mateixa idea explica per què el sensor d'un Arduino amb un divisor de 100 kΩ pot donar lectures estranyes perquè el full de dades del microcontrolador (ATmega328P) recomana que la font del senyal tingui una impedància de 10 kΩ o menys.
+
 ## 2.4 La mateixa terna, sis resultats
 
 ![](img/req_barres.png){width=16.5cm}
@@ -93,6 +95,8 @@ Amb tres resistències de 2, 4 i 6 Ω es poden obtenir sis resistències equival
 ![](img/piles.png){width=16.5cm}
 
 Els **paquets de bateries** reals són associacions mixtes, i es descriuen amb la notació *s* i *p*: un paquet **96s46p** té 96 grups en sèrie, i cada grup té 46 cel·les en paral·lel. La sèrie dona la tensió (96 × 3,6 V ≈ 350 V) i el paral·lel, la capacitat (46 × 5 Ah ≈ 233 Ah). És exactament la configuració del Tesla Model 3 Long Range, amb 4.416 cel·les (CleanTechnica, 2018). L'energia, en canvi, depèn només del nombre total de cel·les. Per pujar la tensió fins als 800 V (Porsche Taycan, 2019) cal posar-ne gairebé el doble en sèrie: amb la mateixa potència de càrrega, el corrent es redueix a la meitat, i els cables poden ser més prims. Cada grup en sèrie necessita un sistema de gestió (BMS) que n'equilibri la càrrega.
+
+**El mateix compromís, a escala de xarxa i d'indústria.** En una planta fotovoltaica, els mòduls es connecten en sèrie formant cadenes fins a la tensió màxima del sistema. Amb 1.000 V de límit hi caben 22 mòduls d'uns 45 V en circuit obert; si el límit puja a 1.500 V, n'hi caben 33, i això estalvia cablejat, caixes de connexió i inversors (IHS Markit, 2021). Per això **1.500 V en CC és avui l'estàndard de les plantes a escala de xarxa** (Politecnico di Torino, article tècnic al repositori IRIS). Als vehicles passa el mateix: a la Xina hi havia 13 models de turisme amb arquitectura de 800 V el 2022, 47 el 2024 i més de 70 a mitjan 2025 (ResearchInChina, 2025). L'argument sempre és el de $P=VI$: amb el doble de tensió, la mateixa potència demana la meitat de corrent, i les pèrdues $I^2R$ dels cables es divideixen per quatre. El preu és més aïllament, components de més tensió i un risc elèctric més gran per als tècnics, que és un bon matís per a la pregunta «llavors, per què no es fa tot a tensió molt alta?».
 
 ## 3.2 Bobines i condensadors
 
@@ -134,6 +138,14 @@ El pont de Wheatstone (descrit per Christie el 1833 i popularitzat per Wheatston
 **◆ Truc de la simetria:** si un circuit és simètric respecte d'un eix, els punts simètrics estan al mateix potencial, i la resistència que els uneix no porta corrent. És el mateix que el pont equilibrat, i resol molts exercicis «trampa» de cubs i xarxes de resistències.
 :::
 
+## 4.4 El pont desequilibrat i les galgues: un cas real
+
+Quan el pont **no** està equilibrat, la pregunta típica és quin corrent passa per la diagonal. Hi ha tres camins: la transformació Y-Δ, el mètode de malles (tres equacions) o, el més elegant, **Thévenin des de la diagonal**. Prenem 10 V, $R_1=R_3=100\ \Omega$ al costat esquerre, $R_2=100\ \Omega$ i $R_4=110\ \Omega$ al dret, i un galvanòmetre de 50 Ω a la diagonal. Traient el galvanòmetre, cada costat és un divisor: el punt esquerre queda a 5 V i el dret a $10\cdot110/210=5{,}238$ V, de manera que $V_{Th}=0{,}238$ V. Amb la font en curtcircuit, les dues parelles queden en paral·lel i en sèrie entre elles: $R_{Th}=100\parallel100+100\parallel110=50+52{,}4=102{,}4\ \Omega$. Aleshores $I_g=0{,}238/(102{,}4+50)=1{,}56$ mA (càlcul propi). Amb Y-Δ surt el mateix, però amb el triple de càlcul: és un bon argument per defensar Thévenin davant el tribunal.
+
+![](img/pont_galga.png){width=16.5cm}
+
+**On es fa servir de debò: la bàscula.** Una cèl·lula de càrrega és una peça metàl·lica amb quatre **galgues extensomètriques** enganxades i connectades en pont sencer. Quan la peça es deforma, dues galgues s'allarguen (la seva resistència puja) i dues s'escurcen (baixa). La variació és minúscula: amb un factor de galga de 2 i una deformació de $10^{-3}$, la resistència canvia un 0,2 %. Els fabricants donen la sensibilitat en **mV/V**: una cèl·lula típica de 350 Ω per branca dona 2 mV per cada volt d'alimentació a plena càrrega, és a dir, **20 mV si s'alimenta a 10 V** (Beckhoff, documentació tècnica; Rice Lake, 2024). Amb una sola galga activa (quart de pont) el senyal seria quatre vegades més petit. Per això calen amplificadors específics: a l'aula, el mòdul HX711 amb Arduino llegeix aquests mil·livolts amb un convertidor de 24 bits (tema 66). El pont té, a més, una virtut que el tribunal pot preguntar: **compensa la temperatura**. Si totes quatre galgues s'escalfen igual, totes canvien igual i el pont continua equilibrat; només el desequilibri provocat per la força apareix a la sortida.
+
 # ![](img/ic_engranatge_D.png){height=0.55cm} 5 · Mètodes generals i teoremes ★
 
 ::: {custom-style="Clau"}
@@ -169,6 +181,40 @@ El **teorema de Thévenin** (1883) diu que qualsevol xarxa lineal, vista des de 
 ::: {custom-style="Alerta"}
 **⚠ No diguis** que la superposició serveix «per a qualsevol circuit»: només val per a circuits **lineals** (no amb díodes, LED ni transistors en commutació) i no serveix per sumar **potències**. Tampoc no diguis que el corrent negatiu que surt d'un sistema és un error: només vol dir que el sentit real és el contrari del que s'havia suposat.
 :::
+
+## 5.5 Segon exemple (batxillerat): dues fonts, tres mètodes
+
+::: {custom-style="Exemple"}
+**▶ Enunciat.** Una font $E_1=12$ V amb $R_1=2\ \Omega$ i una font $E_2=6$ V amb $R_3=3\ \Omega$ alimenten una resistència central $R_2=6\ \Omega$ connectada entre el nus A i massa (totes dues fonts amb el borne positiu cap a A). Calcula els corrents per malles, comprova-ho per nusos (Millman) i per superposició, i fes el balanç de potències. Què li passa a $E_2$?
+:::
+
+![](img/malles_cramer.png){width=16.5cm}
+
+**Malles (sentit horari).** La malla *a* conté $E_1$, $R_1$ i $R_2$; la malla *b*, $R_2$, $R_3$ i $E_2$, que en el sentit horari es travessa de + a −, i per això porta signe menys. Escrivint la matriu directament: $8I_a-6I_b=12$ i $-6I_a+9I_b=-6$. El determinant val $72-36=36$, i per Cramer $I_a=(12\cdot9-6\cdot6)/36=2$ A i $I_b=(8\cdot(-6)+6\cdot12)/36=0{,}67$ A. Per $R_2$ hi passa $I_a-I_b=1{,}33$ A.
+
+**Nusos (Millman).** Només hi ha un nus desconegut, A: $V_A=(12/2+6/3)/(1/2+1/6+1/3)=8/1=8$ V. Aleshores $I_1=(12-8)/2=2$ A, $I_2=8/6=1{,}33$ A i $I_3=(6-8)/3=-0{,}67$ A. El signe menys vol dir que el corrent **entra** per la borna positiva de $E_2$. Amb una equació n'hi ha prou: és l'argument per triar nusos quan hi ha menys nusos que malles.
+
+**Superposició.** Amb $E_1$ sola, $R_2\parallel R_3=2\ \Omega$ i $V_A=12\cdot2/4=6$ V. Amb $E_2$ sola, $R_1\parallel R_2=1{,}5\ \Omega$ i $V_A=6\cdot1{,}5/4{,}5=2$ V. La suma dona 8 V ✓.
+
+**Potències.** $E_1$ lliura $12\cdot2=24$ W. Les resistències dissipen $8+10{,}7+1{,}3=20$ W, i $E_2$ **absorbeix** $6\cdot0{,}67=4$ W: es comporta com una càrrega. És exactament el que passa quan un alternador o un panell solar carrega una bateria, i respon una pregunta que el tribunal fa sovint: *una font sempre dona potència?* No: depèn del sentit del corrent respecte de la seva fem.
+
+::: {custom-style="Clau"}
+**★ Conclusió:** tres mètodes, un sol resultat. Les **malles** donen un sistema simètric que es resol per Cramer (lligam directe amb Matemàtiques II), els **nusos** guanyen quan hi ha pocs nusos, i la **superposició** explica què aporta cada font. El **balanç de potències** és la comprovació que no falla.
+:::
+
+## 5.6 Preguntes probables del tribunal, respostes
+
+**Per què la matriu de malles és simètrica?** Perquè la resistència compartida per dues malles hi apareix dues vegades: a l'equació de la malla *k* com a $R_{kj}$ i a la de la malla *j* com a $R_{jk}$, i és el mateix element. Això només falla si hi ha fonts dependents (transistors modelitzats), que trenquen la simetria.
+
+**Malles o nusos?** Es compten les incògnites: malles = $b-n+1$; nusos = $n-1$. Es tria el que en dona menys. Les fonts de corrent afavoreixen els nusos, i les de tensió, les malles. Els simuladors fan servir nusos perquè s'automatitzen millor.
+
+**Thévenin val per a qualsevol circuit?** Només per a xarxes **lineals** vistes des de dos borns. Si hi ha un LED o un díode, s'aplica a la part lineal i el component no lineal es resol a part (recta de càrrega, tema 57).
+
+![](img/max_potencia.png){width=16.5cm}
+
+**Per què no adaptem sempre la càrrega per treure'n la potència màxima?** Perquè amb $R_L=R_{Th}$ el rendiment és del 50 %: la meitat de l'energia es perd a dins la font. És el que interessa en una antena o un altaveu, on el senyal és feble i l'energia, barata. En una central o en una bateria passa el contrari: es busca $R_L\gg R_{Th}$, per això les fonts de potència tenen una resistència interna tan petita com sigui possible. La gràfica ho fa veure amb les dades de l'exemple 7: el màxim de potència (16,2 W) cau just on el rendiment encara és baix.
+
+**Què passa si el resultat d'un corrent surt negatiu?** Res de greu: el sentit real és el contrari del suposat. L'error seria canviar-lo de signe a mitja resolució.
 
 # ![](img/ic_ona_D.png){height=0.55cm} 6 · Circuits en corrent altern
 
@@ -225,6 +271,9 @@ En un **RLC sèrie**, la reactància total $X_L-X_C$ s'anul·la a $f_0=1/(2\pi\s
 | Valors normalitzats | Sèries E3 a E192: **E12** = 12 valors per dècada (±10 %), **E24** = 24 (±5 %); codi de colors a la IEC 60062 | IEC 60063:2015 (3a ed.) |
 | Aïllament de la instal·lació | Circuits fins a 500 V: **≥ 0,5 MΩ** (assaig a 500 V en CC) | REBT, ITC-BT-19 (RD 842/2002) |
 | Instruments | Voltímetre digital ≈ **10 MΩ** d'impedància d'entrada: error de càrrega negligible en circuits de baixa impedància | Fulls tècnics de fabricants (valor típic) |
+| Plantes fotovoltaiques | Tensió de sistema de **1.500 V CC** com a estàndard a escala de xarxa: 33 mòduls per cadena en lloc de 22 a 1.000 V | IHS Markit (2021); Politecnico di Torino (repositori IRIS) |
+| Arquitectura de 800 V a la Xina | **13** models de turisme el 2022, **47** el 2024 i **més de 70** a mitjan 2025 | ResearchInChina (2025) |
+| Cèl·lules de càrrega | Sensibilitat típica **2 mV/V** amb galgues de 350 Ω en pont sencer: 20 mV a plena càrrega amb 10 V | Rice Lake, fulls tècnics (2024); Beckhoff, documentació tècnica |
 
 ![](img/escala_resistencies.png){width=16.5cm}
 
@@ -285,7 +334,7 @@ A l'aula, el tema és l'oportunitat de passar de memoritzar fórmules a **predir
 
 # ![](img/ic_llibre_D.png){height=0.55cm} 11 · Bibliografia i fonts
 
-**Dades i normativa (consultades el novembre del 2026):** IEC 60063:2015, *Preferred number series for resistors and capacitors* (3a ed.) · IEC 60062, codis de marcatge de resistències i condensadors · RD 842/2002 (REBT), ITC-BT-19 · CleanTechnica, *Tesla Model 3 & Chevy Bolt battery packs examined* (2018) · Porsche Newsroom, *The battery: sophisticated thermal management, 800-volt system voltage* (2019; actualitzat 2021) · Llei 31/1995 i RD 614/2001 · Decret 175/2022 i Decret 171/2022.
+**Dades i normativa (consultades el novembre del 2026):** IEC 60063:2015, *Preferred number series for resistors and capacitors* (3a ed.) · IEC 60062, codis de marcatge de resistències i condensadors · RD 842/2002 (REBT), ITC-BT-19 · CleanTechnica, *Tesla Model 3 & Chevy Bolt battery packs examined* (2018) · Porsche Newsroom, *The battery: sophisticated thermal management, 800-volt system voltage* (2019; actualitzat 2021) · IHS Markit, *Higher Voltage Standards Help Reduce LCOE for PV Systems* (2021) · Politecnico di Torino, article sobre sistemes FV per sobre de 1.500 V CC (postprint al repositori IRIS) · ResearchInChina, *New Energy Vehicle 800-1000V High-Voltage Architecture Report* (2025) · Rice Lake Weighing Systems, fulls tècnics de cèl·lules de càrrega (2024) · Beckhoff, manual d'entrades analògiques per a galgues extensomètriques · Llei 31/1995 i RD 614/2001 · Decret 175/2022 i Decret 171/2022.
 
 **Llibres:** Fraile Mora, *Circuitos eléctricos* (Pearson) · Edminister i Nahvi, *Circuitos eléctricos* (Schaum, McGraw-Hill) · Hayt, Kemmerly i Durbin, *Análisis de circuitos en ingeniería* (McGraw-Hill) · Alexander i Sadiku, *Fundamentos de circuitos eléctricos* (McGraw-Hill) · llibres de text de Tecnologia i Digitalització i de Tecnologia i Enginyeria I i II · TERMCAT, *Diccionari d'electrotècnia*. Història: A. E. Kennelly, «Equivalence of triangles and three-pointed stars in conducting networks», *Electrical World and Engineer* (1899).
 
@@ -317,6 +366,7 @@ A l'aula, el tema és l'oportunitat de passar de memoritzar fórmules a **predir
 
 | Tema | Què se n'aprofita (apartat) |
 |------------|--------------------------------------------------|
+| **54 i 57** | Dues fonts, malles, Millman i superposició; font que absorbeix potència (5.5) · preguntes resoltes (5.6) |
 | **54 Lleis dels circuits** | Vocabulari de nus, branca i malla (1) · Thévenin i superposició (5.4) · l'exemple de les bombetes (7) |
 | **56 Potència en CA** | Associació d'impedàncies i admitàncies (6.1) · ressonància paral·lel i compensació (6.2) · Y-Δ amb el factor 3 (4.2) |
 | **53 Instal·lacions d'habitatge** | Receptors en paral·lel i proteccions en sèrie (2.2) · aïllament mínim (8) |

@@ -60,6 +60,14 @@ $$\dfrac{V_1}{V_2}=\dfrac{N_1}{N_2}=\dfrac{I_2}{I_1}$$
 
 Com que funciona per inducció, **només treballa amb corrent altern**. Aquest és el motiu tècnic de la «guerra dels corrents» de finals del segle XIX: el sistema de Tesla i Westinghouse (CA) va guanyar al d'Edison (CC) perquè permetia elevar la tensió per transportar i baixar-la per consumir. Les seves pèrdues són al ferro (histèresi i corrents de Foucault, constants) i al coure (Joule, amb la càrrega), i els grans transformadors es refreden amb oli i radiadors. A la xarxa espanyola de transport hi ha **96.025 MVA** de transformació (REE, 2025).
 
+**La guerra dels corrents, amb dates.** La primera central comercial d'Edison, la de Pearl Street (Nova York, 1882), donava corrent continu a uns 110 V i només podia abastir clients en un radi d'uns pocs centenars de metres: més enllà, les pèrdues i la caiguda de tensió als cables eren inacceptables, i calia construir una central a cada barri. La resposta va arribar amb el transformador i el sistema trifàsic. El 1891, a l'Exposició Electrotècnica de Frankfurt, es va transportar energia en corrent altern trifàsic des de Lauffen, a uns 175 km, amb una tensió de l'ordre de 15 a 25 kV i un rendiment al voltant del 75 %. Va ser la prova que decidia la discussió: amb CA es podia elevar la tensió, transportar lluny i baixar-la a prop del consum. Seixanta anys després, el corrent continu va tornar per una altra porta: el 1954 l'enllaç submarí de Gotland, a Suècia, va ser el primer HVDC comercial, amb 20 MW a 100 kV i un cable de 96 km (IEEE, 2017). Avui els dos sistemes conviuen: el CA per a la xarxa mallada i el CC per a les distàncies llargues i els cables.
+
+![](img/historia_transport.png){width=16.5cm}
+
+::: {custom-style="Exemple"}
+**▶ Pregunta probable: «Si les pèrdues van amb $1/V^2$, per què la xarxa de distribució perd més que la de transport?»** Perquè treballa a tensions molt més baixes i té molts més quilòmetres. La xarxa de transport, a 400 i 220 kV, perd un 1-2 %; la distribució, que arriba fins als 230 V de cada habitatge, en perd unes quantes vegades més. Per això és important que la tensió baixi tan a prop del consum com es pugui, i per això els centres de transformació són a cada barri. També explica per què l'autoconsum, que produeix l'energia al mateix lloc on es consumeix, s'estalvia les pèrdues de les dues xarxes.
+:::
+
 ## 2.3 Per què no pugem a 1.000 kV?
 
 Si la tensió és tan bona, per què el límit habitual a Europa és de 400 kV? Perquè cada esglaó de tensió encareix els **aïlladors**, les **distàncies** entre fases i a terra, i les **torres**. A més, per sobre d'uns 100 kV apareix l'**efecte corona**: el camp elèctric a la superfície del conductor ionitza l'aire, que brunzeix i perd energia, i provoca interferències. Es combat amb **conductors en feix** (dúplex o tríplex), que reparteixen el camp. La tensió de transport és, doncs, un compromís econòmic entre pèrdues i inversió. Hi ha països que pugen més: la Xina opera línies de ±1.100 kV en corrent continu per portar l'energia milers de quilòmetres.
@@ -158,6 +166,8 @@ A les 12:33 la península Ibèrica es va quedar sense electricitat. Espanya va p
 
 **La recuperació** es va fer amb centrals capaces d'arrencar soles (sobretot hidràuliques) i amb el suport de França i el Marroc. Va durar 12 hores a Portugal i 16 a Espanya. L'informe proposa una vintena de recomanacions: que la generació renovable ajudi a controlar la tensió, revisar les proteccions, millorar els models i donar visibilitat a la generació distribuïda.
 
+**No és la primera gran apagada.** El tribunal pot preguntar si l'apagada del 28A era «inèdita». No ho era en magnitud, tot i que sí en el mecanisme. El 14 d'agost de 2003, el nord-est dels Estats Units i el Canadà van quedar a les fosques, amb uns 50 milions de persones afectades: unes línies sobrecarregades van tocar arbres que no s'havien podat, i una fallada del programari d'alarmes va impedir que els operadors veiessin què passava. Sis setmanes després, el 28 de setembre de 2003, gairebé tota Itàlia, amb uns 56 milions d'habitants, es va quedar sense electricitat després que una línia d'interconnexió a Suïssa toqués un arbre i la resta d'enllaços no aguantessin la sobrecàrrega. I el 4 de novembre de 2006, la desconnexió programada d'una línia a Alemanya per deixar passar un vaixell va partir el sistema europeu en tres trossos i va deixar uns 15 milions de clients sense servei. Totes tres van ser cascades de **sobrecàrrega i freqüència**; la del 28A va ser la primera de **sobretensió**. La lliçó comuna és la mateixa: el criteri N-1 protegeix contra una fallada, però no contra una cadena de fallades que es retroalimenten.
+
 ::: {custom-style="Alerta"}
 **⚠ No diguis** que l'apagada «la van causar les renovables» ni que «va ser un ciberatac». El president d'ENTSO-E ho va resumir dient que el problema no van ser les renovables, sinó el control de tensió. Les renovables poden regular tensió amb els inversors. El que va fallar és que no se'ls demanava ni se'ls retribuïa.
 :::
@@ -173,6 +183,8 @@ La península és gairebé una «illa elèctrica»: la capacitat d'intercanvi am
 ![](img/ca_cc.png){width=16.5cm}
 
 Per què en continu? En **CC no hi ha potència reactiva** ni efecte pell, i un parell de conductors basten. El cost està en les **estacions convertidores** dels extrems, que avui fan servir transistors **IGBT** (tecnologia VSC). Per això l'HVDC compensa en línies aèries molt llargues (a partir d'uns 600-800 km) i, sobretot, en **cables submarins o soterrats** de més de 50-80 km, perquè un cable llarg en CA es comporta com un condensador enorme que consumeix tota la seva capacitat. A més, permet connectar sistemes no sincronitzats.
+
+**Per què hi ha una distància de tall?** El cost total d'un enllaç té dues parts: les estacions dels extrems i la línia. En corrent altern, les estacions són senzilles (subestacions amb transformadors), però la línia és cara: tres conductors i, en cable, una potència reactiva que creix amb la longitud. En corrent continu passa el contrari: les estacions convertidores són molt cares, però la línia és més barata per quilòmetre i no té límit de longitud per la reactiva. Si es dibuixen els dos costos en funció de la distància, les rectes es creuen: per sobre d'uns 600-800 km en línia aèria, o d'uns 50-80 km en cable, guanya el CC. El Golf de Bizkaia és un cas de llibre, perquè gairebé tot el recorregut és submarí. Les obres avancen segons el calendari: l'agost del 2026 el vaixell cabler va començar a estendre el cable submarí des de Lemoiz (REE, 2026), a l'octubre ja s'havien instal·lat tots els cables marins del tram biscaí i els trams davant de Guipúscoa estan previstos entre el novembre del 2026 i el febrer del 2027, amb l'objectiu de posar l'enllaç en servei el 2028.
 
 ## 5.4 Una xarxa que ja no va en un sol sentit
 
@@ -214,6 +226,30 @@ La xarxa es va dissenyar perquè l'energia baixés de les centrals als consumido
 
 **Variant per a l'ESO (la maqueta de la SA).** Una làmpada de 12 W s'alimenta amb 2 × 10 m de cable de coure de 0,5 mm²: $R=\rho\dfrac{L}{S}=0{,}0172\cdot\dfrac{20}{0{,}5}=0{,}69\ \Omega$. **A 6 V:** $I=2\ \text{A}$ i $P_p=I^2R=2{,}8\ \text{W}$ (23 %, i la làmpada fa poca llum). **A 24 V**, amb un transformador elevador a l'inici i un de reductor al final: $I=0{,}5\ \text{A}$ i $P_p=0{,}17\ \text{W}$ (1,4 %). Quatre vegades més tensió, **setze vegades menys pèrdues**.
 
+## 7.1 Segon exemple (batxillerat): quina secció ha de tenir la línia del taller? ★
+
+::: {custom-style="Exemple"}
+**▶ Enunciat (Tecnologia i Enginyeria I).** El taller de l'institut és a 60 m del quadre general i necessita una línia trifàsica de **20 kW a 400 V** amb $\cos\varphi=0{,}9$. Els conductors són de coure ($\rho=0{,}0172\ \Omega\cdot\text{mm}^2/\text{m}$). **a)** Quin corrent hi circula? **b)** Quina secció mínima cal perquè la caiguda de tensió no passi del 5 %? **c)** Quines pèrdues hi haurà amb la secció comercial que es triï? **d)** Què passaria si la mateixa potència s'alimentés en monofàsica a 230 V?
+:::
+
+**a) Corrent.** $I=\dfrac{P}{\sqrt3\,V\cos\varphi}=\dfrac{20.000}{\sqrt3\cdot400\cdot0{,}9}=32{,}1\ \text{A}$.
+
+**b) Secció per caiguda de tensió.** Amb una línia curta, la reactància es pot negligir i $\Delta V\approx\sqrt3\,I\,R\cos\varphi$, amb $R=\rho L/S$. El 5 % de 400 V són 20 V, i per tant:
+
+$$S\ge\dfrac{\sqrt3\,I\,\rho\,L\cos\varphi}{\Delta V}=\dfrac{\sqrt3\cdot32{,}1\cdot0{,}0172\cdot60\cdot0{,}9}{20}\approx2{,}6\ \text{mm}^2$$
+
+La secció comercial immediatament superior és de **4 mm²**. Però el REBT obliga a comprovar també el **corrent admissible** del cable (ITC-BT-19), que depèn de l'aïllament i de com s'instal·la: per a 32 A, en la majoria de casos cal anar a **6 mm²**. El criteri que mana és el més exigent dels dos.
+
+![](img/seccio.png){width=16.5cm}
+
+**c) Pèrdues amb 6 mm².** $R=0{,}0172\cdot60/6=0{,}172\ \Omega$ per conductor, i $P_p=3\,I^2R=3\cdot32{,}1^2\cdot0{,}172\approx531\ \text{W}$, un **2,7 %**; la caiguda de tensió és de 8,6 V, un 2,1 %.
+
+**d) En monofàsica a 230 V.** $I=20.000/(230\cdot0{,}9)=96{,}6\ \text{A}$, tres vegades més. Amb la mateixa secció, les pèrdues per conductor es multiplicarien per nou i caldrien conductors molt més gruixuts. Per això les potències grans s'alimenten en trifàsica.
+
+::: {custom-style="Clau"}
+**★ Conclusió:** el mateix raonament de la línia de 400 kV serveix per a la línia del taller. El corrent mana: més corrent vol dir més caiguda de tensió, més pèrdues i més coure. A escala d'edifici, el REBT fixa la caiguda màxima i el corrent admissible; a escala de país, el càlcul econòmic fixa la tensió de transport. És el mateix $I^2R$.
+:::
+
 # ![](img/ic_rellotge_D.png){height=0.55cm} 8 · El transport d'energia avui en xifres ★
 
 ![](img/xifres_avui.png){width=16.5cm}
@@ -232,6 +268,16 @@ La xarxa es va dissenyar perquè l'energia baixés de les centrals als consumido
 ```{=openxml}
 <w:p><w:r><w:br w:type="page"/></w:r></w:p>
 ```
+
+## 8.1 Preguntes probables del tribunal, amb la resposta
+
+**«Per què els ocells es poden posar sobre un cable d'alta tensió i no s'electrocuten?»** Perquè les dues potes són al mateix conductor, al mateix potencial, i no circula corrent pel seu cos. El perill és quan toquen alhora dos conductors o un conductor i la torre, connectada a terra: per això el RD 1432/2008 obliga a aïllar les zones de les torres on es posen.
+
+**«Per què les línies subterrànies no es fan servir a tot arreu, si no tenen impacte visual?»** Per cost (de 5 a 10 vegades més) i per física: un cable soterrat es comporta com un condensador gran i, en corrent altern, la reactiva limita la longitud. A més, les avaries són més lentes de reparar. Per això es soterren les línies urbanes i les que travessen zones sensibles, i, quan cal molta distància soterrada o submarina, es passa a HVDC.
+
+**«Què és una xarxa intel·ligent?»** Una xarxa amb comptadors digitals, sensors i comunicacions que permet saber en temps real què passa a la mitjana i a la baixa tensió, i gestionar la demanda i la generació distribuïda. Si a l'apagada del 28A les distribuïdores haguessin tingut visibilitat de la FV de menys d'1 MW, n'haurien entès abans el comportament. És una de les recomanacions de l'informe d'ENTSO-E.
+
+**«Quina tensió arriba a casa i amb quina tolerància?»** 230 V entre fase i neutre i 400 V entre fases, a 50 Hz. La distribuïdora ha de mantenir-la dins de ±7 %, i la instal·lació interior de l'habitatge no pot fer caure més d'un 3 % en enllumenat i d'un 5 % en la resta d'usos (REBT).
 
 # ![](img/ic_alumnes_D.png){height=0.55cm} 9 · Aplicació a l'aula (LOMLOE)
 
@@ -272,6 +318,18 @@ La xarxa es va dissenyar perquè l'energia baixés de les centrals als consumido
 
 ::: {custom-style="Alerta"}
 **⚠ Maqueta:** l'alumnat treballa sempre a **≤ 24 V** (molt baixa tensió de seguretat), amb transformadors de seguretat tancats i homologats; el costat de 230 V no es manipula mai. Fonts amb limitació de corrent i cables que no s'escalfin: si un cable fi s'escalfa, és justament l'efecte Joule, però cal tallar. **⚠ Línies reals:** mai no s'han d'acostar estels, drons ni canyes de pescar a una línia; a AT l'arc salta abans de tocar. Els ocells no s'electrocuten perquè no tanquen circuit entre dos punts amb diferència de potencial. **⚠ Gas:** si fa olor de gas, no s'encén cap llum ni interruptor, es ventila i es truca al 112. **Marc:** Llei 31/1995 de prevenció de riscos laborals, RD 614/2001 (risc elèctric) i normes d'aula-taller (temes 17-19).
+:::
+
+## 9.4 Idees prèvies i progressió per cursos
+
+L'idea prèvia més forta és la del **consum de corrent**: l'alumnat creu que el corrent «es gasta» a la bombeta i que en torna menys pel cable de retorn. Associada a aquesta, hi ha la idea que «l'electricitat es perd pel camí» com l'aigua d'una canonada que goteja, que com més tensió hi ha més es perd (quan és al revés) i que l'electricitat ve de l'endoll, sense pensar en la xarxa que hi ha darrere. També és habitual creure que una línia d'alta tensió és perillosa només si la toques, quan l'arc pot saltar abans. Funciona molt bé mesurar el corrent als dos costats de la làmpada amb dos amperímetres (és el mateix) i mesurar la tensió als dos extrems d'un cable llarg (és diferent): així queda clar que el que es «perd» no és corrent, sinó energia, que es converteix en calor al cable.
+
+![](img/progressio.png){width=16.5cm}
+
+La **progressió** arrenca a 1r i 2n d'ESO amb el circuit, el generador i el receptor. A 3r, la potència, la llei de Joule i la maqueta de la SA. A 4t, la instal·lació de l'habitatge, des de la caixa general de protecció fins al quadre i els circuits, amb el REBT. A 1r de batxillerat, la xarxa elèctrica com a sistema, el mercat i el càlcul d'eficiència del criteri 6.1, amb exemples com el de l'apartat 7.1. I a 2n, o a Electrotècnia, la trifàsica, el factor de potència i el transformador.
+
+::: {custom-style="Memoria"}
+**◆ Frase per a l'aula: «el corrent no es gasta; l'energia sí que es transforma, i als cables es transforma en calor».** És la idea que fa entendre per què pugem la tensió.
 :::
 
 # ![](img/ic_check_D.png){height=0.55cm} 10 · Conclusió ★

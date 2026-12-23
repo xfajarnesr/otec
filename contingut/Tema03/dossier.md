@@ -54,6 +54,12 @@ $$\text{Intensitat energètica}=\dfrac{\text{consum d'energia}}{\text{PIB}}\;\;;
 
 La **intensitat energètica** mesura quanta energia cal per produir un euro de riquesa; si baixa, l'economia és més eficient (o s'ha terciaritzat). El 2024 a Espanya el PIB va créixer un 3,5 % i la intensitat primària va baixar un 1 % (MITECO, 2025): és el **desacoblament** entre creixement i consum. La **dependència** diu quina part de l'energia ve de fora. El **consum per càpita** permet comparar països de mida diferent i és el millor indicador de desigualtat.
 
+**Què diu l'avanç del 2025.** El balanç provisional del ministeri confirma la tendència: el PIB va créixer un **2,8 %** i la intensitat primària va baixar un **0,8 %**, fins a 91,1 tep per milió d'euros, mentre que la intensitat final es va quedar pràcticament igual (+0,1 %) (MITECO, balanç provisional 2025, 2026). La dependència es va mantenir en un **69 %**, i la balança energètica va costar al país un dèficit de **32.000 milions d'euros**, l'1,9 % del PIB (Foro Nuclear, *Energía 2026*). Aquesta xifra és la millor resposta a la pregunta «per què estalviar si tenim diners per pagar-la?»: cada kWh fòssil estalviat és una importació menys.
+
+![](img/xifres_2025.png){width=16.5cm}
+
+**Pregunta probable: per què baixa la intensitat primària i no la final?** Perquè una part del desacoblament ve de la **generació elèctrica**: quan les renovables substitueixen centrals tèrmiques, desapareixen les pèrdues de transformació i la primària cau, encara que el consumidor final gasti el mateix. La millora de la final depèn dels usuaris (aïllament, bomba de calor, vehicle elèctric) i és més lenta. Per això els dos indicadors s'han de llegir junts.
+
 ::: {custom-style="Alerta"}
 **⚠ La «paradoxa de l'energia primària».** En els balanços, una nuclear compta tot el calor del reactor (rendiment ≈ 33 %), però l'eòlica i la fotovoltaica compten només l'electricitat que produeixen. Per això les renovables «pesen poc» en primària tot i fer molta electricitat, i substituir fòssils per renovables fa **baixar** el consum primari encara que el servei sigui el mateix. **No diguis** que les renovables només fan el 6 % de l'energia mundial sense aclarir de quina mesura parles.
 :::
@@ -110,6 +116,8 @@ La dependència energètica espanyola va ser del **68,4 %** el 2024, una de les 
 
 Catalunya té un perfil singular. Les tres centrals nuclears (Ascó I, Ascó II i Vandellòs II) van fer el **55,8 % de l'electricitat** produïda el 2025 (ICAEN, 2026). Les renovables en van cobrir només un 15 % de la demanda, i el 2025 les **importacions** d'electricitat d'altres comunitats (sobretot l'Aragó) van ser del 12,4 %, el màxim des del 2010 (ICAEN, 2026; OBERCat, 2026). La prospectiva catalana (PROENCAT) fixa un 50 % d'electricitat renovable el 2030, i el calendari previst tanca les tres nuclears entre el 2030 i el 2035 (tema 1, apartat 7).
 
+Si es mira tot el subministrament energètic de Catalunya, i no només l'electricitat, el canvi és més lent: el pes dels fòssils ha baixat del **74,5 %** el 2005 al **62 %** el 2025, i el balanç de l'ICAEN atribueix la baixada del consum industrial a l'eficiència i també a l'encariment de l'energia (ICAEN, balanç energètic 2024 i avanç 2025, recollit per 3Cat, 2026). És un bon exemple per explicar a l'aula que **els preus també fan estalviar**, i que una baixada de consum no sempre és una bona notícia: pot voler dir menys activitat.
+
 ::: {custom-style="Exemple"}
 **▶ Un debat obert que pot sortir.** Si la nuclear es tanca abans que hi hagi prou renovables i xarxa, caldrà més gas o més importació; si es prorroga, cal decidir qui assumeix el cost i els residus. Presenta-ho amb **arguments a les dues bandes** (seguretat de subministrament, emissions, cost, residus, territori) i sense donar-hi una opinió personal. És un cas excel·lent per a la CE7 a l'aula.
 :::
@@ -142,6 +150,16 @@ Catalunya té un perfil singular. Les tres centrals nuclears (Ascó I, Ascó II 
 **⚠ Comprova-ho abans de la prova:** l'EPBD s'havia de transposar el 2026, i el PNIEC i el CTE es revisen sovint. Cita les normes pel seu número i any, i si en dubtes, digues «la directiva d'eficiència dels edificis revisada el 2024».
 :::
 
+## 5.3 Preguntes probables del tribunal, respostes
+
+**Estalvi i eficiència són el mateix?** No. L'**estalvi** redueix el servei o n'evita el malbaratament (apagar, no climatitzar una sala buida). L'**eficiència** manté el servei amb menys energia (LED, bomba de calor). Totes dues són necessàries, i la diferència és important a l'aula: l'alumnat associa estalviar a «passar fred», i l'eficiència demostra que no cal.
+
+**L'efecte rebot fa inútil l'eficiència?** No, però en redueix l'efecte. Un exemple amb números: un cotxe nou consumeix un 25 % menys, però el propietari el fa servir un 10 % més. El consum final és $0{,}75\cdot1{,}10=0{,}825$, és a dir, un 17,5 % menys en lloc d'un 25 %: el rebot s'ha menjat 7,5 dels 25 punts, un 30 % de l'estalvi previst (càlcul propi). Per això les polítiques combinen eficiència, preus i suficiència.
+
+**Per què electrificar, si el kWh elèctric és més car que el de gasoil?** Perquè el que compta és el **cost del kWh útil**. Amb els preus de l'exemple 8, el gasoil costa $0{,}11/0{,}85=0{,}13$ € per kWh de calor, i l'electricitat amb una bomba de calor de SCOP 3,5, $0{,}18/3{,}5=0{,}05$ €. El mateix passa al transport: el motor elèctric aprofita gairebé tres vegades més l'energia que rep.
+
+**L'hidrogen és la solució?** Per a alguns usos sí (acer, fertilitzants, potser l'aviació i el transport marítim), però no per escalfar cases o moure cotxes: fabricar-lo per electròlisi, comprimir-lo i tornar-lo a convertir en electricitat perd més de la meitat de l'energia. Electrificar directament és més eficient sempre que es pugui.
+
 # ![](img/ic_engranatge_D.png){height=0.55cm} 6 · Tècniques d'estalvi per sectors ★
 
 ::: {custom-style="Clau"}
@@ -154,6 +172,10 @@ Catalunya té un perfil singular. Les tres centrals nuclears (Ascó I, Ascó II 
 
 **L'envolupant** és la primera mesura, perquè dura tota la vida de l'edifici: aïllament de façanes i cobertes (la transmitància $U$, en W/m²K, és el paràmetre clau), finestres de doble o triple vidre amb trencament de pont tèrmic, protecció solar a l'estiu i orientació per aprofitar el sol a l'hivern (arquitectura bioclimàtica i estàndard **Passivhaus**). La ventilació amb **recuperador de calor** recupera el 70-90 % de l'energia de l'aire que s'expulsa. Al contrari del que diuen els temaris antics, **la rehabilitació** és avui la prioritat, perquè la major part dels edificis del 2050 ja estan construïts.
 
+![](img/aillament_u.png){width=16.5cm}
+
+**Quant estalvia aïllar? Un càlcul ràpid.** Les pèrdues per una paret són $Q=U\cdot A\cdot\Delta T$. Per a un any sencer, el salt tèrmic s'expressa en **graus-dia**: la suma, dia a dia, de la diferència entre la temperatura interior de referència i l'exterior. Amb uns 1.500 graus-dia (ordre de magnitud d'un municipi interior de la zona climàtica C; comprova el valor de Caldes), 100 m² de façana sense aïllar amb $U=1{,}6$ W/m²K perden $1{,}6\cdot100\cdot1.500\cdot24/1.000\approx5.800$ kWh l'any. Amb l'aïllament que demana el CTE ($U=0{,}49$), unes 1.800 kWh (càlcul propi). Són **4.000 kWh de calor estalviats** cada any durant la vida de l'edifici, sense canviar cap aparell. Comparat amb l'exemple 8, aïllar redueix la demanda abans que la bomba de calor redueixi el consum: és la piràmide en acció. Una pregunta trampa que pot fer el tribunal: *on es perd més calor, a la paret o a la finestra?* Per metre quadrat, a la finestra (U de 1,4 a 5,7), però una façana té molta més superfície; per això cal mirar les dues coses.
+
 **La bomba de calor** és la tecnologia estrella de l'electrificació. Una màquina frigorífica que treballa al revés: el compressor fa circular un refrigerant que absorbeix calor de l'aire exterior (aerotèrmia), del terra (geotèrmia) o de l'aigua, i el lliura a l'interior a més temperatura.
 
 ![](img/bdc.png){width=16.5cm}
@@ -161,6 +183,8 @@ Catalunya té un perfil singular. Les tres centrals nuclears (Ascó I, Ascó II 
 $$COP=\dfrac{Q_1}{W}\;\;;\;\;COP_{\text{Carnot}}=\dfrac{T_1}{T_1-T_2}\;\;(T\ \text{en K})$$
 
 Amb un COP de 3,5, cada kWh elèctric dona 3,5 kWh de calor: **no viola el primer principi**, perquè els 2,5 kWh que falten venen de l'ambient. El COP baixa quan augmenta el salt tèrmic, i per això les bombes de calor treballen millor amb terra radiant (35 °C) que amb radiadors convencionals (60-70 °C). El **SCOP** és el COP mitjà estacional. Amb la normativa europea, la part de la calor que capta una bomba de calor eficient compta com a **energia renovable**.
+
+**El mercat ho confirma.** Després de dos anys de caiguda, el 2025 es van vendre **2,88 milions** de bombes de calor en 21 països europeus, un 13 % més que l'any anterior, i el parc instal·lat va arribar als 29,3 milions (EHPA, 2026). A Alemanya, per primer cop, les bombes de calor van ser la meitat de les vendes d'equips de calefacció (EHPA, 2026), mentre que a Europa les vendes de calderes fòssils van baixar un 6,7 % (EHPA, 2026). Els fabricants atribueixen les diferències entre països a les ajudes i, sobretot, a la **fiscalitat**: on l'electricitat paga més impostos que el gas, la bomba de calor triga més a compensar. És un bon matís per a la pregunta «per què no n'hi ha a totes les cases?».
 
 **La il·luminació** ha passat dels 12 lm/W de la bombeta incandescent als **100-150 lm/W** del LED. Els temaris antics recomanaven halògenes i fluorescents compactes «de baix consum»: avui les dues estan prohibides o retirades. **La gestió**: termòstats programables i vàlvules termostàtiques a cada radiador, detectors de presència, domòtica (tema 53) i l'eliminació del consum en espera (*stand-by*), que en una llar pot arribar a un 5-10 % del consum elèctric (ordre de magnitud).
 
@@ -170,7 +194,15 @@ Amb un COP de 3,5, cada kWh elèctric dona 3,5 kWh de calor: **no viola el prime
 
 La **cogeneració** produeix electricitat i calor útil a la vegada, a partir d'un sol combustible i a prop del consumidor (una papera, una química, un hospital). Si fer separadament 35 kWh elèctrics i 45 de calor demana 137,5 unitats de combustible, la cogeneració ho fa amb 100: el rendiment global passa del 58 % al **80 %**. La **trigeneració** hi afegeix fred amb una màquina d'absorció. Té sentit si hi ha demanda de calor estable tot l'any; si no, la calor es llença i l'avantatge desapareix.
 
-Els **motors elèctrics** consumeixen al voltant de dos terços de l'electricitat industrial. Les mesures són els motors d'alt rendiment (classes **IE3 i IE4**, obligatòries per a la majoria de motors nous segons el Reglament (UE) 2019/1781) i, sobretot, els **variadors de freqüència**: en bombes i ventiladors la potència va amb el cub de la velocitat (**lleis d'afinitat**), i reduir el cabal un 20 % baixant la velocitat estalvia gairebé la meitat de l'energia, mentre que tancar una vàlvula gairebé no n'estalvia. Altres mesures: **recuperar la calor residual** de forns i compressors, eliminar les **fuites d'aire comprimit** (que poden ser un 20-30 % del consum d'una xarxa mal mantinguda), aïllar canonades i implantar un **sistema de gestió de l'energia** segons la norma **ISO 50001**.
+Els **motors elèctrics** consumeixen al voltant de dos terços de l'electricitat industrial. Les mesures són els motors d'alt rendiment (classes **IE3 i IE4**, obligatòries per a la majoria de motors nous segons el Reglament (UE) 2019/1781) i, sobretot, els **variadors de freqüència**: en bombes i ventiladors la potència va amb el cub de la velocitat (**lleis d'afinitat**), i reduir el cabal un 20 % baixant la velocitat estalvia gairebé la meitat de l'energia, mentre que tancar una vàlvula gairebé no n'estalvia.
+
+![](img/afinitat.png){width=16.5cm}
+
+::: {custom-style="Exemple"}
+**▶ Segon exemple (batxillerat): el variador de freqüència.** Una bomba de 15 kW funciona 4.000 h l'any i la instal·lació només necessita el **80 %** del cabal nominal. Compara regular-la amb una vàlvula o amb un variador (rendiment del 97 %), si l'electricitat industrial costa 0,15 €/kWh i el variador en costa 2.500.
+:::
+
+Per les lleis d'afinitat, el cabal és proporcional a la velocitat, l'alçada al seu quadrat i la potència al seu **cub**: $P_2=P_1\,(n_2/n_1)^3$. Amb el variador, $15\cdot0{,}8^3=7{,}68$ kW a l'eix, i $7{,}68/0{,}97=7{,}9$ kW de la xarxa. Amb la vàlvula, el motor continua girant a la velocitat nominal i la bomba treballa contra una pèrdua de càrrega més gran: la potència baixa poc, i prenem un 90 % com a valor típic, 13,5 kW. L'estalvi és de $(13{,}5-7{,}9)\cdot4.000\approx22.300$ kWh l'any, uns **3.350 €** (càlcul propi). El variador es paga **en menys d'un any**. És la mateixa lògica que el tema 49 (control de velocitat de motors) i una aplicació directa de la funció potència de Matemàtiques: un 20 % menys de velocitat no estalvia un 20 %, sinó gairebé la meitat. Altres mesures: **recuperar la calor residual** de forns i compressors, eliminar les **fuites d'aire comprimit** (que poden ser un 20-30 % del consum d'una xarxa mal mantinguda), aïllar canonades i implantar un **sistema de gestió de l'energia** segons la norma **ISO 50001**.
 
 ## 6.3 Transport i materials
 
@@ -187,6 +219,8 @@ Els temaris antics parlaven d'«energies alternatives» com d'una promesa: «el 
 ## 7.1 Autoconsum i comunitats energètiques
 
 L'**autoconsum** és produir l'energia on es consumeix, sobretot amb plaques al terrat. El **RD 244/2019** el va desbloquejar: es pot fer **individual o col·lectiu** (un edifici sencer, o diversos consumidors a prop), **amb excedents o sense**, i els excedents es poden **compensar a la factura** (compensació simplificada). A Espanya hi havia **9,6 GW** de potència d'autoconsum fotovoltaic a finals del 2025, que van produir l'equivalent al **4,1 % de la demanda elèctrica**; però la potència nova va caure per tercer any seguit (1.214 MW el 2025, un 15 % menys), lluny del ritme que demana l'objectiu de 19 GW (APPA Renovables, 2026). Les **comunitats energètiques** (de la Directiva (UE) 2018/2001) permeten que veïns, comerços i ajuntaments s'associïn per produir i compartir energia: són una manera de fer participar la ciutadania i les escoles en la transició.
+
+**Casos reals a prop.** A l'Estat ja hi ha **més de 800 comunitats energètiques actives** (Genera-IFEMA, 2026), i el ministeri n'ha impulsat 262 amb ajuts (MITECO, 2026). A Catalunya no hi ha cap registre oficial que les compti, però la xarxa cooperativa Som Comunitats n'agrupa més de 70, amb unes 2.200 persones sòcies (Ara, 2026), i l'ICAEN va posar en marxa el 2025 la plataforma **ComunitatEnergetica.cat**, que permet simular la producció solar de qualsevol coberta del país (ICAEN, 2025). Per a l'aula, l'exemple més directe són les **comunitats energètiques escolars 50/50** de la Diputació de Barcelona: les escoles que van estalviar energia el curs 2024-2025 van rebre dels seus ajuntaments una mitjana de **3.221 €**, la meitat de l'estalvi aconseguit (Diputació de Barcelona, 2026). És exactament la SA de l'apartat 10.2 amb incentiu real. Un matís per al tribunal: l'Estat va arribar al 2026 sense el marc jurídic de les comunitats ciutadanes d'energia del tot desenvolupat, i això en frena la constitució (Energías Renovables, 2026).
 
 ## 7.2 On som i on hem d'arribar
 
@@ -237,6 +271,11 @@ El **PNIEC 2023-2030** (MITECO, 2024) fixa una reducció del 32 % de les emissio
 | Autoconsum | **9,6 GW** acumulats; 1.214 MW nous el 2025 (−15 %); 4,1 % de la demanda | APPA Renovables, 2026 |
 | Catalunya | Nuclear **55,8 %** de la producció elèctrica (2025); importació **12,4 %** | ICAEN, 2026 |
 | PNIEC 2030 | 81 % electricitat renovable · 48 % renovables en energia final · eficiència 43 % · dependència 50 % | MITECO, 2024 |
+| Avanç 2025 (Espanya) | PIB **+2,8 %**; intensitat primària **91,1 tep/M€** (−0,8 %); intensitat final +0,1 % | MITECO, balanç provisional 2025 (2026) |
+| Dependència i factura | **≈ 69 %**; dèficit de la balança energètica **32.000 M€** (1,9 % del PIB) | Foro Nuclear, *Energía 2026* (dades del 2025) |
+| Catalunya, fòssils | **74,5 %** del subministrament (2005) → **62 %** (2025) | ICAEN, recollit per 3Cat (2026) |
+| Bombes de calor | **2,88 milions** venudes a 21 països europeus (+13 %); parc de **29,3 milions** | EHPA, 2026 (dades del 2025) |
+| Comunitats energètiques | **> 800** actives a l'Estat; > 70 a la xarxa Som Comunitats (Catalunya) | Genera-IFEMA, 2026; Ara, 2026 |
 
 ::: {custom-style="Memoria"}
 **◆ La frase de les xifres: «el món en gasta 600 i 86 són fòssils; Espanya importa 68 de cada 100».** I la de l'aula: «una bomba de calor dona 3 o 4 per 1».
@@ -297,7 +336,7 @@ A l'aula, el tema permet passar de «estalviar és passar fred» a «estalviar �
 
 # ![](img/ic_llibre_D.png){height=0.55cm} 12 · Bibliografia i fonts
 
-**Dades i informes (consultats el novembre del 2026):** Energy Institute, *Statistical Review of World Energy 2026* (75a edició, dades del 2025), amb Ember · MITECO, *Balance energético de España 2024 y perspectivas 2025* (setembre del 2025) · INE, *España en cifras* (2025), capítol d'energia · APPA Renovables, *Informe anual de autoconsumo fotovoltaico y almacenamiento 2025* (febrer del 2026) · UNEF, *Informe anual 2026* · APPA Renovables i NTT Data, *El momento de la electrificación* (2024) · ICAEN, *Balanç elèctric de Catalunya 2025* (juny del 2026) · OBERCat (2026) · MITECO, *PNIEC 2023-2030* (2024) · AIE, *World Energy Outlook* (2025).
+**Dades i informes (consultats el novembre del 2026):** Energy Institute, *Statistical Review of World Energy 2026* (75a edició, dades del 2025), amb Ember · MITECO, *Balance energético de España 2024 y perspectivas 2025* (setembre del 2025) · INE, *España en cifras* (2025), capítol d'energia · APPA Renovables, *Informe anual de autoconsumo fotovoltaico y almacenamiento 2025* (febrer del 2026) · UNEF, *Informe anual 2026* · APPA Renovables i NTT Data, *El momento de la electrificación* (2024) · ICAEN, *Balanç elèctric de Catalunya 2025* (juny del 2026) · OBERCat (2026) · MITECO, *PNIEC 2023-2030* (2024) · AIE, *World Energy Outlook* (2025). · MITECO, *Balance energético provisional de España 2025* (2026) · Foro Nuclear, *Energía 2026* (juny del 2026) · EHPA, *Pump it up: why heat pump sales rose in 2025* (març del 2026) i *European Heat Pump Market Report 2026* · ICAEN, ComunitatEnergetica.cat (2025) · Diputació de Barcelona, Oficina de comunitats energètiques, notícies (2026) · Genera-IFEMA, «España supera ya las 800 comunidades energéticas activas» (2026) · MITECO, nota de premsa sobre 262 comunitats energètiques (maig del 2026).
 
 **Normativa:** Directiva (UE) 2023/1791 (eficiència energètica) · Directiva (UE) 2024/1275 (eficiència energètica dels edificis) · Directiva (UE) 2018/2001 (renovables i comunitats energètiques) · Reglament (UE) 2017/1369 (etiquetatge) · Reglament (UE) 2019/1781 (motors) · CTE DB-HE (RD 732/2019) · RITE (RD 1027/2007) · RD 390/2021 (certificació energètica) · RD 56/2016 (auditories) · RD 244/2019 (autoconsum) · Llei 7/2021 de canvi climàtic i transició energètica · Llei 31/1995 i RD 614/2001 · Decret 175/2022 i Decret 171/2022.
 
@@ -338,4 +377,6 @@ A l'aula, el tema permet passar de «estalviar és passar fred» a «estalviar �
 | **53 Instal·lacions** | Domòtica, termòstats, certificat energètic (5.2, 6.1) · SA de l'auditoria (10.2) |
 | **Màquines tèrmiques** | Bomba de calor, COP i Carnot (6.1) · cogeneració (6.2) |
 | **Motors elèctrics** | Variadors de freqüència i lleis d'afinitat, classes IE (6.2) |
+| **49 Motors** | Segon exemple: variador i lleis d'afinitat amb números (6.2) |
+| **Termotècnia i edificis** | Transmitància, graus-dia i càlcul de pèrdues per l'envolupant (6.1) |
 | **Comú** | Introducció (1), encaix al currículum (10.1), bibliografia de dades (12), la piràmide de l'estalvi i la infografia «el mateix servei amb menys energia» |

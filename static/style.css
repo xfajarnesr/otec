@@ -356,3 +356,79 @@ select { font: .9rem var(--sans); padding: .5rem; border-radius: 10px; border: 0
 .dlg label.btn { display: inline-block; margin: 0; }
 .s-msg { min-height: 1.2em; font-weight: 600; color: var(--ink) !important; }
 .dlg hr { border: 0; border-top: 1px solid var(--line); margin: 1rem 0; }
+
+/* ===== Seguiment ===== */
+.punts { display: inline-flex; gap: 3px; vertical-align: middle; }
+.punts i { width: .62rem; height: .62rem; border-radius: 50%; border: 1.5px solid var(--muted); opacity: .55; }
+.punts i.ple { opacity: 1; background: var(--dc); border-color: var(--dc); }
+.punts.d1 { --dc: #c8372d; } .punts.d2 { --dc: #dd7a22; } .punts.d3 { --dc: #cf9f00; } .punts.d4 { --dc: #4f9d4a; } .punts.d5 { --dc: #23895a; }
+.chip .punts { margin-right: .3rem; }
+.llegenda .punts { margin-right: .25rem; }
+.chip .punts i { width: .42rem; height: .42rem; border-width: 1px; }
+.chip.toca-ja { background: var(--mem-bg); color: #7a5800; border-color: #f0d785; }
+.xifra small { font-size: .9rem; opacity: .6; }
+.seguiment .xifra { max-width: 190px; }
+.hero-enll { display: flex; gap: .6rem; flex-wrap: wrap; }
+.continua.fosc { background: rgba(255,255,255,.12); color: #fff !important; border: 1px solid rgba(255,255,255,.25); box-shadow: none; }
+.btn.clar.principal { background: #fff; color: #16202b; border-color: #fff; }
+.estat-tema { display: inline-flex; gap: .55rem; align-items: center; margin-top: .9rem; color: #fff; font-size: .86rem; text-decoration: none; }
+.estat-tema:hover span:last-child { text-decoration: underline; }
+.estat-tema .punts { background: rgba(255,255,255,.92); padding: .28rem .45rem; border-radius: 99px; }
+
+.toca { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: .6rem; margin-bottom: 2rem; }
+.toca-t { display: flex; align-items: center; gap: .6rem; padding: .6rem .7rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.toca-t a { flex: 1; min-width: 0; display: flex; gap: .7rem; align-items: center; color: var(--ink); text-decoration: none; }
+.toca-tx { font: 600 .95rem/1.3 var(--sans); min-width: 0; }
+.toca-tx small, .f-t small, .diari small { display: block; font: 500 .78rem/1.4 var(--sans); color: var(--muted); }
+.toca-t .tt-n, .fila .tt-n { position: static; box-shadow: none; flex: none; min-width: 2.4rem; text-align: center; }
+.toca-t .btn { white-space: nowrap; }
+.mes { color: var(--muted); font-size: .88rem; margin: .2rem 0; }
+
+.s-cap { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.s-cap select { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+.s-cap .filtres { gap: .5rem; }
+.llegenda { display: flex; flex-wrap: wrap; gap: .35rem 1rem; font-size: .76rem; color: var(--muted); margin: .3rem 0 .8rem; }
+.s-taula { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 2rem; }
+.fila { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto auto; gap: .9rem; align-items: center; padding: .6rem .8rem; border-top: 1px solid var(--line); }
+.fila:first-child { border-top: 0; }
+.fila.pendent { grid-template-columns: auto 1fr; }
+.fila.pendent .tt-n { background: var(--line); color: var(--muted); }
+.fila.pendent .f-t { color: var(--muted); }
+.f-t { color: var(--ink); text-decoration: none; font: 600 .92rem/1.3 var(--sans); }
+a.f-t:hover, .toca-t a:hover .toca-tx { color: var(--b); }
+.f-c { display: grid; grid-template-columns: repeat(4, 2.6rem); font-size: .8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.f-c .zero { opacity: .4; }
+.f-p { font-size: .8rem; color: var(--muted); min-width: 5.4rem; text-align: right; font-variant-numeric: tabular-nums; }
+
+.diari { list-style: none; margin: 0; padding: 0; }
+.diari li { display: flex; gap: .8rem; align-items: center; padding: .5rem 0; border-top: 1px solid var(--line); font-size: .9rem; }
+.diari li:first-child { border-top: 0; }
+.di-d { color: var(--muted); font-variant-numeric: tabular-nums; flex: none; width: 3rem; }
+.di-t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.diari .btn { padding: .3rem .6rem; }
+.diari .buit { color: var(--muted); }
+
+.dlg fieldset { border: 0; padding: 0; margin: 0 0 .9rem; }
+.dlg legend { font: 700 .85rem var(--sans); margin-bottom: .4rem; padding: 0; }
+.dlg .t-tema { margin: 0; color: var(--fitxa); font-size: .74rem; }
+.dlg h3 { margin: .1rem 0 1rem; font-size: 1.1rem; }
+.tria { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tria.nivells { flex-direction: column; gap: .3rem; }
+.dlg .tria label { margin: 0; cursor: pointer; }
+.tria input { position: absolute; opacity: 0; pointer-events: none; }
+.tria span { display: block; padding: .5rem .75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font: 600 .88rem var(--sans); }
+.tria input:checked + span { background: var(--fitxa); border-color: var(--fitxa); color: #fff; }
+.tria input:focus-visible + span { outline: 3px solid color-mix(in srgb, var(--fitxa) 45%, transparent); outline-offset: 1px; }
+.nivells b { display: inline-block; width: 1.3rem; }
+.fila-2 { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.dlg input[type=date], .dlg input[type=number] { display: block; width: 100%; margin-top: .25rem; padding: .6rem .7rem; border-radius: 10px; border: 1px solid var(--line); font: .9rem var(--sans); background: var(--paper); color: var(--ink); }
+@media (max-width: 820px) {
+  .fila { grid-template-columns: auto minmax(0, 1fr) auto; gap: .35rem .7rem; }
+  .fila:not(.pendent) .tt-n { grid-row: 1 / 4; align-self: start; }
+  .fila .btn { grid-column: 3; grid-row: 1; justify-self: end; align-self: start; }
+  .f-d { grid-column: 2; grid-row: 2; }
+  .f-p { grid-column: 3; grid-row: 2; }
+  .f-c { grid-column: 2 / 4; grid-row: 3; }
+}
+@media (max-width: 640px) { .barra nav a { padding: .35rem .45rem; } .dlg input, .dlg select { font-size: 16px !important; } }
+@media (prefers-color-scheme: dark) { .chip.toca-ja { color: #f0d785; border-color: #5a4a18; } .chip.ok { background: #15301f; border-color: #24523a; color: #7fd0a4; } .btn.gran { color: #11161c; } }

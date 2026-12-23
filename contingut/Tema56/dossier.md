@@ -90,6 +90,10 @@ Amb **corrents no sinusoïdals** (rectificadors, carregadors, fonts commutades, 
 
 La gràfica mostra per què el problema és sobretot **industrial**. Les resistències (estufes, forns, termos) tenen FP 1. Els motors d'inducció, que són la càrrega més important de la indústria, tenen un cos φ d'uns 0,85 a plena càrrega, però **baixa molt quan treballen poc carregats**, perquè necessiten gairebé la mateixa reactiva per magnetitzar-se, facin la feina que facin. Un motor sobredimensionat és un mal factor de potència assegurat.
 
+**Si la reactiva no es consumeix, per què costa diners?** És la pregunta que el tribunal fa més sovint, i la resposta té tres passos. Primer, el corrent d'un receptor es pot descompondre en una **component activa**, $I_a=I\cos\varphi$, en fase amb la tensió, i una **component reactiva**, $I_r=I\sin\varphi$, desfasada 90°. Segon, els cables i els bobinats dels transformadors no distingeixen entre l'una i l'altra: tots dos components circulen pel coure i l'escalfen, i les pèrdues són $R\,I^2=R\,(I_a^2+I_r^2)$. Tercer, l'energia de la reactiva va i torna cada 10 ms entre el receptor i el generador, i durant aquest viatge ocupa capacitat de la xarxa. La reactiva no es paga per ella mateixa, sinó per **la calor i la capacitat que fa malbaratar** en el camí. Per això el millor lloc per produir-la és al costat del receptor, que és exactament el que fa el condensador.
+
+Un exemple ajuda a fixar-ho: un motor de 15 kW amb un cos φ de 0,75 absorbeix 28,9 A a 400 V, dels quals 21,7 A són actius i 19,1 A són reactius. Si la xarxa només hagués de portar la part activa, les pèrdues a la línia serien un 44 % menors ($0{,}75^2=0{,}56$).
+
 ## 3.3 El teorema de Boucherot
 
 Quan hi ha diversos receptors, sigui quina sigui la connexió (sèrie, paral·lel o mixta), la potència activa total és la suma de les actives i la reactiva total és la suma algebraica de les reactives, comptant les inductives positives i les capacitives negatives. És una conseqüència de la conservació de l'energia i es coneix com a **teorema de Boucherot** (Paul Boucherot, enginyer francès, a principis del segle XX):
@@ -122,6 +126,14 @@ En la connexió en **estrella (Y)**, els finals de les tres fases s'uneixen en u
 
 Un sistema és **equilibrat** si les tres impedàncies són iguals: aleshores els corrents tenen el mateix valor i el mateix desfasament, i n'hi ha prou de calcular una fase i multiplicar per 3. Si és **desequilibrat** (habitatges i receptors monofàsics repartits entre les tres fases), en estrella amb neutre cada fase es calcula per separat i pel neutre circula la suma fasorial dels tres corrents. Sense neutre, el punt central es desplaça i les tensions de fase deixen de ser iguals: per això les xarxes de distribució de BT porten neutre.
 
+**Variant de batxillerat: quant corrent porta el neutre?** Suposem tres receptors resistius en estrella amb neutre que absorbeixen 10 A (fase L1), 5 A (L2) i res (L3). Els corrents estan en fase amb les seves tensions, i per tant desfasats 120° entre ells. La suma fasorial és $\mathbf I_N=10\angle0°+5\angle{-120°}=10-2{,}5-j\,4{,}33=7{,}5-j\,4{,}33$, de mòdul **8,7 A**. El neutre porta gairebé tant com la fase més carregada; si les tres fases portessin 10 A, en portaria zero. Per això els instal·ladors **reparteixen els circuits monofàsics entre les tres fases**, i per això el REBT no deixa reduir la secció del neutre a la lleugera.
+
+![](img/neutre.png){width=16.5cm}
+
+::: {custom-style="Alerta"}
+**⚠ Un matís modern:** amb molts receptors electrònics (ordinadors, LED, carregadors), els **harmònics de rang 3** (150 Hz) dels tres corrents de fase **no s'anul·len al neutre: se sumen**. En un edifici d'oficines, el neutre pot portar més corrent que les fases encara que el repartiment sigui perfecte. És un altre motiu per no reduir-ne la secció i un bon exemple que la teoria sinusoïdal té límits.
+:::
+
 ## 4.3 Potències en trifàsica
 
 La potència total és la suma de les tres. En un sistema equilibrat, $P=3\,U_f I_f\cos\varphi$, i si s'expressa amb els valors de **línia**, que són els que es mesuren i els que figuren a les plaques, queda la mateixa fórmula per a totes dues connexions:
@@ -147,6 +159,12 @@ Compte: $\varphi$ continua sent l'angle **de cada fase** (el de la impedància),
 **Trifàsic.** Si el sistema és **equilibrat i té neutre**, n'hi ha prou amb un vatímetre en una fase i multiplicar per 3. Sense neutre accessible, es pot crear un neutre artificial amb dues resistències iguals a la del circuit voltimètric. El **mètode dels dos vatímetres** o d'**Aron** és el més utilitzat en sistemes de **tres fils**, equilibrats o no: les bobines de corrent van en dues línies, les de tensió entre cada una d'aquestes línies i la tercera, i la potència total és la **suma algebraica** de les dues lectures, $P=P_1+P_2$. En un sistema equilibrat, a més, $Q=\sqrt3\,(P_1-P_2)$, i d'aquí surt el cos φ. Si les dues lectures són iguals, la càrrega és resistiva; si una és negativa (cal invertir la bobina de tensió i restar-la), el cos φ és inferior a 0,5. Amb **quatre fils i càrregues desequilibrades** cal un vatímetre per fase i sumar les tres lectures.
 
 **Avui.** Les mesures es fan amb **pinces vatimètriques** i **analitzadors de xarxa** digitals, que mostregen la tensió i el corrent milers de vegades per segon i calculen P, Q, S, el FP real, el cos φ i els harmònics. Els **comptadors digitals** amb telegestió dels subministraments domèstics registren l'energia activa i reactiva per hores. A la factura d'un subministrament de més de 15 kW hi surten els kWh i els kvarh de cada període, i amb aquests dos números es calcula el cos φ mitjà: $\cos\varphi=E_a/\sqrt{E_a^2+E_r^2}$.
+
+**Exemple 2: què marquen els dos vatímetres?** En un sistema equilibrat, amb seqüència directa i els vatímetres connectats de la manera habitual, les dues lectures són $P_1=U_L I_L\cos(30°+\varphi)$ i $P_2=U_L I_L\cos(30°-\varphi)$. Per al motor de l'apartat 7 (400 V, 28,9 A, $\varphi=41{,}4°$):
+
+$$P_1=400\cdot28{,}9\cdot\cos71{,}4°\approx3{,}68\ \text{kW} \;;\;\; P_2=400\cdot28{,}9\cdot\cos(-11{,}4°)\approx11{,}32\ \text{kW}$$
+
+La suma és 15,0 kW, la potència activa, i $\sqrt3\,(P_2-P_1)=13{,}2$ kvar, la reactiva. Les fórmules expliquen les tres situacions de la regla: si $\varphi=0$, les dues lectures són iguals; si $\varphi=60°$ (cos φ = 0,5), $P_1=0$; i si $\varphi>60°$, $P_1$ és negativa. És un exercici excel·lent de batxillerat perquè relaciona trigonometria, fasors i un aparell real.
 
 ::: {custom-style="Alerta"}
 **⚠ No diguis** que el mètode d'Aron «només val per a sistemes equilibrats»: la suma $P_1+P_2$ és correcta en **qualsevol** sistema de tres fils; només la fórmula de Q necessita equilibri. Tampoc no diguis que el vatímetre mesura $U\cdot I$: mesura la **mitjana de $u\cdot i$**, que és $UI\cos\varphi$.
@@ -182,6 +200,10 @@ $$\text{monofàsic: }C=\frac{Q_C}{\omega U^2}\;\;;\;\;\text{trifàsic en }\Delta
 
 Les bateries trifàsiques gairebé sempre es connecten en **triangle**: com que cada condensador rep la tensió de línia, cal **tres vegades menys capacitat** que en estrella per a la mateixa $Q_C$, i els condensadors són més petits i més barats. A la pràctica, els fabricants donen els condensadors directament en kvar a una tensió (per exemple, 10 kvar a 400 V), i les taules de correcció donen el factor $(\tan\varphi-\tan\varphi')$ per multiplicar per la P.
 
+![](img/factors.png){width=16.5cm}
+
+La gràfica és la taula dels catàlegs convertida en barres: indica quants kvar de condensadors calen per cada kW de càrrega per arribar a 0,95. La lectura és immediata: un taller amb un cos φ de 0,70 i 40 kW de càrrega necessita uns $40\cdot0{,}69\approx28$ kvar, i un altre amb 0,90 només en necessita uns 6. Es veu també que **com pitjor és el cos φ inicial, més ràpid creix la bateria**, perquè la tangent es dispara quan l'angle s'acosta a 90°. Fer aquest càlcul de memòria, amb $\tan(\arccos x)=\sqrt{1-x^2}/x$, és un recurs elegant a la pissarra: per a 0,8, $\sqrt{0{,}36}/0{,}8=0{,}75$.
+
 **Per què en paral·lel i no en sèrie?** En sèrie, el condensador canviaria la tensió que rep el receptor i, a més, hauria de portar tot el corrent de la càrrega. En paral·lel, el receptor continua rebent la tensió nominal i funcionant exactament igual: només canvia el corrent que **ve de la línia**. És un exemple directe de la ressonància de corrents del tema 55: entre el motor i el condensador circula un corrent reactiu que ja no passa per la xarxa.
 
 **Fins on corregir?** L'objectiu habitual és un cos φ d'entre 0,95 i 0,98, no 1. Per sobre de 0,95 ja no hi ha recàrrec, i l'últim tram és el menys rendible: passar de 0,95 a 1 demana 0,33 kvar per kW, gairebé tant com passar de 0,80 a 0,95 (0,42 kvar per kW). A més, si es corregeix fins a 1 i la càrrega baixa, la instal·lació queda **sobrecompensada** (cos φ capacitiu) i la tensió puja.
@@ -199,6 +221,18 @@ Com que la càrrega d'una fàbrica canvia al llarg del dia, les bateries central
 ::: {custom-style="Alerta"}
 **⚠ No diguis** que la correcció «redueix el consum» del motor: la potència activa és la mateixa, i el motor funciona igual. El que baixa és el **corrent de línia**, les **pèrdues** a la instal·lació i a la xarxa, i la **factura de la reactiva**. Tampoc no diguis que l'objectiu és cos φ = 1 sempre: la sobrecompensació també és un problema.
 :::
+
+## 6.4 Preguntes probables del tribunal
+
+![](img/preguntes.png){width=16.5cm}
+
+**«Què passa si es posa massa condensador?»** La instal·lació queda **capacitiva**: el corrent torna a pujar (ara avançat), la tensió de la instal·lació augmenta, sobretot en hores de poca càrrega, i, tot i que avui la capacitiva no es factura, el distribuïdor pot exigir-ne la desconnexió. Per això els reguladors automàtics treballen per esglaons i les bateries fixes es dimensionen per a la càrrega mínima, no per a la màxima.
+
+**«Un motor síncron pot corregir el factor de potència?»** Sí: si se'l **sobreexcita**, absorbeix corrent avançat i es comporta com un condensador. Si treballa en buit, només per fer reactiva, s'anomena **compensador síncron**. Ara tornen a instal·lar-se a les xarxes amb molta renovable, perquè a més de reactiva aporten inèrcia, que és el que els inversors no donen.
+
+**«Per què una llar no paga la reactiva?»** Perquè els receptors domèstics tenen un FP raonablement alt, la potència és petita i el cost de mesurar-la i facturar-la a milions de clients no compensaria. El comptador digital, però, ja la registra, i la normativa podria canviar. Per sobre dels 15 kW, el recàrrec és el que fa rendible instal·lar la bateria.
+
+**«Un condensador millora el FP d'un carregador de mòbil?»** No. El problema d'aquests aparells no és el desfasament sinó la **distorsió**: absorbeixen el corrent en pics. Un condensador pot fins i tot empitjorar-ho, perquè amb els harmònics pot entrar en ressonància. La solució és un filtre o una etapa de **PFC activa** dins de l'aparell (apartat 3.2).
 
 # ![](img/ic_formula_D.png){height=0.55cm} 7 · Exemple numèric resolt ★
 

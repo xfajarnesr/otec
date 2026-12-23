@@ -96,6 +96,20 @@ El diferencial **no protegeix contra sobrecàrregues ni curtcircuits** entre fas
 **⚠ No diguis** que el diferencial «es recomana» de 30 mA: als habitatges és **obligatori** (ITC-BT-25). Tampoc no diguis que el diferencial «protegeix la instal·lació»: protegeix **les persones**. I compte amb el tipus: el diferencial clàssic **tipus AC** només detecta fuites sinusoidals; amb electrònica de potència (plaques d'inducció, rentadores amb variador, carregadors de VE) cal el **tipus A**, i la revisió del REBT en tràmit el vol fer obligatori (vegeu l'apartat 8).
 :::
 
+## 3.4 Selectivitat, poder de tall i salts «sense motiu»
+
+![](img/tipus_diferencial.png){width=16.5cm}
+
+Un quadre ben fet no només protegeix: també **talla el mínim possible**. És la idea de **selectivitat**. Si hi ha un curtcircuit a la presa del menjador, ha de saltar el PIA del C2 i no l'IGA; si hi ha una fuga a la rentadora, ha de saltar el diferencial del seu grup i no el de tota la casa. Entre magnetotèrmics s'aconsegueix escalonant calibres i corbes (IGA de 40 A corba C, PIA de 10-25 A). Entre diferencials, quan n'hi ha dos en sèrie, el d'aigües amunt ha de ser **selectiu (tipus S)**, amb un petit retard intencionat, perquè el de 30 mA del circuit tingui temps de disparar primer.
+
+El **poder de tall** és el corrent de curtcircuit més gran que un aparell pot interrompre sense destruir-se. Prop del transformador el corrent de curtcircuit pot ser de milers d'ampers; per això la ITC-BT-17 demana a l'IGA un poder de tall de com a mínim **4.500 A**, i als quadres d'habitatge és habitual trobar PIA de 4.500 o 6.000 A (el valor apareix imprès dins d'un rectangle a la carcassa).
+
+Una queixa típica de les famílies és que «el diferencial salta sol». Gairebé mai és màgia: cada aparell electrònic (ordinador, televisor, carregador, inducció) té filtres antiparasitaris que deriven a terra **fuites permanents** d'una fracció de mil·liampere. La norma permet que un diferencial de 30 mA salti a partir de la meitat de la seva sensibilitat, és a dir, entre **15 i 30 mA**. Si en un mateix diferencial s'hi pengen massa circuits, les fuites se sumen i qualsevol pic (una tempesta, l'arrencada d'un compressor) el fa disparar. Les solucions són repartir circuits entre més diferencials, fer servir diferencials **superimmunitzats (SI)**, menys sensibles a les pertorbacions d'alta freqüència, i triar el **tipus** adequat al receptor (figura).
+
+::: {custom-style="Memoria"}
+**◆ «AC < A < F < B».** Cada lletra detecta tot el que detecta l'anterior i una mica més: sinusoidal (AC), continu polsant (A), freqüències mixtes (F) i continu llis (B). Com més electrònica hi ha darrere el diferencial, més a la dreta de la cadena cal anar.
+:::
+
 # ![](img/ic_endoll_D.png){height=0.55cm} 4 · La instal·lació interior: elements i funcionament ★
 
 ::: {custom-style="Clau"}
@@ -191,6 +205,20 @@ L'esquema de distribució dels habitatges és el **TT** (ITC-BT-08): la primera 
 **⚠ Errors freqüents.** «Si tinc diferencial, no cal terra»: fals; sense terra el defecte no circula fins que algú toca la carcassa, i aleshores el corrent passa per la persona (el diferencial salta, però el contacte s'ha produït). «Si tinc terra, no cal diferencial»: fals en TT; la terra sola deixa la carcassa a desenes de volts durant un defecte. I **mai** no es posa un fusible ni un interruptor al conductor de protecció.
 :::
 
+## 6.3 Com es comprova: mesures i certificat
+
+![](img/verificacio.png){width=16.5cm}
+
+Una instal·lació no es dona per acabada quan s'encén el llum, sinó quan l'instal·lador autoritzat l'ha **verificada** (ITC-BT-05 i UNE-HD 60364-6) i n'ha emès el **certificat d'instal·lació elèctrica (CIE)**, el «butlletí» de tota la vida, que es registra davant de l'administració competent en indústria (a Catalunya, en línia a través de Canal Empresa) i que la distribuïdora demana per donar subministrament. Les comprovacions segueixen un ordre lògic, de la més segura a la que demana tensió.
+
+Primer hi ha la **inspecció visual**: colors dels conductors, seccions, tubs, graus IP del bany, etiquetatge del quadre. Després, sense tensió, la **continuïtat del conductor de protecció**, que ha d'arribar sense interrupcions des del born de terra fins a cada presa i cada massa. Segueix la **resistència d'aïllament**, mesurada amb un megòhmmetre que aplica **500 V en continu** entre conductors actius i entre aquests i terra: el REBT exigeix com a mínim **0,5 MΩ** en circuits de fins a 500 V, i la norma UNE-HD 60364-6 actual eleva el llindar a 1 MΩ. Amb tensió, es mesura la **resistència de terra** amb un **telurímetre** (mètode de les tres piquetes: s'injecta corrent entre la presa de terra i una piqueta auxiliar llunyana i es mesura la tensió amb una tercera piqueta col·locada a uns dos terços de la distància) i es comprova que els **diferencials** disparen dins del temps i del corrent previstos, amb un comprovador que injecta una fuga controlada.
+
+Els habitatges individuals **no tenen inspecció periòdica obligatòria**; sí que en tenen, cada deu anys, les instal·lacions comunes dels edificis d'habitatges de més de 100 kW de potència instal·lada (ITC-BT-05). Per això tantes instal·lacions antigues arriben a avui sense terra o sense diferencial: és un argument social per al debat de l'apartat 8 i una bona pregunta per acabar una situació d'aprenentatge.
+
+::: {custom-style="Exemple"}
+**▶ Pregunta probable del tribunal: «Com sabries si la terra de l'institut és bona?»** Resposta treballada: amb un telurímetre, mesurant $R_a$ i comprovant que $R_a\,I_{\Delta n}\le 50$ V; amb diferencials de 30 mA això vol dir $R_a\le 1.667\ \Omega$, però una bona terra d'edifici sol quedar per sota de 10-20 Ω, perquè el marge cobreix la humitat variable del terreny i les sequeres.
+:::
+
 # ![](img/ic_formula_D.png){height=0.55cm} 7 · Exemple numèric resolt ★
 
 ::: {custom-style="Exemple"}
@@ -210,6 +238,12 @@ L'esquema de distribució dels habitatges és el **TT** (ITC-BT-08): la primera 
 :::
 
 **Variant per a l'ESO: «per què salta el PIA?».** Al circuit de preses de la sala (C2, PIA de 16 A) tenim una estufa de 2.000 W i un assecador de cabells de 1.800 W. Amb tots dos aparells encesos alhora, $I=\dfrac{3.800}{230}=16{,}5$ A > 16 A: el PIA salta al cap d'una estona (zona tèrmica, sobrecàrrega). Si en canvi un cable pelat fa contacte entre fase i neutre, el corrent es dispara a centenars d'ampers i el PIA salta a l'instant (zona magnètica). La pregunta que es fa als alumnes és: «I si el que salta és el diferencial, què vol dir?» Vol dir que hi ha una fuga a terra, normalment per un aparell mullat o malmès.
+
+**Variant per a batxillerat: la potència d'un edifici (ITC-BT-10).** Un bloc de Caldes té **8 habitatges** d'electrificació bàsica (5.750 W), un ascensor de 4.500 W, enllumenat comú i bombes per valor de 1.500 W i un **local comercial de 80 m²**. Els habitatges no se sumen directament: la taula 1 de la ITC-BT-10 dona un **coeficient de simultaneïtat** de **7** per a 8 habitatges (en lloc de 8). Per tant, la càrrega és:
+
+$$P=7\cdot5.750+4.500+1.500+80\cdot100=40.250+6.000+8.000=54.250\ \text{W}$$
+
+A la LGA trifàsica (400 V, $\cos\varphi=0{,}9$): $I=\dfrac{P}{\sqrt{3}\,U\,\cos\varphi}=\dfrac{54.250}{\sqrt{3}\cdot400\cdot0{,}9}=87{,}0$ A, i la CGP es protegiria amb fusibles del calibre normalitzat superior, **100 A**. Sense el coeficient, la càrrega dels habitatges seria de 46.000 W en lloc de 40.250: un 14 % més de cable i de fusible pagats per una situació (tots els pisos al màxim alhora) que estadísticament no passa. És una bona porta per lligar el tema amb la probabilitat de 1r de batxillerat.
 
 # ![](img/ic_rellotge_D.png){height=0.55cm} 8 · El tema avui en xifres
 

@@ -18,6 +18,19 @@ SECCIONS = [("guio", "Guió", "🎤"), ("dossier", "Dossier", "📘"), ("fitxa",
 PORTADES = ["mapa_tema.png", "mapa_D.png", "cop_ull.png", "mapa_vectors.png"]
 KATEX = "static/katex/"
 PARAULES_MINUT = 200
+SINCRO = """<div class="sync-barra"><span id="estat-sync" class="chip"></span><button class="btn clar" id="obre-sync">⚙ Sincronització</button></div>"""
+DLG_SINCRO = """
+<dialog id="dlg-sync" class="dlg">
+  <h3>Sincronització amb el full de Google</h3>
+  <p>Enganxa l'URL de l'aplicació web (acaba en <code>/exec</code>) i la clau que vas posar al codi. Ho has de fer un cop a cada dispositiu.</p>
+  <label>URL<input id="s-url" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+  <label>Clau<input id="s-clau" type="text" autocomplete="off"></label>
+  <p id="s-msg" class="s-msg"></p>
+  <div class="dlg-botons"><button class="btn gran" id="s-desa">Connecta</button><button class="btn" id="s-tanca">Tanca</button><button class="btn ko" id="s-treu">Desconnecta</button></div>
+  <hr><p>Còpia de seguretat de les dades d'aquest dispositiu:</p>
+  <div class="dlg-botons"><button class="btn" id="exporta">⬇ Exporta</button><label class="btn">⬆ Importa<input id="importa" type="file" accept=".json" hidden></label></div>
+</dialog>
+"""
 
 
 def pandoc(md: str, desplaca: int = 1) -> str:
@@ -146,6 +159,7 @@ def pagina(titol: str, cos: str, arrel: str, classe: str = "") -> str:
   <a class="marca" href="{arrel}index.html"><span class="logo">⚙</span> OTEC</a>
   <nav>
     <a href="{arrel}index.html"><span class="ni">🏠</span><span class="nt">Temes</span></a>
+    <a href="{arrel}seguiment.html"><span class="ni">📈</span><span class="nt">Seguiment</span></a>
     <a href="{arrel}practic.html"><span class="ni">🛠️</span><span class="nt">Pràctic</span></a>
     <a href="{arrel}simulacre.html"><span class="ni">🎲</span><span class="nt">Simulacre</span></a>
     <a href="{arrel}preguntes.html"><span class="ni">🃏</span><span class="nt">Preguntes</span></a>
@@ -231,9 +245,10 @@ def main():
         <span>📘 {minuts} min de dossier</span><span>📑 {stats['apartats']} apartats</span><span>❓ {stats['preguntes']} preguntes</span>
       </div>
       <div class="accions">
-        <button class="btn clar" id="marca-repas" data-tema="{num}">☐ Repassat avui</button>
+        <button class="btn clar principal" id="marca-repas" data-tema="{num}">＋ Apunta un repàs</button>
         <button class="btn clar" onclick="window.print()">🖨️ Imprimir</button>
       </div>
+      <a class="estat-tema" id="estat-tema" href="../../seguiment.html"></a>
     </div>
     {img_hero}
   </div>
@@ -250,7 +265,9 @@ def main():
                      "minuts": minuts, "preguntes": stats["preguntes"]}
 
     dades = {"blocs": blocs,
-             "temes": [dict({"n": n, "bloc": b, "titol": t, "fet": n in fets}, **fets.get(n, {}))
+             "temes": [dict({"n": n, "bloc": b, "titol": t, "fet": n in fets,
+                             "ordre": temari["prioritat"][str(n)][0], "cercle": temari["prioritat"][str(n)][1]},
+                            **fets.get(n, {}))
                        for n, b, t in temari["temes"]]}
     (SORTIDA / "static" / "temari.json").write_text(json.dumps(dades, ensure_ascii=False), encoding="utf-8")
     (SORTIDA / "static" / "preguntes.json").write_text(json.dumps(totes_preguntes, ensure_ascii=False), encoding="utf-8")
@@ -263,7 +280,7 @@ def main():
     <h1>Els meus temes</h1>
     <div class="xifres" id="xifres"></div>
     <div class="barra-progres"><div id="progres"></div></div>
-    <a class="continua" id="continua" hidden></a>
+    <div class="hero-enll"><a class="continua" id="continua" hidden></a><a class="continua fosc" id="toca" href="seguiment.html" hidden></a></div>
   </div>
 </header>
 <main><section id="blocs"></section></main>
@@ -320,11 +337,34 @@ def main():
 """
     (SORTIDA / "cerca.html").write_text(pagina("Cerca", cerca_pag, "", classe="cerca"), encoding="utf-8")
 
+    seguiment = """
+<header class="hero-pag verd"><div class="hero-in"><p class="sobre">Domini i repassos</p><h1>Seguiment</h1>
+<div class="xifres" id="s-xifres"></div>
+""" + SINCRO + """
+</div></header>
+<main>
+<h2 class="seccio">Què toca ara</h2>
+<div id="s-toca" class="toca"></div>
+<div class="s-cap"><h2 class="seccio">Tots els temes</h2>
+<div class="filtres">
+  <select id="s-filtre" aria-label="Filtre"><option value="fets">Temes preparats</option><option value="tots">Els 40 temes</option>
+    <option value="nucli">Nucli</option><option value="segon">Segon cercle</option><option value="tercer">Tercer cercle</option></select>
+  <select id="s-ordre" aria-label="Ordre"><option value="prep">Per ordre de preparació</option><option value="num">Per número</option>
+    <option value="dom">Menys dominats primer</option><option value="data">Més temps sense mirar</option></select>
+</div></div>
+<div class="llegenda" id="s-llegenda"></div>
+<div id="s-taula" class="s-taula"></div>
+<h2 class="seccio">Últims repassos</h2>
+<ul id="s-diari" class="diari"></ul>
+</main>
+"""
+    (SORTIDA / "seguiment.html").write_text(pagina("Seguiment", seguiment + DLG_SINCRO, "", classe="seguiment"), encoding="utf-8")
+
     shutil.copy(ARREL / "pla.json", SORTIDA / "static" / "pla.json")
     practic = """
 <header class="hero-pag taronja"><div class="hero-in"><p class="sobre">Exercici pràctic · 3 h + lectura</p><h1>Part pràctica</h1>
 <p>Pla d'entrenament de 15 setmanes (16 nov – 28 feb). Marca les tres sessions de cada setmana: qüestions prèvies, fora de PAU i SA.</p>
-<div class="sync-barra"><span id="estat-sync" class="chip"></span><button class="btn clar" id="obre-sync">⚙ Sincronització</button></div>
+""" + SINCRO + """
 </div></header>
 <main>
 <div class="avis">⚠ <b>Convocatòria 2027 (EDF/4211/2026):</b> al pràctic <b>no es pot consultar la normativa</b> i l'annex 4 <b>no garanteix que hi hagi SA</b>. Es manté l'entrenament de SA fins que surtin els criteris (≥ 3 setmanes abans), però amb prioritat per a les qüestions tècniques i les destreses.</div>
@@ -337,18 +377,8 @@ def main():
 <h2 class="seccio">Pla setmanal</h2>
 <div id="pla" class="pla"></div>
 </main>
-<dialog id="dlg-sync" class="dlg">
-  <h3>Sincronització amb el full de Google</h3>
-  <p>Enganxa l'URL de l'aplicació web (acaba en <code>/exec</code>) i la clau que vas posar al codi. Ho has de fer un cop a cada dispositiu.</p>
-  <label>URL<input id="s-url" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
-  <label>Clau<input id="s-clau" type="text" autocomplete="off"></label>
-  <p id="s-msg" class="s-msg"></p>
-  <div class="dlg-botons"><button class="btn gran" id="s-desa">Connecta</button><button class="btn" id="s-tanca">Tanca</button><button class="btn ko" id="s-treu">Desconnecta</button></div>
-  <hr><p>Còpia de seguretat de les dades d'aquest dispositiu:</p>
-  <div class="dlg-botons"><button class="btn" id="exporta">⬇ Exporta</button><label class="btn">⬆ Importa<input id="importa" type="file" accept=".json" hidden></label></div>
-</dialog>
 """
-    (SORTIDA / "practic.html").write_text(pagina("Pràctic", practic, "", classe="practic"), encoding="utf-8")
+    (SORTIDA / "practic.html").write_text(pagina("Pràctic", practic + DLG_SINCRO, "", classe="practic"), encoding="utf-8")
 
     (SORTIDA / "manifest.webmanifest").write_text(json.dumps({
         "name": "OTEC · Temes de Tecnologia", "short_name": "OTEC", "start_url": "./index.html",

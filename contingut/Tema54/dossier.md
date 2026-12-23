@@ -66,6 +66,12 @@ El 1820 **Ørsted** va veure que un fil amb corrent desviava una brúixola: **el
 
 Els efectes són el motiu pel qual fem circular corrent. L'**efecte tèrmic** (Joule) és inevitable en qualsevol conductor real: és útil a l'estufa, al fusible i a la soldadora, i és una pèrdua a les línies i als motors. L'**efecte magnètic** mou motors, relés i electroimants, i l'**efecte d'inducció** genera i transforma l'energia elèctrica. L'**efecte químic** (electròlisi) s'aprofita en piles i bateries, en galvanoplàstia i en l'obtenció de l'alumini. L'**efecte lluminós** va de la incandescència (que és tèrmica) a la descàrrega en gasos i al LED, que és un fenomen de semiconductors. I l'**efecte fisiològic** és el que justifica tota la normativa de seguretat: el que fa mal és el **corrent** que travessa el cos, no la tensió per si sola.
 
+**La llei d'Ohm aplicada al cos humà.** Si el que fa mal és el corrent, per què les normes parlen de tensions? Perquè el corrent el posa la tensió dividida per la resistència del cos, i aquesta resistència és força previsible. Amb la pell seca, d'una mà a l'altra, el cos humà presenta de l'ordre de **1.000 a 2.000 Ω** a 230 V, i molt menys si la pell és mullada o hi ha una ferida (IEC TS 60479-1). A 230 V, això vol dir entre 115 i 230 mA: molt per sobre del llindar de fibril·lació. A 50 V, el corrent baixa a unes desenes de mil·liamperes, i el temps de desconnexió de les proteccions el fa tolerable. Per això el REBT fixa **50 V** com a tensió de contacte límit en locals secs i **24 V** en locals humits (ITC-BT-24), i per això els muntatges de l'aula treballen a 12 V o menys. És un exemple rodó per a l'aula: la mateixa fórmula $I=V/R$ que serveix per a un LED explica per què no es toca un endoll.
+
+![](img/cos_huma.png){width=16.5cm}
+
+**Per què els ocells no s'electrocuten.** Un ocell parat sobre un sol fil d'alta tensió no rep cap descàrrega, perquè entre les seves dues potes no hi ha diferència de potencial: tot l'ocell està al mateix potencial que el fil. Si toqués alhora dos fils, o un fil i el pal connectat a terra, sí que hi hauria ddp. És la millor manera d'explicar que **la tensió és sempre entre dos punts** i que el perill és tancar un circuit a través del cos.
+
 ::: {custom-style="Alerta"}
 **⚠ No diguis** que «el corrent va de positiu a negatiu perquè els electrons van així». El **sentit convencional** (de + a − per fora del generador) és el de les càrregues positives; els **electrons** dels metalls van al revés. Tampoc no diguis que «els electrons viatgen a la velocitat de la llum»: el que es propaga gairebé a $c$ és el **camp**; els electrons d'un fil de coure d'1 mm² amb 1 A es desplacen a uns **0,07 mm/s** (càlcul propi: $v=I/(n\,e\,S)$ amb $n=8{,}5\cdot10^{28}$ m⁻³).
 :::
@@ -132,6 +138,18 @@ Per resoldre un circuit de $r$ branques i $n$ nusos calen $r$ equacions independ
 **◆ Els signes, sense por.** Tria un sentit per a cada corrent i un sentit de recorregut per a cada malla abans de començar. Si un corrent surt negatiu, no t'has equivocat: només vol dir que va al revés del que havies suposat. És el missatge que cal donar a l'alumnat de batxillerat.
 :::
 
+**Exemple 2 (batxillerat): dues bateries en paral·lel.** Una bateria de 12 V amb resistència interna de 0,5 Ω i una altra de 10 V amb 1 Ω, connectades en paral·lel, alimenten una càrrega de 4 Ω. Quin corrent dona cada bateria?
+
+![](img/exemple2.png){width=16.5cm}
+
+Per Kirchhoff, amb $V$ la tensió als borns comuns i tots els corrents suposats sortint de les bateries: $I_1=(12-V)/0{,}5$, $I_2=(10-V)/1$ i $I_1+I_2=V/4$. Resolent (o directament amb Millman):
+
+$$V=\dfrac{12/0{,}5+10/1}{1/0{,}5+1/1+1/4}=\dfrac{34}{3{,}25}\approx10{,}46\ \text{V}$$
+
+D'aquí, $I_1=3{,}08$ A, $I_L=2{,}62$ A i $I_2=-0{,}46$ A. El signe negatiu de $I_2$ no és un error: vol dir que **la bateria de 10 V no dona corrent, en rep**. La bateria de 12 V alimenta la càrrega i, a més, carrega l'altra, i ho fa malbaratant energia en les dues resistències internes. És el motiu pel qual no es connecten en paral·lel bateries de tensions o d'estats de càrrega diferents, i és la millor manera de fer veure a l'alumnat que el signe d'un corrent és informació, no una errada.
+
+El mateix resultat surt per **Thévenin** vist des de la càrrega: $V_{Th}=(24+10)/(2+1)=11{,}33$ V i $R_{Th}=0{,}5\parallel1=0{,}33$ Ω, de manera que $I_L=11{,}33/(0{,}33+4)=2{,}62$ A. Tres mètodes, un sol resultat: és el tipus de comprovació que dona seguretat davant del tribunal.
+
 ## 4.4 Teoremes de xarxes
 
 En un circuit **lineal** es pot aplicar la **superposició**: la resposta a diverses fonts és la suma de les respostes a cada font per separat (anul·lant les altres: les de tensió en curtcircuit i les de corrent en circuit obert). El **teorema de Thévenin** (1883) diu que qualsevol xarxa lineal vista des de dos borns equival a una font de tensió $V_{Th}$ (la tensió en buit) en sèrie amb una resistència $R_{Th}$ (la que es veu entre els borns amb les fonts anul·lades). El de **Norton** (1926) és el dual: una font de corrent en paral·lel amb la mateixa resistència. El **teorema de Millman** dona la tensió entre dos nusos amb diverses branques en paral·lel. Un corol·lari útil és el de la **màxima transferència de potència**: una càrrega rep la potència màxima quan $R_L=R_{Th}$, amb un rendiment del 50 %. Per això en electrònica es busca l'adaptació d'impedàncies, i en potència no. El càlcul detallat de circuits sèrie, paral·lel i mixtos és el tema 55.
@@ -157,6 +175,8 @@ La **resistència** dissipa energia i compleix $v=Ri$ en tot instant. La **bobin
 ![](img/rc.png){width=16.5cm}
 
 Quan es connecta una font de CC a un circuit RC, el condensador no es carrega de cop. La tensió segueix una exponencial, $u_C(t)=V\,(1-e^{-t/\tau})$, amb **$\tau=RC$**. Al cap d'una constant de temps arriba al 63 % de la tensió final, i al cap de **5τ** ja és pràcticament el 100 %: és el **règim permanent**, en què el condensador no deixa passar corrent. En un circuit RL passa el mateix amb el corrent, amb $\tau=L/R$. La resposta total d'un circuit és, doncs, la suma d'una **resposta natural** (que depèn només del circuit i s'esvaeix) i d'una **resposta forçada** (que depèn de l'excitació i es manté). Aplicacions: temporitzadors (el circuit 555), el flaix d'una càmera, el filtrat d'una font d'alimentació o l'antirebot d'un polsador d'Arduino.
+
+**Un número per a l'antirebot.** Els contactes d'un polsador reboten durant uns pocs mil·lisegons quan es premen, i l'Arduino pot llegir-ho com diverses pulsacions. Amb $R=10$ kΩ i $C=1\ \mu$F, $\tau=RC=10$ ms: la tensió del condensador no pot seguir els rebots, que són més ràpids, i en uns 50 ms (5τ) arriba al valor final. Els alumnes poden comprovar-ho amb l'oscil·loscopi o amb el monitor sèrie, i veure que la mateixa exponencial explica per què un flaix triga uns segons a carregar-se: el condensador és molt més gran.
 
 ::: {custom-style="Alerta"}
 **⚠ Error greu dels temaris antics:** diversos diuen que «un condensador impedeix el pas del corrent altern, però no el del continu». **És al revés.** En CC permanent el condensador és un **circuit obert**; en CA deixa passar corrent, i tant més com més alta és la freqüència ($X_C=1/\omega C$). Per això els condensadors serveixen per **bloquejar el continu** i deixar passar el senyal.
@@ -203,6 +223,18 @@ La xarxa és **trifàsica**: tres tensions de la mateixa freqüència i el matei
 ::: {custom-style="Alerta"}
 **⚠ No diguis** que «el fasor té de mòdul el valor màxim» sense aclarir-ho: és un conveni, i en enginyeria elèctrica el mòdul és el **valor eficaç**. Tampoc no confonguis **inductància** ($L$, en henrys) amb **reactància inductiva** ($X_L$, en ohms), ni diguis «capacitància» per $X_C$: és **reactància capacitiva**. La unitat de l'admitància és el siemens (S), no «S⁻¹».
 :::
+
+## 6.5 Preguntes probables del tribunal
+
+![](img/preguntes.png){width=16.5cm}
+
+**«Les lleis de Kirchhoff es compleixen en CA?»** Sí, sempre: en valors **instantanis** i en **fasors**, perquè són conservació de càrrega i d'energia. El que no es compleix és la suma dels **valors eficaços**: a l'exemple de l'apartat 7, $215+253+171$ no dona 230. Si un alumne suma mòduls i no li quadra, és un bon moment per introduir els fasors.
+
+**«La llei d'Ohm és una llei universal?»** No: és una llei **de material**, i molts elements no la compleixen (díodes, LED, làmpades de filament, arcs elèctrics). En canvi, la definició $R=V/I$ sempre es pot calcular; el que no sempre és constant és el resultat. Al tribunal convé distingir la definició de la llei.
+
+**«Per què 230 V i no 325 V?»** Perquè el valor que importa per a l'energia és l'**eficaç**: una estufa de 230 V en CA escalfa igual que en CC de 230 V. Els 325 V de pic, però, importen per a l'aïllament i per triar els condensadors de les fonts d'alimentació.
+
+**«Per què el diferencial és de 30 mA?»** Perquè per sota d'aquest corrent, i amb el temps de desconnexió del diferencial, el risc de fibril·lació és molt baix (IEC TS 60479-1). El diferencial no mesura la tensió: compara el corrent que surt per la fase amb el que torna pel neutre, i si falten més de 30 mA és que s'escapen per algun lloc, potser per una persona. És Kirchhoff (primera llei) convertit en protecció.
 
 # ![](img/ic_formula_D.png){height=0.55cm} 7 · Exemple numèric resolt ★
 

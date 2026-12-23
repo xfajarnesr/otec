@@ -130,6 +130,14 @@ $$\eta = \frac{E_{\text{útil}}}{E_{\text{absorbida}}} < 1 \;;\;\; \eta_{\text{t
 
 **Bomba de calor.** Mou calor d'un focus fred a un de calent consumint treball. El seu coeficient d'operació és $COP = Q_c/W$, que típicament val de 3 a 5. No vulnera cap principi: aprofita la calor de l'ambient (tema 47 i aerotèrmia de batxillerat).
 
+**Per què el rendiment total és un producte.** Cada convertidor només rep el que li ha deixat l'anterior. Per això els rendiments es multipliquen i no se sumen, i per això una cadena llarga perd molt encara que cada baula sigui bona: cinc etapes del 90 % donen només un 59 %. La idea serveix per comparar tecnologies amb honestedat, perquè obliga a mirar tot el camí i no només l'últim aparell. El cas clàssic és el cotxe. Un motor de gasolina aprofita al cigonyal un 25-35 % del combustible, i si hi afegim el refinatge i el transport del carburant, el rendiment «del pou a la roda» baixa cap al 20-25 %. Un cotxe elèctric té un motor del 90 %, però l'electricitat ve d'algun lloc. Si ve d'un cicle combinat (~58 %), amb el transport (~95 %), la càrrega (~90 %) i el motor (~90 %), el resultat és d'un 45 %. Si ve de l'eòlica o de la FV, la pregunta ja no és el rendiment, sinó el recurs, que és gratuït i no emet.
+
+**Quantitat i qualitat: la idea d'exergia.** El segon principi diu que no totes les formes d'energia valen igual. Un kWh d'electricitat es pot convertir gairebé sencer en treball; un kWh de calor a 40 °C, gairebé gens. L'**exergia** és la part de l'energia que es pot convertir en treball, i és el que realment «gastem» quan diem que gastem energia. Per això escalfar aigua amb una resistència té un rendiment energètic del ~100 % i, tot i així, és un mal ús: converteix la forma de més qualitat en la de menys qualitat. Una bomba de calor fa el mateix servei amb tres o quatre vegades menys electricitat. És una distinció que el tribunal valora, perquè connecta el tema amb l'eficiència del tema 3.
+
+::: {custom-style="Exemple"}
+**▶ Pregunta probable: «Si una resistència té un rendiment del 100 %, per què diem que escalfar amb electricitat és ineficient?»** Perquè el rendiment s'ha de mirar en tota la cadena. Si l'electricitat ve d'una central tèrmica, cada kWh elèctric ha costat uns 2,5 kWh de combustible; cremar aquest combustible en una caldera de condensació n'hauria donat uns 2,4 de calor. La resistència fa servir l'energia de més qualitat per al servei de menys qualitat. La resposta moderna no és tornar al gas, sinó la bomba de calor, que amb el mateix kWh en lliura 3 o 4 de calor.
+:::
+
 ## 3.4 Mapa de transformacions ★
 
 ![El mapa que cal dibuixar a la pissarra: sis formes, convertidors i rendiments.](img/mapa_D.png){width=16.5cm}
@@ -195,7 +203,7 @@ La bomba porta l'aigua a pressió, la caldera la vaporitza, el vapor s'expandeix
 
 El rendiment elèctric és de ~33 %. **A favor:** no emet CO₂ en l'operació, és estable i aporta **inèrcia** a la xarxa. **En contra:** els residus d'alta activitat, el risc d'accident i el cost i el termini de construcció.
 
-**Fusió.** El deuteri i el triti formen heli, un neutró i 17,6 MeV. Cal un plasma a més de 100 milions de graus, confinat magnèticament (tokamak) o per inèrcia (làser). El 2022, el NIF dels EUA va obtenir més energia de fusió que l'energia làser aportada a la càpsula. L'ITER començarà a operar el 2034 i farà les operacions amb deuteri-triti el 2039 (ITER, 2024).
+**Fusió.** El deuteri i el triti formen heli, un neutró i 17,6 MeV. Cal un plasma a més de 100 milions de graus, confinat magnèticament (tokamak) o per inèrcia (làser). El 2022, el NIF dels EUA va obtenir més energia de fusió que l'energia làser aportada a la càpsula. L'ITER començarà a operar el 2034 i farà les operacions amb deuteri-triti el 2039 (ITER, 2024). Des d'aleshores, el NIF ha repetit la ignició diverses vegades, i l'abril del 2025 va obtenir **8,6 MJ** de fusió a partir de 2,08 MJ de làser sobre la càpsula, un guany de més de 4 (LLNL, 2025). El matís que cal saber dir: aquest guany es calcula sobre l'energia que arriba a la càpsula, però els làsers consumeixen de la xarxa més de cent vegades aquesta energia. És un èxit científic, no encara una central.
 
 ::: {custom-style="Alerta"}
 **⚠** La fusió **no estarà disponible aquesta dècada**, i la «fusió freda» que esmenta algun temari **no és ciència acceptada**.
@@ -229,13 +237,53 @@ El rendiment elèctric és de ~33 %. **A favor:** no emet CO₂ en l'operació, 
 
 **Eòlica.** Té tres pales, eix horitzontal i control d'orientació (*yaw*) i de pas de pala (*pitch*). El generador pot ser asíncron amb multiplicadora o síncron d'imants permanents amb accionament directe. Arrenca amb uns 3 m/s, arriba a la potència nominal a uns 12 m/s i s'atura cap als 25 m/s.
 
+**Per què hi ha un límit de Betz.** Un rotor no pot aturar del tot el vent, perquè l'aire s'acumularia darrere les pales; tampoc no el pot deixar passar sense frenar-lo, perquè llavors no n'extrauria res. Hi ha un òptim entre els dos extrems: quan la velocitat de l'aire darrere el rotor és un terç de la de davant, la turbina extreu el 16/27 ≈ **59,3 %** de l'energia cinètica del flux (Betz, 1919). Els aerogeneradors actuals arriben a $C_p$ = 0,45-0,50, és a dir, a un 80 % del límit teòric. Convé remarcar que és un límit de mecànica de fluids, no de Carnot: l'eòlica no passa per calor.
+
+![](img/corba_eolica.png){width=16.5cm}
+
+**La corba de potència i les hores equivalents.** Entre l'arrencada i la velocitat nominal, la potència creix amb el cub del vent. Per sobre, el control de pas de pala gira les pales per «llençar» vent i mantenir la potència nominal, i cap als 25 m/s la màquina s'atura per seguretat. Com que el vent canvia, al llarg de l'any un aerogenerador produeix l'equivalent a funcionar a plena potència un nombre limitat d'hores. A Espanya, el 2025, el parc eòlic va fer **1.795 hores equivalents**, un factor de capacitat del 20,5 %, mentre que la nuclear en va fer **7.284** (Foro Nuclear, 2026). Aquest número és el que permet passar de potència (MW) a energia (MWh), i és el que confonen sovint els titulars: Espanya té 32,9 GW eòlics, però van generar 59.378 GWh (AEE, 2026), menys de la meitat del que farien a plena potència tot l'any.
+
 **Fotovoltaica.** Una cèl·lula fa ~0,5-0,6 V. Les cèl·lules es connecten en sèrie per sumar tensió i en paral·lel per sumar corrent. La potència pic (Wp) es mesura a 1.000 W/m² i 25 °C. Al món, la FV va cobrir **tres quartes parts** del creixement de la demanda elèctrica el 2025 (Ember, 2026). La **solar tèrmica** de baixa temperatura (ACS < 90 °C) és obligatòria pel Codi Tècnic de l'Edificació.
 
+**Més enllà de la cèl·lula estàndard.** Les cèl·lules comercials són de silici monocristal·lí, i el seu rendiment baixa amb la temperatura, aproximadament un 0,3-0,4 % per cada grau per sobre de 25 °C. Per això un mòdul rendeix més un dia fred i assolellat de març que un migdia d'agost, i per això es deixa aire per sota dels mòduls. Els mòduls **bifacials** aprofiten també la llum reflectida pel terra, i les cèl·lules **tàndem de perovskita sobre silici** han superat el 34 % en laboratori (LONGi, 2024), tot i que encara han de demostrar que duren vint-i-cinc anys a la intempèrie. Al tribunal n'hi ha prou de dir que el límit teòric d'una unió simple de silici és d'un 30 % i que els tàndems són la via per superar-lo.
+
 **Geotèrmica.** La de **baixa entalpia** s'usa amb bomba de calor per climatitzar edificis i és la que surt als sabers de batxillerat. **Exemple local:** les aigües termals de Caldes de Montbui, que surten a ~70 °C, s'usen des de l'època romana.
+
+![](img/casos_reals.png){width=16.5cm}
+
+**Tres casos reals per citar.** El primer és la central reversible d'**Estany Gento-Sallente**, a la Vall Fosca (Pallars Jussà): té **446 MW** i funciona des del 1985 (Endesa), bombant aigua de l'embassament de Sallente cap a l'estany Gento quan l'electricitat sobra i turbinant-la quan cal. És el millor exemple català d'emmagatzematge per bombeig, i a la mateixa vall hi ha la central de Capdella (1914), que amb un salt de 836 m va ser una de les primeres grans hidroelèctriques que van portar electricitat a Barcelona. El segon és **Gemasolar** (Fuentes de Andalucía, 2011), la primera termosolar comercial de torre central amb sals foses: amb uns 20 MW i unes 15 hores d'emmagatzematge tèrmic, va demostrar que una central solar pot produir de nit. El tercer és el **parc eòlic marí**: les màquines més grans ja passen de 15 MW i tenen rotors de més de 230 m, perquè al mar el vent és més fort i més regular, i el factor de capacitat s'acosta al 40-50 %.
+
+**El cost, l'argument que ho ha canviat tot.** El tribunal pot preguntar per què les renovables creixen tan de pressa. La resposta és econòmica. El 2024, el cost normalitzat de l'electricitat (LCOE) mitjà mundial dels projectes nous va ser de **0,034 $/kWh** per a l'eòlica terrestre, **0,043 $/kWh** per a la FV i 0,057 $/kWh per a la hidràulica, i el 91 % dels projectes renovables nous van ser més barats que l'alternativa fòssil més barata (IRENA, 2025). Entre el 2010 i el 2024 el cost de l'electricitat FV va caure un 90 % (IRENA, 2025). El matís que cal afegir és que l'LCOE no inclou el cost d'integrar la producció variable (emmagatzematge, xarxa i reserva), que és justament el repte de l'apartat 6.
+
+![](img/lcoe.png){width=16.5cm}
 
 ::: {custom-style="Alerta"}
 **⚠** La termosolar **no és «experimental»** i la geotèrmica **no és «només Larderello»**, com diuen els temaris antics. Totes dues són comercials arreu del món.
 :::
+
+## 5.3 Segon exemple resolt (batxillerat): quanta energia fa un aerogenerador? ★
+
+::: {custom-style="Exemple"}
+**▶ Enunciat (Tecnologia i Enginyeria I).** Un aerogenerador terrestre té un rotor de 150 m de diàmetre i una potència nominal de 5 MW. **a)** Quina potència porta el vent a 10 m/s a través del rotor ($\rho$ = 1,225 kg/m³)? **b)** Si $C_p$ = 0,45 i la multiplicadora, el generador i el convertidor tenen rendiments de 0,97, 0,97 i 0,98, quina potència elèctrica dona? **c)** Quina energia produeix en un any amb les hores equivalents del parc espanyol del 2025, i a quantes llars equival?
+:::
+
+**a) Potència del vent.** L'àrea escombrada és $A=\pi D^2/4=17.671\ \text{m}^2$, i per tant:
+
+$$P_{vent}=\frac{1}{2}\rho A v^3=\frac{1}{2}\cdot1{,}225\cdot17.671\cdot10^3\approx10{,}8\ \text{MW}$$
+
+**b) Cadena de rendiments.** El rotor en capta el 45 % i la resta de la màquina en perd poc, perquè les conversions mecànica-elèctrica no passen per calor:
+
+$$P_e=10{,}8\cdot0{,}45\cdot0{,}97\cdot0{,}97\cdot0{,}98\approx4{,}49\ \text{MW}\;;\;\;\eta_{total}\approx0{,}415$$
+
+![](img/exemple2_eolica.png){width=16.5cm}
+
+**c) Energia anual.** Amb les 1.795 hores equivalents del 2025 (Foro Nuclear, 2026), $E=5\ \text{MW}\cdot1.795\ \text{h}\approx8.975\ \text{MWh}$, uns 9 GWh. A 3,5 MWh per llar i any, són unes **2.560 llars**.
+
+::: {custom-style="Clau"}
+**★ Conclusió:** dues lliçons. La primera és que el vent porta molta potència, però el rotor no en pot treure més del 59 % (Betz) i les màquines reals en treuen un 45 %. La segona és que la potència nominal no diu quanta energia es produeix: cal multiplicar-la per les hores equivalents, que per a l'eòlica són una cinquena part de l'any. Si el vent mitjà baixés de 10 a 8 m/s, la potència cauria al $(8/10)^3$ = 51 %: **per a l'eòlica, l'emplaçament ho és tot.**
+:::
+
+*Variant per a 4t d'ESO:* un miniaerogenerador d'1 m de diàmetre amb un vent de 6 m/s rep $P=\frac{1}{2}\cdot1{,}225\cdot0{,}785\cdot6^3\approx104$ W; amb $C_p$ = 0,30, en dona uns 31 W, prou per carregar un mòbil. L'alumnat descobreix que l'àrea creix amb el quadrat del diàmetre i la potència amb el cub del vent, i entén per què els aerogeneradors són cada vegada més grans i més alts.
 
 # 6 · Vectors energètics i emmagatzematge ★
 
@@ -259,6 +307,8 @@ Segons ENTSO-E, l'apagada general de la península del 28 d'abril de 2025 va ser
 | **Hidrogen** | Electròlisi → pila o turbina | **25-40 %** | Estacional |
 
 A Espanya, l'emmagatzematge va integrar 9.213 GWh el 2025 i al final de l'any n'hi havia 3.427 MW de potència (REE, 2026). El PNIEC en preveu **22,5 GW el 2030**.
+
+**Les bateries, el gran canvi d'aquesta dècada.** Fins fa poc, l'únic emmagatzematge massiu era el bombeig. Entre el 2010 i el 2024, el cost dels projectes d'emmagatzematge amb bateries va caure un 93 % (IRENA, 2025), i avui els sistemes de 2 a 4 hores es construeixen al costat dels parcs FV per desplaçar la producció del migdia al vespre. No substitueixen el bombeig, que guarda energia durant dies, ni l'hidrogen, que la pot guardar mesos: cada tecnologia cobreix una escala de temps. Catalunya té uns 534 MW de bombeig repartits entre Estany Gento-Sallente, Tavascan-Montamara i Baserca-Moralets (NacióDigital, 2025), i hi ha projectes per convertir embassaments existents en noves centrals reversibles.
 
 ## 6.3 Hidrogen verd ★
 
@@ -329,6 +379,18 @@ L'energia recuperada és $E_B = 10 \times 0{,}65\times0{,}90\times0{,}55 = 3{,}2
 **◆ La frase de les xifres: «el món avança el carbó, Espanya passa de la meitat, Catalunya ha de substituir la meitat nuclear».** Els números van en ordre creixent: **33,8 → 55,5 → 56,5** (el darrer és nuclear).
 :::
 
+## 7.1 Preguntes probables del tribunal, amb la resposta
+
+**«Espanya té més potència solar que nuclear. Per què la nuclear produeix tant?»** Per les hores equivalents. Els 7.117 MW nuclears van funcionar l'equivalent de 7.284 hores a plena potència el 2025, mentre que l'eòlica en va fer 1.795 (Foro Nuclear, 2026). Una central nuclear funciona gairebé tot l'any; un parc solar, només de dia i segons el temps. Per comparar fonts cal mirar l'**energia** (GWh), no la **potència** (GW).
+
+**«Les renovables són variables: es pot tenir un sistema 100 % renovable?»** Tècnicament, sí, combinant cinc eines: diversificar (l'eòlica sovint bufa de nit i a l'hivern, quan la FV produeix poc), interconnectar amb altres sistemes, emmagatzemar a diverses escales de temps (bateries per a hores, bombeig per a dies, hidrogen per a estacions), gestionar la demanda (carregar el cotxe elèctric quan sobra energia) i mantenir renovables gestionables (hidràulica, biomassa i termosolar amb sals). El debat obert és el cost i la velocitat del desplegament de la xarxa i de l'emmagatzematge, i també què fer amb la inèrcia i el control de tensió que avui aporten les centrals síncrones (tema 2).
+
+**«La biomassa és neutra en CO₂?»** Només si el carboni que s'allibera en cremar-la es torna a fixar en un temps comparable: residus agrícoles i forestals, o boscos que es gestionen i es reposen. Si es talla un bosc madur i no es reposa, el «deute de carboni» pot trigar dècades a tornar-se. Per això la resposta correcta és «depèn de l'origen», i a l'aula és una bona pregunta per a la CE7.
+
+**«Per què a Catalunya no hi ha geotèrmia per fer electricitat?»** Perquè el gradient geotèrmic és normal (~30 °C/km) i no hi ha jaciments d'alta entalpia accessibles com els d'Islàndia o la Toscana. El que sí que hi ha és geotèrmia de **baixa entalpia**, per a climatització amb bomba de calor, i aigües termals com les de Caldes de Montbui, que escalfen directament edificis i piscines.
+
+**«Quina tecnologia faria servir per guardar l'excedent solar del migdia fins al vespre?»** Bateries, perquè tenen el rendiment més alt (85-95 %) i responen en mil·lisegons. Per a un excedent de primavera que s'ha d'aprofitar a l'agost, bombeig o hidrogen. És la mateixa idea de l'exemple de l'apartat 6.4: rendiment en cadena més criteri d'ús.
+
 # 8 · Aplicació a l'aula (LOMLOE)
 
 ::: {custom-style="Clau"}
@@ -368,6 +430,18 @@ L'energia recuperada és $E_B = 10 \times 0{,}65\times0{,}90\times0{,}55 = 3{,}2
 
 ::: {custom-style="Alerta"}
 **⚠ Electricitat:** treballar a ≤ 24 V en CC, amb fonts limitades en corrent; res a 230 V sense una carcassa homologada. **⚠ Liti:** no curtcircuitar les bateries, ni punxar-les, ni deformar-les; carregador adequat; retirar les inflades i tenir un contenidor ignífug. **⚠ Hidrogen:** només kits PEM de pocs mL, amb ventilació i sense flames a prop; no emmagatzemar-lo; les demostracions, només el docent. **⚠ Calor i òptica:** les lents de Fresnel i els forns solars fan cremades i mal als ulls; cal portar ulleres. **⚠ Mecànica:** assegurar els pesos i protegir les politges. **Marc:** Llei 31/1995 de prevenció de riscos laborals i normes d'aula-taller (temes 17-19).
+:::
+
+## 8.4 Idees prèvies i progressió per cursos
+
+L'alumnat arriba amb idees prèvies molt resistents, i el tribunal valora que se citin i que es digui com es treballen. Les més freqüents són que «l'energia es gasta» (en lloc de dir que es transforma i es degrada), que l'energia és una mena de substància o de combustible, que calor i temperatura són el mateix, que «l'electricitat surt de l'endoll», que «les renovables no contaminen gens» i, sobretot, la confusió entre **kW i kWh**. L'estratègia que funciona millor és el **conflicte cognitiu** amb una seqüència de predir, observar i explicar: l'alumnat prediu quanta llum farà el LED al final de la cadena panell-motor-generador, ho mesura i ha d'explicar la diferència. Quan veuen que el pes puja i el LED fa poca llum, el «s'ha gastat» es converteix en «s'ha transformat en calor que no recuperem».
+
+![](img/progressio.png){width=16.5cm}
+
+La **progressió** segueix la del currículum. A 1r i 2n d'ESO es treballen les formes d'energia i les transformacions de manera qualitativa, amb exemples de casa. A 3r, el salt quantitatiu: kWh, la factura, la cadena de conversions i el rendiment, que és on encaixa la SA d'aquest tema. A 4t, el càlcul de potències i un projecte d'instal·lació. A 1r de batxillerat (Tecnologia i Enginyeria I), les centrals, el rendiment en cadena, el mercat elèctric, l'autoconsum i el cost de cada tecnologia, amb el criteri 6.1. I a 2n, els cicles tèrmics i les màquines (tema 47).
+
+::: {custom-style="Memoria"}
+**◆ Frase per a l'aula: «de "es gasta" a "es transforma i es degrada", i de "és molt" a "són tants kWh"».** Les dues idees resumeixen el que l'alumnat ha d'haver après del tema al final de l'ESO.
 :::
 
 # 9 · Conclusió ★
