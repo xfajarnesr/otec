@@ -57,5 +57,5 @@
 | Onkalo | 1r magatzem geològic amb llicència (octubre del 2026), 6.500 t | Govern de Finlàndia, 2026 |
 
 ::: {custom-style="Banda"}
-**■ FRASE DE TANCAMENT.** «La pluja àcida i el forat de l'ozó es van resoldre quan la tècnica i la política van anar juntes. El canvi climàtic i els residus esperen el mateix. A l'aula no vull alumnes que només sàpiguen de quin color és cada contenidor, sinó alumnes que es preguntin per què aquell residu existeix i com s'hauria d'haver dissenyat perquè no existís.»
+**■ FRASE DE TANCAMENT.** «La pluja àcida i el forat de l'ozó es van començar a resoldre quan la tècnica i la política van anar juntes. El canvi climàtic i els residus esperen el mateix. A l'aula no vull alumnes que només sàpiguen de quin color és cada contenidor, sinó alumnes que es preguntin per què aquell residu existeix i com s'hauria d'haver dissenyat perquè no existís.»
 :::

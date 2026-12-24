@@ -212,7 +212,7 @@ Un producte és de **qualitat** quan compleix les especificacions de disseny i a
 
 La família **ISO 9000** és la referència internacional dels sistemes de gestió de la qualitat. La **ISO 9001** és l'única certificable; n'hi havia uns **1,5 milions de certificats** vàlids al món el 2024, tot i que el recompte ha canviat de mètode (ISO Survey 2024, 2025). La nova edició **ISO 9001:2026** manté l'enfocament per processos, el PDCA i el pensament basat en el risc, i reforça la cultura de la qualitat, l'ètica i la gestió del canvi (ANSI, 2026; LRQA, 2026). El **model EFQM** és el model europeu d'excel·lència: no és una norma certificable, sinó un marc d'autoavaluació.
 
-**Gestió ambiental.** La **ISO 14001** és la norma dels sistemes de gestió ambiental, amb el mateix esquema PDCA. Les grans obres i activitats han de passar una **avaluació d'impacte ambiental**: el promotor presenta un **estudi d'impacte ambiental** i l'administració emet la **declaració d'impacte ambiental**, que decideix si el projecte es pot fer i amb quines mesures correctores (Llei 21/2013, d'avaluació ambiental). L'impacte ambiental de l'activitat tecnològica és el tema 4.
+**Gestió ambiental.** La **ISO 14001** és la norma dels sistemes de gestió ambiental, amb el mateix esquema PDCA. Les grans obres i activitats han de passar una **avaluació d'impacte ambiental**: el promotor presenta un **estudi d'impacte ambiental** i l'administració emet la **declaració d'impacte ambiental**, que determina si el projecte és viable ambientalment i amb quines condicions i mesures correctores; l'autorització final la dona l'òrgan substantiu (Llei 21/2013, d'avaluació ambiental). L'impacte ambiental de l'activitat tecnològica és el tema 4.
 
 ::: {custom-style="Memoria"}
 **◆ Tres nivells, tres verbs:** **controlar** (separar el que està malament), **assegurar** (fer que no surti malament) i **millorar** (fer-ho cada vegada millor). I el PDCA: **P**lanificar, **D**ur a terme, **C**omprovar i **A**ctuar.
@@ -230,7 +230,7 @@ La família **ISO 9000** és la referència internacional dels sistemes de gesti
 
 Un projecte tècnic escolar parteix d'un **problema** plantejat amb unes **condicions** (mides, materials, temps, cost, seguretat), es resol en **equip**, segueix les fases del **procés tecnològic** i acaba amb un **objecte o prototip** que funciona i amb una **documentació** que el justifica. Les fases són cinc: **anteprojecte** (definir el problema i buscar informació), **disseny** (esbossos, tria amb una matriu de decisió, croquis acotats i plànols), **planificació** (full de processos, Gantt, llista de materials i pressupost), **construcció** (fabricar les peces, muntar-les i provar-les) i **avaluació i presentació** (memòria, defensa i propostes de millora). Les tens explicades fase per fase al tema 71.
 
-Segons el grau d'autonomia, el projecte pot ser **tancat o tutorat** (el docent defineix el problema i delimita la solució), **semiobert** (problema i condicions del docent, solucions diverses) o **lliure** (l'alumnat defineix el problema). La progressió natural va del primer al tercer al llarg de l'etapa.
+Segons el grau d'autonomia, el projecte pot ser **tancat o tutorat** (el docent defineix el problema i delimita la solució), **semiobert** (problema i condicions del docent, solucions diverses; al tema 71 en diem «obert») o **lliure** (l'alumnat defineix el problema). La progressió natural va del primer al tercer al llarg de l'etapa.
 
 ## 6.2 Els documents, com en un projecte professional
 
@@ -293,7 +293,7 @@ $$Q^*=\frac{CF}{P-CV}=\frac{24}{2{,}50-1{,}00}=16\ \text{u} \;;\;\; B_{60}=60\cd
 ![](img/equilibri.png){width=16.5cm}
 
 ::: {custom-style="Clau"}
-**★ Conclusió:** la línia arriba a temps (103,5 min de 110), però **perd un 22,5 % del temps en esperes** perquè les operacions no estan equilibrades: és exactament el «malbaratament per espera» del *lean*. Si es parteix el polit entre dues persones o es redissenya el suport perquè calgui polir menys cantells (**DFM**), la línia millora. I a partir de la unitat 16 tot és benefici. **El disseny condiciona la producció, i la producció condiciona el preu.**
+**★ Conclusió:** la línia arriba a temps (103,5 min de 110), però **perd un 22,5 % del temps en esperes** perquè les operacions no estan equilibrades: és exactament el «malbaratament per espera» del *lean*. Per millorar-la cal escurçar l'estació més lenta, la de vernís i control (100 s): si es redissenya el suport perquè tingui menys superfície per envernissar (**DFM**) i el vernís baixa de 60 a 50 s, el cicle passa a 90 s i l'eficiència, a 300/360 = 83,3 %. Escurçar només el polit no hi faria res, perquè no és el coll d'ampolla. I a partir de la unitat 16 tot és benefici. **El disseny condiciona la producció, i la producció condiciona el preu.**
 :::
 
 *Variant per a 1r-2n d'ESO:* només l'apartat d): si fem clauers amb un cost fix de 12 € i un cost variable de 0,50 €, i els venem a 1,50 €, quants n'hem de vendre per no perdre diners? 12 / 1 = **12 clauers**. Es pot resoldre amb una taula o fent la gràfica a mà.

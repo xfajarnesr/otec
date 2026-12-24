@@ -3,7 +3,7 @@
 *Guió de l'exposició · Aspirant: [nom i cognoms] · Especialitat de Tecnologia*
 
 ::: {custom-style="Banda"}
-**▶ FRASE D'OBERTURA.** «Aquest bolígraf va ser primer una idea en una pantalla, després un prototip, després un milió d'unitats que surten d'una màquina cada segon, i un dia serà un residu. Aquest tema explica aquest viatge: com es dissenya i es fabrica un producte a la indústria, i com el reproduïm a l'aula, a escala, amb el projecte tècnic.»
+**▶ FRASE D'OBERTURA.** «Aquest bolígraf va ser primer una idea en una pantalla, després un prototip, després milions d'unitats que surten d'una màquina, una darrere l'altra, i un dia serà un residu. Aquest tema explica aquest viatge: com es dissenya i es fabrica un producte a la indústria, i com el reproduïm a l'aula, a escala, amb el projecte tècnic.»
 :::
 
 ![](img/timeline.png){width=18.4cm}

@@ -40,7 +40,7 @@ Exemple: per tallar metacrilat, abans que donar ulleres podem eliminar la serra 
 **▶ Amb un diagrama de Gantt i la ruta crítica: la cadena de tasques sense marge, on qualsevol retard endarrereix tot el projecte, més una sessió de reserva.**
 :::
 
-Al meu exemple, un projecte de 3r d'ESO dura 10 sessions i la fabricació és crítica; amb PERT, la seva durada esperada és de 3,33 sessions en lloc de 3, i per això reservo una sessió més. També detecto colls d'ampolla: si sis equips necessiten 144 minuts de trepant i la màquina en té 120 útils, l'ocupació és 1,2 i es fa cua. La solució és un segon lloc de trepat o avançar forats a una tasca amb marge.
+Al meu exemple, un projecte de 3r d'ESO dura 10 sessions i la fabricació és crítica; amb PERT, la seva durada esperada és de 3,33 sessions en lloc de 3, i per això reservo una sessió més. També detecto colls d'ampolla: si sis equips necessiten 144 minuts de trepant i la màquina en té 120 útils, l'ocupació és 1,2 i es fa cua. La solució és un segon lloc de trepat o dissenyar peces amb menys forats.
 
 ## ![](img/icq_alumnes_F.png){height=0.5cm} B. Preguntes de didàctica
 
