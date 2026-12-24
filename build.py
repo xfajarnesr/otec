@@ -19,7 +19,7 @@ PORTADES = ["mapa_tema.png", "mapa_D.png", "cop_ull.png", "mapa_vectors.png"]
 KATEX = "static/katex/"
 PARAULES_MINUT = 200
 NAV = [("index.html", "🚀", "Avui", "inici"), ("seguiment.html", "📚", "Temes", "seguiment"),
-       ("preguntes.html", "🃏", "Preguntes", "preguntes"), ("simulacre.html", "🎲", "Simulacre", "simulacre"),
+       ("examens.html", "📝", "Exàmens", "examens"), ("preguntes.html", "🃏", "Preguntes", "preguntes"), ("simulacre.html", "🎲", "Simulacre", "simulacre"),
        ("practic.html", "🛠️", "Pràctic", "practic")]
 SINCRO = """<div class="sync-barra"><span id="estat-sync" class="chip"></span><button class="btn clar" id="obre-sync">⚙ Sincronització</button></div>"""
 DLG_SINCRO = """
@@ -130,6 +130,25 @@ def fitxa_amb_desplegables(cos_html: str) -> str:
     return "".join(res)
 
 
+def llegeix_examen(fitxer: Path, html_tema: str):
+    """Llegeix el banc de preguntes tancades i comprova que cada enllaç al dossier existeix."""
+    banc = json.loads(fitxer.read_text(encoding="utf-8"))
+    llocs = {}
+    for nivell, hid, dins in re.findall(r'<h([23]) id="([^"]+)"[^>]*>(.*?)</h\1>', html_tema, flags=re.S):
+        n = re.search(r'<span class="cap-n">Apartat (\d+)</span>', dins)
+        t = re.search(r'<span class="cap-t">(.*?)</span>', dins, flags=re.S)
+        nom = text_pla(t.group(1) if t else dins).replace("★", "").strip()
+        if hid in llocs:
+            llocs[hid] = None   # repetit: no serveix d'enllaç
+        else:
+            llocs[hid] = f"{n.group(1)} · {nom}" if n else nom
+    for q in banc:
+        assert llocs.get(q["on"]), f"{fitxer}: l'apartat «{q['on']}» de la pregunta {q['id']} no existeix o és repetit"
+        q["lloc"] = llocs[q["on"]]
+    assert len({q["id"] for q in banc}) == len(banc)
+    return banc
+
+
 def html_toc(toc, titol_seccio):
     if len(toc) < 2:
         return ""
@@ -192,7 +211,7 @@ def main():
     bloc_de = {n: b for n, b, *_ in tots}
 
     fets = {}
-    totes_preguntes, cerca = [], []
+    totes_preguntes, cerca, examens = [], [], {}
 
     for carpeta in sorted(CONTINGUT.glob("Tema*")):
         num = int(carpeta.name[4:])
@@ -243,6 +262,11 @@ def main():
         xip_preg = f"<span>❓ {stats['preguntes']} preguntes</span>" if stats["preguntes"] else "<span>✂️ Versió curta, sense fitxa</span>"
         fa = facil.get(str(num))
         xip_facil = (f'<span title="{html.escape(fa["per"])}">🧗 Facilitat {str(fa["nota"]).replace(".0", "").replace(".", ",")}/10</span>' if fa else "")
+        banc = carpeta / "examen.json"
+        boto_ex = ""
+        if banc.exists():
+            examens[num] = llegeix_examen(banc, "".join(panells))
+            boto_ex = f'<a class="btn clar principal" id="fes-examen" href="../../examens.html?tema={num}">📝 Examen </a>'
         cos_pag = f"""
 <header class="hero-tema">
   <div class="hero-in">
@@ -254,7 +278,8 @@ def main():
         <span>📘 {minuts} min de dossier</span><span>📑 {stats['apartats']} apartats</span>{xip_preg}{xip_facil}
       </div>
       <div class="accions">
-        <button class="btn clar principal" id="marca-repas" data-tema="{num}">＋ Apunta un repàs</button>
+        {boto_ex}
+        <button class="btn clar{"" if boto_ex else " principal"}" id="marca-repas" data-tema="{num}">＋ Apunta un repàs</button>
         <button class="btn clar" onclick="window.print()">🖨️ Imprimir</button>
       </div>
       <div class="estat-tema" id="estat-tema"></div>
@@ -271,13 +296,14 @@ def main():
         (desti / "index.html").write_text(pagina(f"Tema {num}", cos_pag, "../../", classe=f"tema bloc-{bloc}"),
                                           encoding="utf-8")
         fets[num] = {"titol": titol, "portada": f"tema/{num:02d}/img/{portada}" if portada else "",
-                     "minuts": minuts, "preguntes": stats["preguntes"]}
+                     "minuts": minuts, "preguntes": stats["preguntes"], "examen": len(examens.get(num, []))}
 
     dades = {"blocs": blocs,
              "temes": [dict({"n": n, "bloc": b, "titol": t, "fet": n in fets, "ordre": o, "cercle": c, "facil": facil.get(str(n))},
                             **fets.get(n, {})) for n, b, t, o, c in tots]}
     (SORTIDA / "static" / "temari.json").write_text(json.dumps(dades, ensure_ascii=False), encoding="utf-8")
     (SORTIDA / "static" / "preguntes.json").write_text(json.dumps(totes_preguntes, ensure_ascii=False), encoding="utf-8")
+    (SORTIDA / "static" / "examens.json").write_text(json.dumps(examens, ensure_ascii=False), encoding="utf-8")
     (SORTIDA / "static" / "cerca.json").write_text(json.dumps(cerca, ensure_ascii=False), encoding="utf-8")
 
     inici = """
@@ -347,6 +373,12 @@ def main():
 """
     (SORTIDA / "preguntes.html").write_text(pagina("Preguntes", preguntes, "", classe="preguntes"), encoding="utf-8")
 
+    pag_ex = """
+<header class="hero-pag lila"><div class="hero-in"><p class="sobre" id="ex-sobre"></p><h1 id="ex-h1">Exàmens</h1></div></header>
+<main id="ex-zona"></main>
+"""
+    (SORTIDA / "examens.html").write_text(pagina("Exàmens", pag_ex, "", classe="examens"), encoding="utf-8")
+
     cerca_pag = """
 <header class="hero-pag"><div class="hero-in"><p class="sobre">Tots els temes alhora</p><h1>Cerca</h1>
 <input id="q" type="search" placeholder="Carnot, diferencial, cos φ…" autofocus></div></header>
@@ -408,7 +440,7 @@ def main():
         "icons": [{"src": "static/icona.svg", "sizes": "any", "type": "image/svg+xml"}]
     }, ensure_ascii=False), encoding="utf-8")
 
-    print(f"Fet: {len(fets)} temes, {len(totes_preguntes)} preguntes, {len(cerca)} blocs de cerca.")
+    print(f"Fet: {len(fets)} temes, {len(totes_preguntes)} preguntes, {len(examens)} exàmens, {len(cerca)} blocs de cerca.")
 
 
 if __name__ == "__main__":

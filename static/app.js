@@ -15,9 +15,9 @@
     cua.push(p); lsSet("cua", cua);
     return buidaCua(false);
   }
-  const esSeg = (k) => typeof k === "string" && k.startsWith("seg:");
+  const esSeg = (k) => typeof k === "string" && /^(seg|ex):/.test(k);
   let enviant = false;
-  // Envia la cua. Els repassos (seg:NN) només s'envien després d'haver-los fusionat amb els del full.
+  // Envia la cua. Els repassos (seg:NN) i els exàmens (ex:NN) només s'envien després d'haver-los fusionat amb els del full.
   async function buidaCua(ambSeg) {
     const cfg = SYNC();
     if (!cfg || enviant) return false;
@@ -51,7 +51,7 @@
     [...(a || []), ...(b || [])].forEach((s) => { const v = m.get(s.id); if (!v || s.u > v.u) m.set(s.id, s); });
     return [...m.values()].sort((x, y) => (x.id < y.id ? -1 : 1));
   }
-  const clausSeg = () => Object.keys(localStorage).filter((k) => k.startsWith("otec:seg:")).map((k) => k.slice(5));
+  const clausSeg = () => Object.keys(localStorage).filter((k) => esSeg(k.slice(5)) && k.startsWith("otec:")).map((k) => k.slice(5));
   async function sincronitza() {
     const cfg = SYNC();
     if (!cfg) return;
@@ -278,7 +278,7 @@
           return `<li class="fila bloc-${x.bloc} ${x.fet ? "" : "pendent"}" data-n="${x.n}">
             <button class="nansa" aria-label="Mou el tema ${x.n}, ara a la posició ${i + 1}"><b>${i + 1}</b><span>⠿</span></button>
             <span class="tt-n">${x.n}</span>
-            <${x.fet ? `a href="${urlTema(x.n)}"` : "span"} class="f-t">${esc(x.titol)}<small>${etq} ${xipFacil(x)} ${!x.fet ? "per elaborar" : r.n ? `${quan(r.ultima)} · <span class="${r.falten <= 0 ? "ven" : ""}">${quanToca(r.falten)}</span>` : "sense començar"}</small></${x.fet ? "a" : "span"}>
+            <${x.fet ? `a href="${urlTema(x.n)}"` : "span"} class="f-t">${esc(x.titol)}<small>${etq} ${xipFacil(x)} ${xipEx(x.n)} ${!x.fet ? "per elaborar" : r.n ? `${quan(r.ultima)} · <span class="${r.falten <= 0 ? "ven" : ""}">${quanToca(r.falten)}</span>` : "sense començar"}</small></${x.fet ? "a" : "span"}>
             <span class="f-e">${x.fet ? estrelles(x.n, r.dom) : punts(0)}</span>
             <span class="f-pr" title="Probabilitat acumulada amb els ${i + 1} primers temes"><i style="width:${100 * prob(i + 1)}%"></i><b>${pct(prob(i + 1))}</b></span>
             ${x.fet ? `<button class="btn mes-b" data-ap="${x.n}" aria-label="Apunta un repàs del tema ${x.n}" title="Apunta un repàs">＋</button>` : `<span class="mes-b"></span>`}</li>`;
@@ -412,7 +412,15 @@
       const el = document.getElementById(h);
       const panell = el && el.closest(".panell");
       mostra(panell ? panell.id : h);
-      if (el && !el.classList.contains("panell")) setTimeout(() => el.scrollIntoView(), 30);
+      if (el && !el.classList.contains("panell")) {
+        // les imatges de sobre carreguen tard i mourien l'apartat: es carreguen de seguida i s'hi torna
+        const imgs = $$("img", panell).filter((im) => el.compareDocumentPosition(im) & 2);
+        imgs.forEach((im) => (im.loading = "eager"));
+        let tocat = false; ["wheel", "touchmove", "keydown"].forEach((v) => addEventListener(v, () => (tocat = true), { once: true, passive: true }));
+        const hi = () => { if (!tocat) el.scrollIntoView(); };
+        setTimeout(hi, 30); Promise.all(imgs.map((im) => im.decode().catch(() => 0))).then(hi);
+        el.classList.add("aqui"); setTimeout(() => el.classList.remove("aqui"), 4000);
+      }
       else if (scrollY > $(".hero-tema").offsetHeight) scrollTo(0, $(".hero-tema").offsetHeight);
     };
     addEventListener("hashchange", deHash);
@@ -450,6 +458,10 @@
       const c = $("#" + id + " .contingut");
       if (c) c.insertAdjacentHTML("beforeend", `<div class="acabat" data-q="${q}" data-t="${txt}"></div>`);
     });
+    if ($("#fes-examen")) {
+      $("#fes-examen").insertAdjacentHTML("beforeend", xipEx(tema));
+      ["guio", "dossier"].forEach((id) => $("#" + id + " .acabat").insertAdjacentHTML("afterend", `<p class="ex-crida"><a class="btn gran" href="${urlEx(tema)}">📝 Posa't a prova: 10 preguntes</a></p>`));
+    }
     btn.onclick = () => apunta(tema, titol, pinta);
     repinta = pinta; pinta();
 
@@ -494,14 +506,16 @@
         const perque = !r.n ? "Encara no l'has començat" : r.falten <= 0 ? `${quanToca(r.falten)}` : `${quanToca(r.falten)}, però el pots avançar`;
         $("#a-tema").innerHTML = `<article class="ara bloc-${x.bloc}"><a class="ara-img" href="${urlTema(x.n)}" style="background-image:url('${BASE}${x.portada}')" aria-label="Obre el tema ${x.n}"></a>
           <div class="ara-c"><p class="ara-n">Tema ${x.n} · ${perque}</p><h2>${esc(x.titol)}</h2><p class="ara-e">${punts(r.dom)} ${NIVELLS[r.dom]}</p>
-          <div class="ara-b"><a class="btn a-guio" href="${urlTema(x.n)}#guio">🎤 Guió</a><a class="btn a-dossier" href="${urlTema(x.n)}#dossier">📘 Dossier</a>${x.preguntes ? `<a class="btn a-fitxa" href="preguntes.html?tema=${x.n}">❓ Preguntes</a>` : ""}</div>
+          <div class="ara-b"><a class="btn a-guio" href="${urlTema(x.n)}#guio">🎤 Guió</a><a class="btn a-dossier" href="${urlTema(x.n)}#dossier">📘 Dossier</a>${x.examen ? `<a class="btn a-ex" href="${urlEx(x.n)}">📝 Examen</a>` : ""}${x.preguntes ? `<a class="btn a-fitxa" href="preguntes.html?tema=${x.n}">❓ Preguntes</a>` : ""}</div>
           <button class="altre" id="altre">Un altre tema ↻</button></div></article>`;
         $("#altre").onclick = () => { salta++; pinta(); };
 
         // segons el temps: preguntes i dossier del tema d'ara; assaig, d'un tema que ja expliquis
         const perAssajar = cua.find((y) => R[y.n].dom >= 3) || x;
         const perPreg = cua.find((y) => y.preguntes && R[y.n].n) || cua.find((y) => y.preguntes);
+        const ex = quinExamen(ord), e = ex && resumEx(ex.n);
         $("#a-temps").innerHTML = [
+          ...(ex ? [["5 min", "📝", e ? (e.falten <= 0 ? "Examen que toca" : "Examen") : "Examen nou", ex, urlEx(ex.n), "ex"]] : []),
           ["10 min", "🃏", "10 preguntes", perPreg, `preguntes.html?tema=${perPreg.n}`, "fitxa"],
           ["25 min", "🗣️", "Assaig en veu alta", perAssajar, urlTema(perAssajar.n) + "#guio", "guio"],
           ["40 min", "📘", "Llegir el dossier", x, urlTema(x.n) + "#dossier", "dossier"],
@@ -514,7 +528,7 @@
         const k = (v) => ord.filter((y) => R[y.n].dom >= v).length;
         $("#a-prob").innerHTML = [[1, "un tema elaborat"], [4, "un que ja expliques amb el guió"], [6, "un a punt per al tribunal"]].map(([v, q]) =>
           `<div class="pr"><b>${pct(prob(k(v)))}</b><span class="np-b"><i class="n${v}" style="width:${100 * prob(k(v))}%"></i></span><small>de treure almenys ${q} (en tens ${k(v)})</small></div>`).join("");
-        const totes = t.temes.flatMap((y) => sessions(y.n));
+        const totes = t.temes.flatMap((y) => [...sessions(y.n), ...(y.examen ? intentsEx(y.n) : [])]);
         const llista = [...Array(14)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 13 + i); return d; });
         const nd = (d) => totes.filter((s) => s.d === diaISO(d)).length, tot = llista.reduce((s, d) => s + nd(d), 0);
         $("#a-dies").innerHTML = `<div class="dies">${llista.map((d) => `<span class="${nd(d) ? "si" : ""} ${diaISO(d) === avui() ? "avui" : ""}" title="${dataCurta(diaISO(d))}: ${nd(d)}"><i>${nd(d) || ""}</i>${["dg", "dl", "dt", "dc", "dj", "dv", "ds"][d.getDay()]}</span>`).join("")}</div>
@@ -600,6 +614,120 @@
       else if (restant > 0) { fi = Date.now() + restant; timer = setInterval(tic, 250); $("#pausa").textContent = "⏸ Pausa"; }
     };
     $("#reset").onclick = () => { clearInterval(timer); timer = null; restant = 0; rel.textContent = "--:--"; rel.classList.remove("alerta"); };
+  }
+
+  /* ---------- exàmens (preguntes tancades, contingut/TemaNN/examen.json) ---------- */
+  // Cada intent es desa a «ex:NN»: { id, u, d: data, s: segons, n: nota sobre 10, r: [[pregunta, encert 0/1, resposta]] }
+  const APROVAT = 8, PER_EXAMEN = 10;
+  const clauEx = (n) => "ex:" + String(n).padStart(2, "0");
+  const intentsEx = (n) => llegeix(clauEx(n), []).slice().sort((a, b) => a.u - b.u);
+  // Quan torna a tocar: 2 dies si has suspès, 7 si has aprovat, 21 si n'has aprovat dos de seguits o més
+  function resumEx(n) {
+    const l = intentsEx(n); if (!l.length) return null;
+    let seguits = 0; for (let i = l.length - 1; i >= 0 && l[i].n >= APROVAT; i--) seguits++;
+    const u = l[l.length - 1];
+    return { l, n: u.n, id: u.id, millor: Math.max(...l.map((x) => x.n)), falten: (seguits > 1 ? 21 : seguits ? 7 : 2) - dies(u.d, avui()) };
+  }
+  const urlEx = (n, id) => `${BASE}examens.html${n ? `?tema=${n}` : ""}${id ? `&intent=${encodeURIComponent(id)}` : ""}`;
+  const xipEx = (n) => { const e = resumEx(n); return e ? `<span class="xex ${e.n >= APROVAT ? "si" : "no"}">Examen ${num1(e.n)}</span>` : ""; };
+  // Quin examen convé: primer els vençuts, després els que no has fet mai
+  function quinExamen(temes) {
+    const c = temes.filter((x) => x.examen).map((x) => ({ x, e: resumEx(x.n) }));
+    const p = c.filter((o) => o.e && o.e.falten <= 0).sort((a, b) => a.e.falten - b.e.falten)[0] || c.find((o) => !o.e) || c.sort((a, b) => a.e.falten - b.e.falten)[0];
+    return p ? p.x : null;
+  }
+
+  function paginaExamens() {
+    Promise.all([dades("temari.json"), dades("examens.json")]).then(([t, bancs]) => {
+      const z = $("#ex-zona"), par = new URLSearchParams(location.search), n = +par.get("tema");
+      const temes = enOrdre(t.temes).filter((x) => x.examen), x = temes.find((y) => y.n === n);
+      const cap = (sobre, h1) => { $("#ex-sobre").textContent = sobre; $("#ex-h1").textContent = h1; };
+      const taulaIntents = (m, l) => `<ol class="ex-hist">${l.slice().reverse().map((i) => {
+        const f = [...new Set(i.r.filter((r) => !r[1]).map((r) => (bancs[m].find((q) => q.id === r[0]) || {}).part).filter(Boolean))];
+        return `<li><a href="${urlEx(m, i.id)}"><b class="ex-nota ${i.n >= APROVAT ? "si" : "no"}">${num1(i.n)}</b><span>${dataCurta(i.d)} · ${Math.max(1, Math.round(i.s / 60))} min<small>${f.length ? "A repassar: " + esc(f.join(", ")) : "Tot bé"}</small></span></a></li>`; }).join("")}</ol>`;
+
+      if (!x) {
+        cap("Els punts clau de cada tema", "Exàmens");
+        z.innerHTML = `<p class="peu-g">Deu preguntes sobre el que segur que has de dir a l'exposició. S'aprova amb un ${APROVAT}.</p>` + temes.map((y) => {
+          const e = resumEx(y.n);
+          return `<section class="caixa ex-tema bloc-${y.bloc}"><div class="s-cap"><h2><span class="tt-n">${y.n}</span> ${esc(y.titol)}</h2><a class="btn gran" href="${urlEx(y.n)}">📝 ${e ? "Torna-hi" : "Fes l'examen"}</a></div>
+            <p class="peu-g">${e ? `Última nota: ${num1(e.n)} · la millor: ${num1(e.millor)} · ${quanToca(e.falten)}` : "Encara no l'has fet"}</p>${e ? taulaIntents(y.n, e.l) : ""}</section>`; }).join("");
+        return;
+      }
+      const banc = bancs[n], per = Object.fromEntries(banc.map((q) => [q.id, q]));
+      cap(`Tema ${n}`, x.titol);
+      const barreja = (l) => l.map((v) => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map((v) => v[1]);
+      const textNum = (q, v) => `${num1(v)} ${q.u}`;
+
+      // --- correcció: es pinta a partir de l'intent desat, també des de l'historial ---
+      const resultat = (it) => {
+        const l = it.r.filter((r) => per[r[0]]), ok = l.filter((r) => r[1]), ko = l.filter((r) => !r[1]), ap = it.n >= APROVAT;
+        const parts = [...new Set(banc.map((q) => q.part))].map((p) => { const a = l.filter((r) => per[r[0]].part === p); return a.length ? `<span class="${a.every((r) => r[1]) ? "si" : "no"}">${esc(p)} ${a.filter((r) => r[1]).length}/${a.length}</span>` : ""; }).join("");
+        const bona = (q) => (q.t === "tria" ? esc(q.o[0]) : q.t === "ordre" ? q.o.map((o, i) => `${i + 1}. ${esc(o)}`).join("<br>") : esc(textNum(q, q.r)));
+        const teva = (q, a) => (a === null || a === undefined ? "No ho sabies" : q.t === "tria" ? esc(q.o[a]) : q.t === "ordre" ? a.map((o, i) => `${i + 1}. ${esc(q.o[o])}`).join("<br>") : esc(textNum(q, a)));
+        z.innerHTML = `<section class="caixa ex-res ${ap ? "si" : "no"}"><b class="ex-gran">${num1(it.n)}</b><div><h2>${ap ? (it.n === 10 ? "Perfecte" : "Aprovat") : "Encara no"}</h2>
+            <p>${ok.length} de ${l.length} · ${dataCurta(it.d)} · ${ap ? "" : `cal un ${APROVAT} · `}${quanToca(resumEx(n).falten)}</p><div class="ex-parts">${parts}</div></div></section>
+          ${ko.length ? `<h2 class="seccio">Els teus errors, i on repassar-los</h2>` : ""}${ko.map(([id, , a]) => { const q = per[id]; return `<article class="caixa ex-err">
+            <h3>${esc(q.q)}</h3><div class="ex-comp"><div class="no"><small>La teva</small>${teva(q, a)}</div><div class="si"><small>La bona</small>${bona(q)}</div></div>
+            <p>${esc(q.per)}</p><a class="btn a-doss" href="${urlTema(n)}#${encodeURIComponent(q.on)}">📘 Al dossier: ${esc(q.lloc)}</a></article>`; }).join("")}
+          ${ok.length ? `<details class="caixa ex-ok"><summary>Les ${ok.length} que sabies</summary>${ok.map(([id]) => `<p><b>${esc(per[id].q)}</b><br>${per[id].t === "ordre" ? per[id].o.map(esc).join(" → ") : bona(per[id])}</p>`).join("")}</details>` : ""}
+          <div class="t-botons"><a class="btn gran" href="${urlEx(n)}">↻ Un altre examen</a><a class="btn" href="${urlTema(n)}">Ves al tema</a><a class="btn" href="${urlEx()}">Tots els exàmens</a></div>`;
+        scrollTo(0, 0);
+      };
+      const demanat = par.get("intent") && intentsEx(n).find((i) => i.id === par.get("intent"));
+      if (demanat) return resultat(demanat);
+
+      // --- tria: una de cada part i la resta a l'atzar; pesen més les fallades i les que no han sortit mai ---
+      const tria = () => {
+        const ult = {}; intentsEx(n).forEach((i) => i.r.forEach((r) => (ult[r[0]] = r[1])));
+        const pes = (q) => (ult[q.id] === undefined ? 3 : ult[q.id] ? 1 : 4);
+        const ord = banc.map((q) => [Math.pow(Math.random(), 1 / pes(q)), q]).sort((a, b) => b[0] - a[0]).map((v) => v[1]);
+        const una = ord.filter((q, i) => ord.findIndex((y) => y.part === q.part) === i);
+        return barreja([...una, ...ord.filter((q) => !una.includes(q))].slice(0, PER_EXAMEN));
+      };
+      const e = resumEx(n);
+      z.innerHTML = `<section class="caixa ex-ini"><h2>${PER_EXAMEN} preguntes, uns 5 minuts</h2><p>Són els punts que segur que has de dir a l'exposició. No sabràs si encertes fins al final. S'aprova amb un <b>${APROVAT}</b>. Si no en saps una, digues-ho: compta com a error, però així et surt a la llista de repàs.</p>
+        <button class="btn gran" id="ex-va">📝 Comença</button></section>${e ? `<h2 class="seccio">El teu registre</h2>${taulaIntents(n, e.l)}` : ""}`;
+      $("#ex-va").onclick = () => {
+        const qs = tria().map((q) => ({ q, ops: q.o ? (() => { let o; do o = barreja(q.o.map((_, i) => i)); while (q.t === "ordre" && o.every((v, i) => v === i)); return o; })() : null, a: undefined }));
+        const ini = Date.now(); let i = 0, acabat = false;
+        addEventListener("beforeunload", (ev) => { if (!acabat && qs.some((s) => s.a !== undefined)) ev.preventDefault(); });
+        const encert = ({ q, a }) => a !== null && (q.t === "tria" ? a === 0 : q.t === "ordre" ? a.every((v, k) => v === k) : Math.abs(a - q.r) <= q.tol + 1e-9);
+        const acaba = () => {
+          acabat = true;
+          const r = qs.map((s) => [s.q.id, encert(s) ? 1 : 0, s.a]), ara = Date.now();
+          const it = { id: nouId(), u: ara, d: avui(), s: Math.round((ara - ini) / 1000), n: Math.round((100 * r.filter((v) => v[1]).length) / r.length) / 10, r };
+          desa(clauEx(n), fusiona(llegeix(clauEx(n), []), [it]));
+          history.replaceState(null, "", urlEx(n, it.id)); resultat(it);
+        };
+        const mostra = () => {
+          const s = qs[i], q = s.q, sel = q.t === "ordre" ? (s.a || []).slice() : null;
+          z.innerHTML = `<div class="ronda">${qs.map((_, k) => `<i class="${k < i ? "fet" : k === i ? "ara" : ""}"></i>`).join("")}</div>
+            <form class="targeta ex-q"><div class="t-tema">${i + 1} de ${qs.length}</div><h2 class="t-preg">${esc(q.q)}</h2><div id="ex-r"></div>
+            <div class="t-botons">${i ? '<button type="button" class="btn" id="ex-enrere">←</button>' : ""}<button type="button" class="btn" id="ex-nose">No ho sé</button><button class="btn gran" id="ex-seg">${i === qs.length - 1 ? "Acaba i corregeix" : "Següent"}</button></div></form>`;
+          const zr = $("#ex-r"), seg = $("#ex-seg");
+          if (q.t === "tria") {
+            zr.innerHTML = s.ops.map((o) => `<label class="ex-op"><input type="radio" name="o" value="${o}" ${s.a === o ? "checked" : ""}><span>${esc(q.o[o])}</span></label>`).join("");
+            seg.disabled = !$("input:checked", zr); zr.onchange = () => (seg.disabled = false);
+          } else if (q.t === "num") {
+            zr.innerHTML = `<label class="ex-num"><input type="text" inputmode="decimal" autocomplete="off" aria-label="Resposta" value="${typeof s.a === "number" ? num1(s.a) : ""}"><span>${esc(q.u)}</span></label>`;
+            const el = $("input", zr), val = () => (/^\s*\d+([.,]\d+)?\s*$/.test(el.value) ? parseFloat(el.value.replace(",", ".")) : null);
+            seg.disabled = val() === null; el.oninput = () => (seg.disabled = val() === null); el.focus({ preventScroll: true }); zr.val = val;
+          } else {
+            const p = () => {
+              zr.innerHTML = '<p class="peu-g">Toca\'ls en ordre. Si t\'equivoques, torna a tocar-lo per treure\'l.</p>' + s.ops.map((o) => `<button type="button" class="ex-op ${sel.includes(o) ? "triat" : ""}" data-o="${o}"><b>${sel.includes(o) ? sel.indexOf(o) + 1 : ""}</b><span>${esc(q.o[o])}</span></button>`).join("");
+              seg.disabled = sel.length < q.o.length;
+              $$("[data-o]", zr).forEach((b) => (b.onclick = () => { const o = +b.dataset.o, k = sel.indexOf(o); if (k >= 0) sel.splice(k, 1); else sel.push(o); p(); $(`[data-o="${o}"]`, zr).focus(); }));
+            }; p();
+          }
+          const segueix = (a) => { s.a = a; if (i === qs.length - 1) return acaba(); i++; mostra(); scrollTo(0, 0); };
+          $("form", z).onsubmit = (ev) => { ev.preventDefault(); if (!seg.disabled) segueix(q.t === "tria" ? +$("input:checked", zr).value : q.t === "num" ? zr.val() : sel); };
+          $("#ex-nose").onclick = () => segueix(null);
+          if (i) $("#ex-enrere").onclick = () => { i--; mostra(); };
+        };
+        mostra();
+      };
+    });
   }
 
   /* ---------- preguntes (targetes) ---------- */
@@ -772,6 +900,7 @@
     else if (c.contains("inici")) paginaInici();
     else if (c.contains("simulacre")) paginaSimulacre();
     else if (c.contains("preguntes")) paginaPreguntes();
+    else if (c.contains("examens")) paginaExamens();
     else if (c.contains("cerca")) paginaCerca();
     else if (c.contains("practic")) paginaPractic();
   };
