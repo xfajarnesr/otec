@@ -233,7 +233,7 @@ Té tres manies que a l'aula surten de seguida:
 
 ![](img/sortides.png){width=16.5cm}
 
-Dues sortides normals **no es poden unir**. Si l'una empeny i l'altra estira, hi ha un curtcircuit entre T3 i T4. La sortida de **col·lector obert** (en MOS, *drenador obert*) elimina el transistor de dalt i deixa que una resistència externa posi l'1. Llavors sí que se'n poden ajuntar tantes com calgui: amb una que estiri, la línia baixa. És la **I cablejada**, una porta feta amb un cable. Així funciona el bus **I²C**, que connecta pantalles i sensors a un Arduino amb només dos fils de dades.
+Dues sortides normals **no es poden unir**. Si l'una empeny i l'altra estira, hi ha un curtcircuit entre T3 i T4. La sortida de **col·lector obert** (en MOS, *drenador obert*) elimina el transistor de dalt i deixa que una resistència externa posi l'1. Llavors sí que se'n poden ajuntar tantes com calgui: amb una que estiri, la línia baixa. És la **I cablejada**, una porta feta amb un cable. Així funciona el bus **I²C**, que connecta pantalles i sensors a un Arduino amb només dos fils, un de dades i un de rellotge.
 
 La sortida de **tres estats** pot valer 0, 1 o **alta impedància** (Z): es desconnecta, com si no hi fos. Una entrada d'habilitació diu qui parla. És la que permet que la memòria i els perifèrics comparteixin els mateixos fils en un **bus** (tema 9).
 
