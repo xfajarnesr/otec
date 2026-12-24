@@ -193,7 +193,7 @@ Una **lleva** és un disc de perfil irregular que, en girar, empeny un **seguido
 ![](img/exemple.png){width=16.5cm}
 
 ::: {custom-style="Clau"}
-**★ Conclusió:** el motor fa només 2,5 N·m, però la porta rep 2.100 N perquè la relació de 50 multiplica el parell (i divideix la velocitat). El sense fi en fa la major part de la reducció i, a més, fa la porta **autoblocant**, però s'hi perd un 30 % de la potència. És el compromís típic de disseny: seguretat i compacitat contra rendiment.
+**★ Conclusió:** el motor fa només 2,5 N·m, però la porta rep 2.100 N perquè la relació de 50 multiplica el parell (i divideix la velocitat). El sense fi en fa la major part de la reducció, però s'hi perd un 30 % de la potència. I amb aquest rendiment **no és autoblocant**: si la porta ha de quedar travada, cal un fre o un sense fi irreversible, que rendiria menys del 50 %. És el compromís típic de disseny: seguretat i compacitat contra rendiment.
 :::
 
 **Variant per a l'ESO (la bicicleta).** Un plat de 44 dents i un pinyó d'11 donen $i=11/44=0{,}25$: el mecanisme és **multiplicador** i la roda fa 4 voltes per pedalada. Amb una roda de 0,7 m de diàmetre, cada pedalada avança $4\cdot\pi\cdot0{,}7\approx8{,}8$ m. En una pujada es passa a un plat petit i un pinyó gran: menys metres per pedalada, però menys força a les cames. Conclusió per a l'alumnat: **el canvi no fa més fàcil la pujada; reparteix l'esforç en més pedalades**.
