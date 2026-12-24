@@ -320,7 +320,7 @@ $$V_\text{nit}=5\cdot\frac{100}{22+100}=4{,}1\ \text{V}\;;\;\;V_\text{dia}=5\cdo
 De nit supera els 3 V del pitjor cas. De dia no arriba als 0,8 V del millor. **Funciona amb qualsevol exemplar.**
 
 ::: {custom-style="Clau"}
-**★ Conclusió:** l'esquema era el mateix i els càlculs del primer eren correctes. Fallava la **tria del component**. Es dissenya amb el **pitjor cas** del full de dades, i es comproven tots els estats, també el que no ens interessa. Una R1 més gran també milloraria el BC547, però aleshores no saturaria.
+**★ Conclusió:** l'esquema era el mateix i els càlculs del primer eren correctes. Fallava la **tria del component**. Es dissenya amb el **pitjor cas** del full de dades, i es comproven tots els estats, també el que no ens interessa. Una R1 més gran també milloraria el BC547, però aleshores saturaria amb molt menys marge.
 :::
 
 **Consum.** Són 18 mA a 5 V, 90 mW. Deu hores cada nit durant un any fan 0,33 kWh: menys del que gasta una estufa de 1.000 W en vint minuts.

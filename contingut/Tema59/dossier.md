@@ -139,7 +139,7 @@ Un polsador només està premut mentre hi ha un dit a sobre. Perquè la persiana
 
 $$KM=(S_2+KM)\cdot\overline{S_1}$$
 
-La sortida $KM$ apareix als **dos costats**. L'estat depèn de com estava abans, i això és un biestable, el mateix del tema 60 fet amb ferro i coure. La **parada domina**: si es premen els dos botons alhora, el producte per $\overline{S_1}$ val zero i el motor no arrenca. Si es posés el contacte de retenció en paral·lel amb la sèrie sencera, dominaria la marxa, i en una màquina és inacceptable.
+La sortida $KM$ apareix als **dos costats**. L'estat depèn de com estava abans, i això és un biestable, el mateix del tema 60 fet amb ferro i coure. La **parada domina**: si es premen els dos botons alhora, el producte per $\overline{S_1}$ val zero i el motor no arrenca. Si es posés el polsador de marxa en paral·lel amb tota la sèrie de parada i retenció, dominaria la marxa, i en una màquina és inacceptable.
 
 Per què el polsador de parada és **NC**? Perquè si un cable es talla o un born s'afluixa, el circuit s'obre i la màquina **s'atura**. Amb un NA, l'avaria quedaria amagada fins al dia que algú premés la parada i no passés res. És el principi de **seguretat positiva**: l'avaria ha de portar a l'estat segur.
 
