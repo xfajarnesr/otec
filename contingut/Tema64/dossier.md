@@ -265,7 +265,7 @@ Un Arduino UNO les porta gairebé totes en un xip: **32 kB de flash** per al pro
 
 A l'esquerra hi ha qualsevol circuit seqüencial, des d'un comptador fins a un processador. Les **portes** miren les entrades i l'estat actual, i decideixen l'estat següent. Els **biestables** el guarden quan arriba el rellotge. I l'estat torna a les portes: és el cable de l'apartat 1.
 
-A la dreta, l'exemple més conegut. Un semàfor té tres colors, però aquí hi ha quatre estats, perquè el vermell en dura dos. Amb **dos** biestables n'hi ha prou. El circuit és un comptador de mòdul 4, i n'hi ha prou amb dues portes diminutes per encendre els llums: verd $\overline{Q_1}\cdot\overline{Q_0}$ i groc $\overline{Q_1}\cdot Q_0$. El vermell és directament $Q_1$, sense cap porta.
+A la dreta, l'exemple més conegut. Un semàfor té tres colors, però aquí hi ha quatre estats, perquè el vermell en dura dos. Amb **dos** biestables n'hi ha prou. El circuit és un comptador de mòdul 4, i només calen dues portes diminutes per encendre els llums: verd $\overline{Q_1}\cdot\overline{Q_0}$ i groc $\overline{Q_1}\cdot Q_0$. El vermell és directament $Q_1$, sense cap porta.
 
 Si les sortides depenen **només de l'estat**, com aquí, és una màquina de **Moore**. Si depenen també de les entrades del moment, de **Mealy**: reacciona abans i sovint té menys estats, però deixa passar els sotracs de l'entrada.
 
