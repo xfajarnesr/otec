@@ -211,7 +211,7 @@ El **refrigerador evaporatiu** és una altra cosa. Fa passar aire per una esponj
 
 $$\omega^2 r=g \;;\;\; \omega=\sqrt{\frac{9{,}81}{0{,}24}}=6{,}4\;\text{rad/s}\approx 61\;\text{rpm}$$
 
-Per rentar cal anar **per sota**, a uns 50 rpm: la roba puja i **cau**, i aquest cop és el que neteja. Per centrifugar cal anar molt per sobre. A 1.200 rpm, l'acceleració és de 3.790 m/s², unes **387 vegades la gravetat**.
+Per rentar cal anar **per sota**, a uns 50 rpm: la roba puja i **cau**, i aquest cop és el que neteja. Per centrifugar cal anar molt per sobre. A 1.200 rpm, l'acceleració és de 3.790 m/s², unes **386 vegades la gravetat**.
 
 **El programa.** Es llegeix bé en un cronograma, com els de pneumàtica (tema 61):
 

@@ -14,7 +14,7 @@
 | 1:00-4:00 | ![](img/icq_eina_G.png){height=0.35cm} **Cinc peces** | **Esquema 1**. Resistència, motor, sensor, control i protecció. Termòstat i histèresi. Classe I i II |
 | 4:00-7:30 | ![](img/icq_resistencia_G.png){height=0.35cm} **Escalfar** | **Joule**: s'escalfa el fil. **Inducció**: l'olla. **Microones**: el menjar. No cou de dins cap a fora |
 | 7:30-9:30 | ![](img/icq_nevera_G.png){height=0.35cm} **Refredar** | **Esquema 2**: compressor, condensador, capil·lar, evaporador. No fabrica fred. R-600a |
-| 9:30-12:00 | ![](img/icq_rentadora_G.png){height=0.35cm} **Rentar** | **Esquema 3** i cronograma. 50 rpm: la roba cau. 1.200 rpm: 387 *g*. Rentaplats i assecadora |
+| 9:30-12:00 | ![](img/icq_rentadora_G.png){height=0.35cm} **Rentar** | **Esquema 3** i cronograma. 50 rpm: la roba cau. 1.200 rpm: 386 *g*. Rentaplats i assecadora |
 | 12:00-13:30 | ![](img/icq_fulla_G.png){height=0.35cm} **Etiqueta** | A-G. Potència no és energia: nevera 100 W i 12,9 %. Reparar o canviar |
 | 13:30-15:00 | ![](img/icq_mesura_G.png){height=0.35cm} **Exemple** | 2.000 W: 26 Ω i 8,7 A. De 60 a 40 °C: 0,93 → 0,59 kWh, **un 37 % menys** |
 | 15:00-19:00 | ![](img/icq_alumnes_G.png){height=0.35cm} **Aula** | 3r: **crit. 3.1, 7.1 i 7.3**. SA «Autòpsia d'una torradora» (7 s). DUA. **Endoll tallat** |
