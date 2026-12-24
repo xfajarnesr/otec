@@ -42,7 +42,7 @@
 
 ![](img/auto_G.png){width=10.5cm}
 
-**Esquema 3. Seqüència A+ B+ B− A−.** b0 continua actiu quan ha de tornar A: senyal permanent. Cascada: 2 grups, 1 vàlvula de grup; o GRAFCET al PLC.
+**Esquema 3. Seqüència A+ B+ B− A−.** b0 (ordre A−) ja és actiu quan A ha de sortir, i a1 (ordre B+), quan B ha de tornar: senyals permanents. Cascada: 2 grups, 1 vàlvula de grup; o GRAFCET al PLC.
 
 ![](img/seq_G.png){width=15.5cm}
 

@@ -35,7 +35,7 @@ La història del tema és la història de l'electricitat aplicada. **Faraday** v
 ![](img/mapa.png){width=16.5cm}
 
 ::: {custom-style="Clau"}
-**★ Per què és d'actualitat.** Tres debats d'avui passen per aquest tema. Els **imants permanents**: els motors petits de CC i els *brushless* depenen d'imants de neodimi, i la Xina en fabricava el **94 %** dels sinteritzats el 2024, cosa que va fer que les restriccions d'exportació de l'abril del 2025 aturessin línies de producció d'automòbils (IEA, 2026). La **micromobilitat**: a la UE i el Regne Unit es van vendre **5,1 milions** de bicicletes elèctriques el 2023, cadascuna amb un motor de CC sense escombretes (CONEBI, 2024). I l'**eficiència**: el Reglament (UE) 2019/1781 obliga a classes IE3 i IE4 els motors d'inducció de 0,12 a 1.000 kW, però no inclou els motors de CC amb col·lector (Comissió Europea, 2024).
+**★ Per què és d'actualitat.** Tres debats d'avui passen per aquest tema. Els **imants permanents**: els motors petits de CC i els *brushless* depenen d'imants de neodimi, i la Xina en fabricava el **94 %** dels sinteritzats el 2024, cosa que va fer que les restriccions d'exportació de l'abril del 2025 aturessin línies de producció d'automòbils (IEA, 2026). La **micromobilitat**: a la UE i el Regne Unit es van vendre **5,1 milions** de bicicletes elèctriques el 2023, cadascuna amb un motor de CC sense escombretes (CONEBI, 2024). I l'**eficiència**: el Reglament (UE) 2019/1781 fixa una classe mínima (IE2, IE3 o IE4, segons la potència) per als motors d'inducció de 0,12 a 1.000 kW, però no inclou els motors de CC amb col·lector (Comissió Europea, 2024).
 :::
 
 # ![](img/ic_iman_D.png){height=0.55cm} 2 · Principis electromagnètics ★
@@ -102,9 +102,9 @@ Si una sola espira gira a velocitat constant dins un camp uniforme, el flux que 
 
 Sumant la fem de tots els conductors en sèrie d'un camí de l'induït s'obté la **fem de la màquina**:
 
-$$E=\dfrac{p\,N}{60\,a}\,n\,\Phi=k\,\Phi\,\omega\;\;\;\;\;\;\text{amb}\;\;k=\dfrac{p\,N}{\pi\,a}$$
+$$E=\dfrac{p\,N}{60\,a}\,n\,\Phi=k\,\Phi\,\omega\;\;\;\;\;\;\text{amb}\;\;k=\dfrac{p\,N}{2\pi\,a}$$
 
-on $p$ és el nombre de **parells de pols**, $N$ el nombre de **conductors** actius de l'induït, $a$ el nombre de **camins en paral·lel** (2 en l'ondulat, $2p$ en l'imbricat simple), $n$ la velocitat en min⁻¹, $\omega=2\pi n/60$ en rad/s i $\Phi$ el flux per pol en Wb. Per a una màquina donada, $p$, $N$ i $a$ són fixos i tot queda en $E=k\Phi\omega$ (molts llibres escriuen $E=k'\Phi n$, amb $n$ en min⁻¹).
+on $p$ és el nombre de **parells de pols**, $N$ el nombre de **conductors** actius de l'induït, $a$ el nombre de **parells de camins en paral·lel** (1 en l'ondulat, $p$ en l'imbricat simple), $n$ la velocitat en min⁻¹, $\omega=2\pi n/60$ en rad/s i $\Phi$ el flux per pol en Wb. Per a una màquina donada, $p$, $N$ i $a$ són fixos i tot queda en $E=k\Phi\omega$ (molts llibres escriuen $E=k'\Phi n$, amb $n$ en min⁻¹).
 
 El **parell electromagnètic** s'obté sumant les forces de Laplace o, més ràpid, amb el balanç de potència: la potència elèctrica que es converteix a l'entreferro, $E\,I_a$, és igual a la mecànica, $T\,\omega$. D'aquí:
 

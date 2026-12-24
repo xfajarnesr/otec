@@ -291,7 +291,7 @@ Els cilindres s'anomenen **A, B, C…**; **A+** és la sortida de la tija i **A�
 
 ## 8.2 Senyals permanents i mètode de cascada ★
 
-En la seqüència A+ B+ B− A−, el final de cursa **b0** que ha de donar l'ordre A+ continua actiu quan el cilindre A ha de tornar: la 5/2 d'A rep ordres contràries alhora i es bloqueja. El **mètode de cascada** ho resol tallant l'aire als senyals que no toquen. Els passos són aquests.
+En la seqüència A+ B+ B− A−, el final de cursa **b0** dona l'ordre A−, però ja està trepitjat al començament, quan el cilindre A ha de sortir: la 5/2 d'A rep ordres contràries alhora i es bloqueja. A la de B li passa el mateix amb a1, que continua trepitjat quan B ha de tornar. El **mètode de cascada** ho resol tallant l'aire als senyals que no toquen. Els passos són aquests.
 
 1. Es divideix la seqüència en **grups** perquè cap lletra hi surti dues vegades: A+ B+ / B− A−. És el mínim nombre de grups.
 2. Es fan tantes **línies de pressió** com grups, i s'hi posen **grups − 1** vàlvules 5/2 de selecció connectades en cascada: només una línia té aire en cada moment.

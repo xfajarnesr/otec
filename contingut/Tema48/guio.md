@@ -51,7 +51,7 @@
 |------------|---------------------------|---------------|
 | Imants permanents | **94 %** dels sinteritzats fets a la Xina; restriccions d'exportació l'abril del 2025 | IEA, 2026 |
 | Bicicletes elèctriques | **5,1 M** venudes el 2023 (UE i Regne Unit), amb motor *brushless* | CONEBI, 2024 |
-| Ecodisseny | IE3-IE4 obligatori per a motors d'**inducció** de 0,12-1.000 kW; els de CC no hi són | Reglament (UE) 2019/1781 |
+| Ecodisseny | Classe mínima IE2, IE3 o IE4 (segons els kW) per a motors d'**inducció** de 0,12-1.000 kW; els de CC no hi són | Reglament (UE) 2019/1781 |
 | Tracció ferroviària | Xarxa convencional a **3 kV CC** (pla de 1946); AVE a 25 kV CA | Técnica Industrial, 2013 |
 | Exemple (230 V, $R_a=0{,}5\ \Omega$, 20 A) | $E=220$ V · $T=28$ N·m · $\eta=84{,}9$ % · arrencada directa **460 A** | Càlcul propi |
 
