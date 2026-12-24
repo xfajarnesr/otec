@@ -70,11 +70,11 @@ Dues resistències en paral·lel formen un **divisor de corrent**: $I_1=I\,R_2/(
 
 **L'efecte de càrrega en números (pregunta probable).** Un divisor fet amb dues resistències d'1 MΩ a 10 V hauria de donar 5 V. Si el mesurem amb un voltímetre digital de 10 MΩ, aquest queda en paral·lel amb la resistència de baix: $1\parallel10=0{,}909$ MΩ, i el voltímetre llegeix $10\cdot0{,}909/1{,}909=4{,}76$ V, un 4,8 % menys (càlcul propi). Amb resistències de 10 kΩ, l'error baixa per sota de l'1 ‰. D'aquí surt una regla que el tribunal valora: **un voltímetre mesura bé si la seva resistència és molt més gran que la del tros de circuit que mesura**, i un amperímetre, si la seva és molt més petita. Per això el voltímetre va en paral·lel i ha de ser «gran», i l'amperímetre va en sèrie i ha de ser «petit». La mateixa idea explica per què el sensor d'un Arduino amb un divisor de 100 kΩ pot donar lectures estranyes perquè el full de dades del microcontrolador (ATmega328P) recomana que la font del senyal tingui una impedància de 10 kΩ o menys.
 
-## 2.4 La mateixa terna, sis resultats
+## 2.4 La mateixa terna, vuit resultats
 
 ![](img/req_barres.png){width=16.5cm}
 
-Amb tres resistències de 2, 4 i 6 Ω es poden obtenir sis resistències equivalents diferents, des d'1,09 Ω fins a 12 Ω. És una activitat excel·lent per a 3r d'ESO: es dona la terna, cada grup en munta una configuració, prediu la $R_{eq}$ i la comprova amb el multímetre (sense tensió). La gràfica fa visible la regla: totes les configuracions amb alguna part en sèrie queden per sobre de 2 Ω, i el paral·lel pur, per sota.
+Amb tres resistències de 2, 4 i 6 Ω es poden obtenir vuit resistències equivalents diferents (fent servir sempre totes tres), des d'1,09 Ω fins a 12 Ω. És una activitat excel·lent per a 3r d'ESO: es dona la terna, cada grup en munta una configuració, prediu la $R_{eq}$ i la comprova amb el multímetre (sense tensió). La gràfica fa visible la regla: una resistència en sèrie amb la resta posa un mínim, i una branca en paral·lel amb la resta posa un màxim. Per això 2 ∥ (4 + 6) = 1,67 Ω queda per sota de 2 Ω, encara que tingui una part en sèrie.
 
 ::: {custom-style="Alerta"}
 **⚠ No diguis** que «en paral·lel la resistència equivalent és la suma de les inverses». És **la inversa** de la suma de les inverses. Tampoc no diguis que «en sèrie la tensió és la mateixa i el corrent es reparteix»: és al revés. I no confonguis «circuit obert» (interromput, sense continuïtat) amb «circuit tancat» (amb continuïtat); alguns temaris ho barregen.

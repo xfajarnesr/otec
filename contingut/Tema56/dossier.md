@@ -160,11 +160,11 @@ Compte: $\varphi$ continua sent l'angle **de cada fase** (el de la impedància),
 
 **Avui.** Les mesures es fan amb **pinces vatimètriques** i **analitzadors de xarxa** digitals, que mostregen la tensió i el corrent milers de vegades per segon i calculen P, Q, S, el FP real, el cos φ i els harmònics. Els **comptadors digitals** amb telegestió dels subministraments domèstics registren l'energia activa i reactiva per hores. A la factura d'un subministrament de més de 15 kW hi surten els kWh i els kvarh de cada període, i amb aquests dos números es calcula el cos φ mitjà: $\cos\varphi=E_a/\sqrt{E_a^2+E_r^2}$.
 
-**Exemple 2: què marquen els dos vatímetres?** En un sistema equilibrat, amb seqüència directa i els vatímetres connectats de la manera habitual, les dues lectures són $P_1=U_L I_L\cos(30°+\varphi)$ i $P_2=U_L I_L\cos(30°-\varphi)$. Per al motor de l'apartat 7 (400 V, 28,9 A, $\varphi=41{,}4°$):
+**Exemple 2: què marquen els dos vatímetres?** En un sistema equilibrat, amb seqüència directa i els vatímetres connectats de la manera habitual, les dues lectures són $P_1=U_L I_L\cos(30°-\varphi)$ i $P_2=U_L I_L\cos(30°+\varphi)$. Per al motor de l'apartat 7 (400 V, 28,9 A, $\varphi=41{,}4°$):
 
-$$P_1=400\cdot28{,}9\cdot\cos71{,}4°\approx3{,}68\ \text{kW} \;;\;\; P_2=400\cdot28{,}9\cdot\cos(-11{,}4°)\approx11{,}32\ \text{kW}$$
+$$P_1=400\cdot28{,}9\cdot\cos(-11{,}4°)\approx11{,}32\ \text{kW} \;;\;\; P_2=400\cdot28{,}9\cdot\cos71{,}4°\approx3{,}68\ \text{kW}$$
 
-La suma és 15,0 kW, la potència activa, i $\sqrt3\,(P_2-P_1)=13{,}2$ kvar, la reactiva. Les fórmules expliquen les tres situacions de la regla: si $\varphi=0$, les dues lectures són iguals; si $\varphi=60°$ (cos φ = 0,5), $P_1=0$; i si $\varphi>60°$, $P_1$ és negativa. És un exercici excel·lent de batxillerat perquè relaciona trigonometria, fasors i un aparell real.
+La suma és 15,0 kW, la potència activa, i $\sqrt3\,(P_1-P_2)=13{,}2$ kvar, la reactiva. Les fórmules expliquen les tres situacions de la regla: si $\varphi=0$, les dues lectures són iguals; si $\varphi=60°$ (cos φ = 0,5), $P_2=0$; i si $\varphi>60°$, $P_2$ és negativa. És un exercici excel·lent de batxillerat perquè relaciona trigonometria, fasors i un aparell real.
 
 ::: {custom-style="Alerta"}
 **⚠ No diguis** que el mètode d'Aron «només val per a sistemes equilibrats»: la suma $P_1+P_2$ és correcta en **qualsevol** sistema de tres fils; només la fórmula de Q necessita equilibri. Tampoc no diguis que el vatímetre mesura $U\cdot I$: mesura la **mitjana de $u\cdot i$**, que és $UI\cos\varphi$.
