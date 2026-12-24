@@ -256,7 +256,7 @@ A la realitat en calen uns 50-60 m³ per tona, perquè també s'oxiden el silici
 
 $$f_{\mathrm{perlita}}=\frac{0{,}45-0{,}022}{0{,}77-0{,}022}=\frac{0{,}428}{0{,}748}=57\;\% \;;\;\; f_{\mathrm{ferrita}}=43\;\%$$
 
-**(d) Duresa i resistència.** Fent una mitjana ponderada, $\mathrm{HB}=0{,}43\cdot80+0{,}57\cdot240\approx171$. I amb la relació del tema 29, $R_m\approx3{,}4\cdot \mathrm{HB}\approx580$ MPa. La norma EN 10083-2 demana al C45 normalitzat al voltant de 600 MPa segons el diàmetre: l'estimació és molt bona per haver sortit d'una balança.
+**(d) Duresa i resistència.** Fent una mitjana ponderada, $\mathrm{HB}=0{,}43\cdot80+0{,}57\cdot240\approx171$. I amb la relació del tema 29, $R_m\approx3{,}4\cdot \mathrm{HB}\approx580$ MPa. La norma EN ISO 683-1 (2018) demana al C45 normalitzat al voltant de 600 MPa segons el diàmetre: l'estimació és molt bona per haver sortit d'una balança.
 
 ![](img/exemple.png){width=16.5cm}
 
@@ -348,7 +348,7 @@ El tema connecta amb les propietats i els assaigs (29), els tractaments (41), el
 
 **Història i vocabulari:** *Gran Enciclopèdia Catalana*, entrades «alt forn» i «procediment de la farga catalana» · O. Codina, *La farga Rossell* (Govern d'Andorra, 2001).
 
-**Normes:** EN 10020 (definició i classificació dels acers) · EN 10027-1 i 10027-2 (designació) · EN 10025-2 (acers estructurals) · EN 10083-2 (acers per a tremp i reveniment) · EN 10088-1 (inoxidables) · EN 1560 (designació de les foses), EN 1561 (grisa), EN 1562 (mal·leable) i EN 1563 (nodular).
+**Normes:** EN 10020 (definició i classificació dels acers) · EN 10027-1 i 10027-2 (designació) · EN 10025-2 (acers estructurals) · EN ISO 683-1:2018 (acers no aliats per a tremp i reveniment) · EN 10088-1 (inoxidables) · EN 1560 (designació de les foses), EN 1561 (grisa), EN 1562 (mal·leable) i EN 1563 (nodular).
 
 **Currículum:** Decret 175/2022 (ESO), annex de Tecnologia i Digitalització · Decret 171/2022 (batxillerat), annex de Tecnologia i Enginyeria, modificat pel Decret 103/2026.
 
