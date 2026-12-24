@@ -92,7 +92,7 @@ Al terrari, 0 V vol dir molt de fred i la làmpada no s'apaga mai. Un segon comp
 **▶ Amb una resta i un marge, i mai amb un «igual» exacte entre decimals.**
 :::
 
-Vigilo tres coses: els angles que passen de 359 a 1, les variables sense signe, on 3 menys 5 fa 65.533, i la coma flotant. Amb portes lògiques, la igualtat de dos bits és una XNOR (tema 62).
+Vigilo tres coses: els angles que passen de 359 a 1, les variables sense signe, on 3 menys 5 fa 65.534, i la coma flotant. Amb portes lògiques, la igualtat de dos bits és una XNOR (tema 62).
 
 ::: {custom-style="Memoria"}
 **◆ Comodí.** «Miraria què hi ha a cada plat de la balança i què respon quan són gairebé iguals.» Serveix per a qualsevol comparador. I si la pregunta és d'aula: «els faria decidir a ells quina diferència no importa, i que ho defensessin amb dades».

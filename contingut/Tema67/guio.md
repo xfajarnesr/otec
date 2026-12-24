@@ -17,7 +17,7 @@
 | 6:30-8:00 | ![](img/icq_transformador_G.png){height=0.35cm} **3. Nucli** | Transformador en E i LVDT: simetria. El costat, a la fase. Capacitiu, llum, Silverstat |
 | 8:00-10:00 | ![](img/icq_gir_G.png){height=0.35cm} **4. Sincro** | **Esquema 2**. Tres fils, una sola fase. Repetidor copia, convertidor compara. Zero fals. Resolver |
 | 10:00-12:30 | ![](img/icq_triangle_G.png){height=0.35cm} **5. Xip** | Restador: quant. Comparador: qui. LM393, col·lector obert. **Esquema 3**. Finestra |
-| 12:30-13:48 | ![](img/icq_binari_G.png){height=0.35cm} **6. Codi** | XNOR. Trampes: 359 i 1; 3 − 5 = 65.533; mai ==. El xip mira sempre |
+| 12:30-13:48 | ![](img/icq_binari_G.png){height=0.35cm} **6. Codi** | XNOR. Trampes: 359 i 1; 3 − 5 = 65.534; mai ==. El xip mira sempre |
 | 13:48-15:00 | ![](img/icq_formula_G.png){height=0.35cm} **Cas** | Terrari: 2,44 i 2,56 V, R3 = 220 kΩ. Cable trencat: 0 V, i la làmpada no para. Finestra |
 | 15:00-19:00 | ![](img/icq_alumnes_G.png){height=0.35cm} **Aula** | 4t: *automatització*, CE1, CE2, CE4, CE5. Batx.: CE4 i CE5. SA «El gira-sol» (8 s): **el panell que tremola**. DUA, no mirar el sol |
 | 19:00-20:00 | ![](img/icq_check_G.png){height=0.35cm} **Conclusió** | Zero bo, signe, i saber quines diferències no importen |

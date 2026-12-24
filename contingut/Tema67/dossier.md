@@ -241,7 +241,7 @@ Es pot fer amb un operacional qualsevol, però hi ha xips fets expressament, i e
 **◆ Un comparador no diu mai «són iguals».** Els temaris parlen de tres sortides: més gran, igual o més petit. En analògic, la igualtat exacta no existeix: sempre hi ha una mica de soroll que desempata. Si vols un «prou iguals», has de dir **quant** és prou, i llavors calen dos comparadors.
 :::
 
-**El comparador de finestra** és justament això: dos comparadors, un llindar per dalt i un per baix. Amb dos LM393 i les sortides unides, la sortida és alta només quan el senyal és **dins** de la finestra. Vigila bateries, tensions d'alimentació i, com veurem, cables trencats.
+**El comparador de finestra** és justament això: dos comparadors, un llindar per dalt i un per baix. Amb els dos comparadors d'un LM393 i les sortides unides, la sortida és alta només quan el senyal és **dins** de la finestra. Vigila bateries, tensions d'alimentació i, com veurem, cables trencats.
 
 **El convertidor flaix** porta la idea a l'extrem: 255 comparadors, cadascun amb el seu llindar, responen alhora i donen un número de 8 bits (tema 68).
 
@@ -274,7 +274,7 @@ Una porta **XOR** sola també compara: aplicada a dues ones quadrades, la seva s
 ## 7.2 Tres trampes del programa ★
 
 - **La volta sencera.** Si demanes 1 grau i ets a 359, la resta dona −358, i el motor fa gairebé tota la volta per arribar a un lloc que tenia al costat. S'ha de corregir per quedar-se sempre entre −180 i 180. És curiós: el sincro ho feia bé tot sol, perquè el sinus de −358 graus és el de 2.
-- **La resta que no pot ser negativa.** En un Arduino UNO, si les dues variables són `unsigned int`, 3 menys 5 fa **65.533**. El motor surt disparat. No és un cas rar: és una de les primeres coses que passen a l'aula.
+- **La resta que no pot ser negativa.** En un Arduino UNO, si les dues variables són `unsigned int`, 3 menys 5 fa **65.534**. El motor surt disparat. No és un cas rar: és una de les primeres coses que passen a l'aula.
 - **La igualtat amb decimals.** En coma flotant, 0,1 + 0,2 no és exactament 0,3. Una condició `if (mesura == consigna)` pot no complir-se mai. S'ha de preguntar si la diferència és més petita que un marge, i ja tornem a ser a la **finestra** de l'apartat 6.
 
 La histèresi en codi són dues condicions: si és menor que 24, engega; si és major que 26, atura. I **cap més**. L'alumnat sempre vol afegir-hi un `else`, i aquell `else` és el que la fa malbé.
