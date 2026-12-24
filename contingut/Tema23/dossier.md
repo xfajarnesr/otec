@@ -349,7 +349,7 @@ El lloc on el tema té nom propi és **Dibuix Tècnic**, que sol fer el departam
 | Fase | Què fan | Criteri |
 |--------------|------------------------------------------------|----------------|
 | 1 Desmuntar (1 s) | Munten un objecte petit amb un full d'instruccions real. Què hi ha dibuixat? Què no hi és? | CE4 · 4.1 |
-| 2 Dibuixar (2 s) | Cubs encaixables i trama isomètrica. Les dues sorpreses | CE4 · 4.1 |
+| 2 Dibuixar (2 s) | Cubs encaixables i trama isomètrica. La primera sorpresa | CE4 · 4.1 |
 | 3 Dissenyar (2 s) | Croquis de la caixa niu i model 3D. Tallen un prototip | CE2 · 2.1 · CE4 · 4.2 · CE3 · 3.1 |
 | 4 Explicar (2 s) | Vista explotada i cinc passos en un sol full | CE4 · 4.1 i 4.2 |
 | 5 Provar (1 s) | Un altre equip munta la caixa mentre els autors **miren i callen**. Es corregeix el full | CE3 · 3.2 |

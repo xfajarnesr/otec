@@ -179,7 +179,7 @@ Els sistemes de representació es reparteixen la feina:
 - **Esquemes**: representen connexions, sense forma ni escala. Per **muntar i reparar** circuits elèctrics, pneumàtics o electrònics.
 
 ::: {custom-style="Exemple"}
-**▶ Cas real: 1999, una idea mal expressada.** La sonda **Mars Climate Orbiter** de la NASA es va perdre en arribar a Mart. Un programa de terra donava l'impuls dels propulsors en **lliures força per segon** i el que rebia les dades l'esperava en **newtons per segon**. El factor és 4,45. La ciència era correcta i els càlculs també; el que va fallar va ser l'expressió, un número sense la unitat acordada (NASA, *Mishap Investigation Board*, 1999). Quan un alumne et digui «les unitats, tant és», ja tens la resposta.
+**▶ Cas real: 1999, una idea mal expressada.** La sonda **Mars Climate Orbiter** de la NASA es va perdre en arribar a Mart. Un programa de terra donava l'impuls dels propulsors en **lliures-força segon** i el que rebia les dades l'esperava en **newtons segon**. El factor és 4,45. La ciència era correcta i els càlculs també; el que va fallar va ser l'expressió, un número sense la unitat acordada (NASA, *Mishap Investigation Board*, 1999). Quan un alumne et digui «les unitats, tant és», ja tens la resposta.
 :::
 
 ## 3.3 Paraules, diagrames i dades
