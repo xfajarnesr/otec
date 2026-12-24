@@ -182,10 +182,13 @@ def main():
     shutil.copytree(ARREL / "static", SORTIDA / "static")
     (SORTIDA / ".nojekyll").write_text("")
 
-    # Els 71 temes oficials: selecció (40), reserva (8) i la resta, que va al final per número
+    facil = json.loads((ARREL / "facilitat.json").read_text(encoding="utf-8"))
+
+    # Els 71 temes oficials: selecció (40), reserva (8), versions curtes i la resta, que va al final per número
     tots = ([(n, b, t, *temari["prioritat"][str(n)]) for n, b, t in temari["temes"]] +
             [(n, b, t, o, "reserva") for n, o, b, t in temari["reserva"]] +
-            [(n, b, t, 100 + n, "fora") for n, b, t in temari["resta"]])
+            [(n, b, t, 100 + n, "curt") for n, b, t in temari["curts"]] +
+            [(n, b, t, 200 + n, "fora") for n, b, t in temari["resta"]])
     bloc_de = {n: b for n, b, *_ in tots}
 
     fets = {}
@@ -237,6 +240,9 @@ def main():
         minuts = max(1, round(stats["paraules"] / PARAULES_MINUT))
         img_hero = (f'<figure class="hero-img"><img src="img/{portada}" alt="Mapa del tema {num}"></figure>'
                     if portada else "")
+        xip_preg = f"<span>❓ {stats['preguntes']} preguntes</span>" if stats["preguntes"] else "<span>✂️ Versió curta, sense fitxa</span>"
+        fa = facil.get(str(num))
+        xip_facil = (f'<span title="{html.escape(fa["per"])}">🧗 Facilitat {str(fa["nota"]).replace(".0", "").replace(".", ",")}/10</span>' if fa else "")
         cos_pag = f"""
 <header class="hero-tema">
   <div class="hero-in">
@@ -245,7 +251,7 @@ def main():
       <div class="hero-num">Tema {num}</div>
       <h1>{html.escape(titol)}</h1>
       <div class="stats">
-        <span>📘 {minuts} min de dossier</span><span>📑 {stats['apartats']} apartats</span><span>❓ {stats['preguntes']} preguntes</span>
+        <span>📘 {minuts} min de dossier</span><span>📑 {stats['apartats']} apartats</span>{xip_preg}{xip_facil}
       </div>
       <div class="accions">
         <button class="btn clar principal" id="marca-repas" data-tema="{num}">＋ Apunta un repàs</button>
@@ -268,7 +274,7 @@ def main():
                      "minuts": minuts, "preguntes": stats["preguntes"]}
 
     dades = {"blocs": blocs,
-             "temes": [dict({"n": n, "bloc": b, "titol": t, "fet": n in fets, "ordre": o, "cercle": c},
+             "temes": [dict({"n": n, "bloc": b, "titol": t, "fet": n in fets, "ordre": o, "cercle": c, "facil": facil.get(str(n))},
                             **fets.get(n, {})) for n, b, t, o, c in tots]}
     (SORTIDA / "static" / "temari.json").write_text(json.dumps(dades, ensure_ascii=False), encoding="utf-8")
     (SORTIDA / "static" / "preguntes.json").write_text(json.dumps(totes_preguntes, ensure_ascii=False), encoding="utf-8")
@@ -353,7 +359,7 @@ def main():
 """ + SINCRO + """
 </div></header>
 <main>
-<div class="s-cap"><div class="vistes" role="group" aria-label="Vista"><button class="btn" data-vista="ordre">☰ El meu ordre</button><button class="btn" data-vista="prob">📈 Probabilitat</button><button class="btn" data-vista="blocs">▦ Per blocs</button></div>
+<div class="s-cap"><div class="vistes" role="group" aria-label="Vista"><button class="btn" data-vista="ordre">☰ El meu ordre</button><button class="btn" data-vista="prob">📈 Probabilitat</button><button class="btn" data-vista="blocs">▦ Per blocs</button><button class="btn" data-vista="facil">🧗 Facilitat</button></div>
 <select id="s-filtre" aria-label="Filtre"><option value="tots">Tots 71 temes</option><option value="fets">Només elaborats</option><option value="no">Per elaborar</option><option value="toca">Toca repassar</option></select></div>
 <div id="v-ordre">
 <p class="peu-g" id="s-ajuda">Arrossega <b>⠿</b> per canviar l'ordre, o toca'l per triar la posició. Toca les estrelles per dir com tens el tema.</p>
@@ -365,6 +371,10 @@ def main():
 <div class="graf" id="s-graf"></div>
 <div class="escala" id="s-escala"></div>
 <div class="nivprob" id="s-prob"></div></section>
+<div id="v-facil" hidden>
+<p class="peu-g">Valoració subjectiva de Claude, del més fàcil al més difícil: fins a quin punt algú que comença de zero pot aprendre el tema en 2-5 hores. <b>8 o més</b>: 2-3 h · <b>6-7,5</b>: 3-4 h · <b>5-5,5</b>: unes 5 h · <b>per sota de 5</b>: en 5 h es queda curt. ▲▼ és un ajust personal de mig punt. No té en compte si el tema és útil per al pràctic.</p>
+<ol id="s-facil" class="s-taula"></ol>
+</div>
 <div id="blocs" hidden></div>
 <h2 class="seccio">Últims repassos</h2>
 <ul id="s-diari" class="diari"></ul>

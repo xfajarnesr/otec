@@ -53,12 +53,20 @@
     [50, 47, "R", "Electrodomèstics"],
     [39, 48, "Q", "Metalls no fèrrics i aliatges"]
   ],
-  "resta": [
+  "curts": [
     [11, "O", "Producció agropecuària. Projecte agrícola escolar"],
     [12, "O", "Tractament, conservació i transport dels aliments"],
     [13, "O", "Distribució i comercialització de productes. El mercat"],
     [15, "O", "Planificació, organització i seguiment de la producció"],
     [16, "O", "Administració de recursos i gestió de mitjans a l'empresa"],
+    [34, "Q", "Materials de construcció"],
+    [35, "Q", "Tècniques bàsiques d'obra"],
+    [36, "Q", "La fusta: propietats, obtenció, acabats i tractaments"],
+    [37, "Q", "Tècniques per donar forma i unir peces de fusta"],
+    [40, "Q", "Mecanització, conformació i unió de peces metàl·liques"],
+    [51, "R", "Instal·lacions d'aigua"]
+  ],
+  "resta": [
     [20, "P", "Materials, instruments i tècniques de dibuix i disseny gràfic"],
     [21, "P", "Traçats geomètrics bàsics"],
     [22, "P", "Representació en sistema dièdric"],
@@ -70,12 +78,6 @@
     [30, "Q", "Els plàstics: tipologia, propietats i identificació"],
     [31, "Q", "Conformació, mecanització i unió de plàstics"],
     [32, "Q", "Materials tèxtils. Lligaments i teixits bàsics"],
-    [33, "Q", "Tècniques bàsiques de confecció"],
-    [34, "Q", "Materials de construcció"],
-    [35, "Q", "Tècniques bàsiques d'obra"],
-    [36, "Q", "La fusta: propietats, obtenció, acabats i tractaments"],
-    [37, "Q", "Tècniques per donar forma i unir peces de fusta"],
-    [40, "Q", "Mecanització, conformació i unió de peces metàl·liques"],
-    [51, "R", "Instal·lacions d'aigua"]
+    [33, "Q", "Tècniques bàsiques de confecció"]
   ]
 }

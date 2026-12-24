@@ -143,7 +143,11 @@
   const QUE = [["dossier", "📘", "Dossier"], ["guio", "🎤", "Guió"], ["preguntes", "❓", "Preguntes"], ["assaig", "🗣️", "Assaig en veu alta"]];
   const NIVELLS = ["Per elaborar", "Elaborat", "Em sona", "L'entenc llegint-lo", "L'explico amb el guió", "L'explico quasi sense mirar", "A punt per al tribunal"];
   const DIES = [4, 2, 2, 4, 8, 15, 25];               // dies fins al repàs següent, segons el nivell
-  const NOM_CERCLE = { nucli: "Nucli", segon: "Segon cercle", tercer: "Tercer cercle", reserva: "Reserva", fora: "No triat" };
+  const NOM_CERCLE = { nucli: "Nucli", segon: "Segon cercle", tercer: "Tercer cercle", reserva: "Reserva", curt: "Versió curta", fora: "No triat" };
+  // Facilitat (valoració de Claude, facilitat.json): nota = general ± mig punt
+  const num1 = (v) => String(v).replace(".", ",");
+  const colorF = (v) => (v >= 8 ? 5 : v >= 6.5 ? 4 : v >= 5 ? 3 : v >= 4 ? 2 : 1);
+  const xipFacil = (x) => (x.facil ? `<span class="fac fa${colorF(x.facil.nota)}" title="${esc(x.facil.per)}">Facilitat ${num1(x.facil.nota)}</span>` : "");
   const clauSeg = (n) => "seg:" + String(n).padStart(2, "0");
   const nivellDe = (s) => s.v || (s.n ? s.n + 1 : 0);
   const sessions = (n) => llegeix(clauSeg(n), []).filter((s) => !s.x)
@@ -274,7 +278,7 @@
           return `<li class="fila bloc-${x.bloc} ${x.fet ? "" : "pendent"}" data-n="${x.n}">
             <button class="nansa" aria-label="Mou el tema ${x.n}, ara a la posició ${i + 1}"><b>${i + 1}</b><span>⠿</span></button>
             <span class="tt-n">${x.n}</span>
-            <${x.fet ? `a href="${urlTema(x.n)}"` : "span"} class="f-t">${esc(x.titol)}<small>${etq} ${!x.fet ? "per elaborar" : r.n ? `${quan(r.ultima)} · <span class="${r.falten <= 0 ? "ven" : ""}">${quanToca(r.falten)}</span>` : "sense començar"}</small></${x.fet ? "a" : "span"}>
+            <${x.fet ? `a href="${urlTema(x.n)}"` : "span"} class="f-t">${esc(x.titol)}<small>${etq} ${xipFacil(x)} ${!x.fet ? "per elaborar" : r.n ? `${quan(r.ultima)} · <span class="${r.falten <= 0 ? "ven" : ""}">${quanToca(r.falten)}</span>` : "sense començar"}</small></${x.fet ? "a" : "span"}>
             <span class="f-e">${x.fet ? estrelles(x.n, r.dom) : punts(0)}</span>
             <span class="f-pr" title="Probabilitat acumulada amb els ${i + 1} primers temes"><i style="width:${100 * prob(i + 1)}%"></i><b>${pct(prob(i + 1))}</b></span>
             ${x.fet ? `<button class="btn mes-b" data-ap="${x.n}" aria-label="Apunta un repàs del tema ${x.n}" title="Apunta un repàs">＋</button>` : `<span class="mes-b"></span>`}</li>`;
@@ -288,6 +292,12 @@
           return `<section class="bloc bloc-${b}"><div class="bloc-cap"><span class="bloc-lletra">${b}</span><h2>${esc(t.blocs[b])}</h2>
             <span class="compte">${ll.filter((x) => x.fet).length}/${ll.length}</span></div><div class="graella">${ll.map((x) => targeta(x, R[x.n])).join("")}</div></section>`;
         }).join("");
+        // vista per facilitat
+        $("#s-facil").innerHTML = ord.filter((x) => x.facil && passa(x)).sort((a, b) => b.facil.nota - a.facil.nota || b.facil.general - a.facil.general || a.n - b.n).map((x) => {
+          const v = x.facil, aj = v.ajust > 0 ? '<em class="puja">▲ ½ punt</em>' : v.ajust < 0 ? '<em class="baixa">▼ ½ punt</em>' : "";
+          return `<li class="fila-f bloc-${x.bloc}"><b class="fac fa${colorF(v.nota)}">${num1(v.nota)}</b><span class="tt-n">${x.n}</span>
+            <a class="f-t" href="${urlTema(x.n)}">${esc(x.titol)}<small>${x.cercle === "curt" ? `<span class="cer">Versió curta</span> ` : ""}${esc(v.per)} ${aj}</small></a></li>`; }).join("") || `<li class="buit">Cap tema amb aquest filtre.</li>`;
+        $("#v-facil").hidden = vista !== "facil";
         $("#v-ordre").hidden = vista !== "ordre"; $("#blocs").hidden = vista !== "blocs"; $("#v-prob").hidden = vista !== "prob"; $("#s-filtre").hidden = vista === "prob";
         $$("[data-vista]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.vista === vista));
 
@@ -484,13 +494,13 @@
         const perque = !r.n ? "Encara no l'has començat" : r.falten <= 0 ? `${quanToca(r.falten)}` : `${quanToca(r.falten)}, però el pots avançar`;
         $("#a-tema").innerHTML = `<article class="ara bloc-${x.bloc}"><a class="ara-img" href="${urlTema(x.n)}" style="background-image:url('${BASE}${x.portada}')" aria-label="Obre el tema ${x.n}"></a>
           <div class="ara-c"><p class="ara-n">Tema ${x.n} · ${perque}</p><h2>${esc(x.titol)}</h2><p class="ara-e">${punts(r.dom)} ${NIVELLS[r.dom]}</p>
-          <div class="ara-b"><a class="btn a-guio" href="${urlTema(x.n)}#guio">🎤 Guió</a><a class="btn a-dossier" href="${urlTema(x.n)}#dossier">📘 Dossier</a><a class="btn a-fitxa" href="preguntes.html?tema=${x.n}">❓ Preguntes</a></div>
+          <div class="ara-b"><a class="btn a-guio" href="${urlTema(x.n)}#guio">🎤 Guió</a><a class="btn a-dossier" href="${urlTema(x.n)}#dossier">📘 Dossier</a>${x.preguntes ? `<a class="btn a-fitxa" href="preguntes.html?tema=${x.n}">❓ Preguntes</a>` : ""}</div>
           <button class="altre" id="altre">Un altre tema ↻</button></div></article>`;
         $("#altre").onclick = () => { salta++; pinta(); };
 
         // segons el temps: preguntes i dossier del tema d'ara; assaig, d'un tema que ja expliquis
         const perAssajar = cua.find((y) => R[y.n].dom >= 3) || x;
-        const perPreg = cua.find((y) => R[y.n].n) || x;
+        const perPreg = cua.find((y) => y.preguntes && R[y.n].n) || cua.find((y) => y.preguntes);
         $("#a-temps").innerHTML = [
           ["10 min", "🃏", "10 preguntes", perPreg, `preguntes.html?tema=${perPreg.n}`, "fitxa"],
           ["25 min", "🗣️", "Assaig en veu alta", perAssajar, urlTema(perAssajar.n) + "#guio", "guio"],
@@ -531,7 +541,7 @@
     return `<a class="tt" href="${urlTema(x.n)}">
       <div class="tt-img" style="background-image:url('${BASE}${x.portada}')"><span class="tt-n">${x.n}</span></div>
       <div class="tt-cos"><div class="tt-t">${esc(x.titol)}</div>
-      <div class="tt-meta"><span class="chip">📘 ${x.minuts} min</span><span class="chip">❓ ${x.preguntes}</span>${repas}</div></div></a>`;
+      <div class="tt-meta"><span class="chip">📘 ${x.minuts} min</span>${x.preguntes ? `<span class="chip">❓ ${x.preguntes}</span>` : ""}${xipFacil(x)}${repas}</div></div></a>`;
   }
 
   /* ---------- simulacre ---------- */
